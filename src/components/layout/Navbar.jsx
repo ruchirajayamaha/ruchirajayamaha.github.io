@@ -15,18 +15,23 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
   };
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-950/85 border-b border-slate-800/80">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-950/90 border-b border-slate-800/90">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-3">
         {/* Brand / Logo */}
         <button
           onClick={() => handleNavigate('home')}
-          className="font-mono text-sm tracking-wider font-semibold text-slate-200 hover:text-indigo-400 transition flex items-center gap-1 group shrink-0"
+          className="flex items-center gap-2.5 group shrink-0 text-left"
         >
-          <span className="text-indigo-400 group-hover:translate-x-0.5 transition-transform">&gt;</span> ruchirajayamaha.ds
+          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 border border-indigo-400/50 flex items-center justify-center font-mono text-xs font-extrabold text-white shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+            RJ
+          </span>
+          <span className="text-base sm:text-[17px] font-extrabold tracking-tight text-white group-hover:text-indigo-300 transition-colors">
+            Ruchira Jayamaha
+          </span>
         </button>
 
         {/* Desktop Tab Switcher */}
-        <nav className="hidden lg:flex items-center space-x-1 font-medium text-sm bg-slate-900/60 p-1 rounded-xl border border-slate-800/80 shadow-inner">
+        <nav className="hidden lg:flex items-center gap-1 bg-slate-900/95 p-1.5 rounded-2xl border border-slate-700/90 shadow-lg shadow-black/40">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -34,24 +39,22 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
                 key={item.id}
                 onClick={() => handleNavigate(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors duration-150 relative ${
+                className={`px-3.5 xl:px-4 py-2 rounded-xl text-[15px] xl:text-base transition-colors duration-150 relative ${
                   isActive
-                    ? 'text-indigo-200 font-semibold'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-950/40'
+                    ? 'text-white font-extrabold'
+                    : 'text-slate-100 font-bold hover:text-white hover:bg-slate-800/80'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeTabPill"
-                    className="absolute inset-0 bg-indigo-600/20 border border-indigo-500/30 rounded-lg shadow-sm"
+                    className="absolute inset-0 bg-gradient-to-b from-indigo-500 to-indigo-600 border border-indigo-300/60 rounded-xl shadow-lg shadow-indigo-500/35"
                     transition={
                       shouldReduceMotion
                         ? { duration: 0 }
                         : { type: 'spring', stiffness: 450, damping: 35, duration: 0.22 }
                     }
-                  >
-                    <span className="absolute bottom-0 left-2.5 right-2.5 h-0.5 bg-indigo-400 rounded-full" />
-                  </motion.div>
+                  />
                 )}
                 <span className="relative z-10">{item.label}</span>
               </button>
@@ -60,29 +63,29 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
         </nav>
 
         {/* Quick Search, Resume & Mobile Toggle */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <button
             onClick={onOpenPalette}
-            className="inline-flex items-center gap-2 p-2 sm:px-3 sm:py-1.5 rounded-lg border border-slate-800 bg-slate-900/60 text-xs text-slate-400 hover:text-slate-200 hover:border-slate-700 transition"
+            className="inline-flex items-center gap-2 p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-700/80 bg-slate-900/80 text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:border-slate-600 transition"
             aria-label="Open quick navigation"
           >
-            <Search className="w-3.5 h-3.5" />
+            <Search className="w-4 h-4 text-slate-300" />
             <span className="hidden sm:inline lg:hidden xl:inline">Search</span>
-            <kbd className="hidden sm:inline font-mono text-[10px] text-slate-500">{IS_MAC ? '⌘K' : 'Ctrl K'}</kbd>
+            <kbd className="hidden sm:inline font-mono text-[11px] text-slate-400 bg-slate-950/80 px-1.5 py-0.5 rounded border border-slate-800">{IS_MAC ? '⌘K' : 'Ctrl K'}</kbd>
           </button>
 
           <button
             onClick={onOpenResume}
-            className="inline-flex items-center gap-2 p-2 sm:px-3.5 sm:py-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-xs font-semibold text-emerald-400 hover:bg-emerald-500/20 transition shadow-sm"
+            className="inline-flex items-center gap-2 p-2 sm:px-4 sm:py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-xs sm:text-sm font-bold text-emerald-300 hover:bg-emerald-500/25 hover:text-emerald-200 transition shadow-sm"
             aria-label="Open resume options"
           >
-            <FileText className="w-3.5 h-3.5" />
+            <FileText className="w-4 h-4" />
             <span className="hidden sm:inline">Resume</span>
           </button>
 
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white"
+            className="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:text-white"
             aria-label="Toggle navigation menu"
             aria-expanded={isMobileMenuOpen}
           >
@@ -109,10 +112,10 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
                   key={item.id}
                   onClick={() => handleNavigate(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm transition ${
+                  className={`w-full text-left px-4 py-3 rounded-xl text-base transition ${
                     isActive
-                      ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 font-semibold'
-                      : 'text-slate-300 hover:bg-slate-900'
+                      ? 'bg-gradient-to-r from-indigo-600 to-indigo-500 text-white border border-indigo-400/60 font-extrabold shadow-md shadow-indigo-500/25'
+                      : 'text-slate-100 font-bold hover:bg-slate-900 hover:text-white'
                   }`}
                 >
                   {item.label}
