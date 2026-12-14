@@ -54,7 +54,7 @@ export const skillsData = [
         category: "Analytics & Visualization",
         badgeColor: "amber",
         skills: [
-            "Power BI (DAX, Interactive Dashboards)",
+            "Power BI (Power Query, Data Modeling, DAX, Dashboards)",
             "Matplotlib & Seaborn",
             "Plotly (Interactive Visuals)",
             "Jupyter Lab & VS Code",
@@ -297,5 +297,63 @@ export const educationData = [
         code: "BCG",
         badgeColor: "amber",
         logo: `${import.meta.env.BASE_URL}bcg-logo.png`
+    }
+];
+
+export const certificationsData = [
+    {
+        id: 1,
+        brand: "microsoft",
+        title: "Microsoft Power BI Data Analyst Professional Certificate",
+        issuer: "Microsoft",
+        platform: "Coursera",
+        status: "Verified Professional Certificate",
+        date: "Dec 2026",
+        period: "8-Course Specialization",
+        credentialId: "K5ZONXPQP2IU",
+        credentialUrl: "https://coursera.org/verify/professional-cert/K5ZONXPQP2IU",
+        verifyLabel: "Verify on Coursera",
+        pdfUrl: `${import.meta.env.BASE_URL}certificates/microsoft-power-bi-professional-certificate.pdf`,
+        summary: "Authorized by Microsoft and offered through Coursera. Completed the full 8-course professional specialization covering end-to-end business intelligence workflows: Excel data preparation, Power Query ETL pipelines, Star-schema data modeling, DAX measures and time intelligence, executive dashboard storytelling, workspace deployment with a capstone project, and PL-300 exam preparation.",
+        skills: [
+            "Power BI Desktop & Service",
+            "Power Query (ETL)",
+            "Star-Schema Data Modeling",
+            "DAX & Time Intelligence",
+            "Executive Dashboards",
+            "PL-300 Aligned"
+        ],
+        courses: [
+            "Preparing Data for Analysis with Microsoft Excel",
+            "Harnessing the Power of Data with Power BI",
+            "Extract, Transform and Load Data in Power BI",
+            "Data Modeling in Power BI",
+            "Data Analysis and Visualization with Power BI",
+            "Creative Designing in Power BI",
+            "Deploy and Maintain Power BI Assets and Capstone project",
+            "Microsoft PL-300 Exam Preparation and Practice"
+        ]
+    }
+];
+
+export const localCertificationsData = [
+    {
+        id: 1,
+        brand: "zero2lab",
+        title: "Machine Learning — Certificate of Completion",
+        issuer: "Zero2Lab",
+        platform: "zero2lab.com",
+        status: "Verified Certificate",
+        date: "Aug 2025",
+        credentialId: "Z2L-9039D4E7BA",
+        credentialUrl: "https://www.zero2lab.com/certificates/Z2L-9039D4E7BA",
+        verifyLabel: "Verify Certificate",
+        summary: "Completed practical training demonstrating proficiency in foundational and applied machine learning concepts, predictive modeling workflows, feature engineering, and real-world analytical problem solving.",
+        skills: [
+            "Machine Learning",
+            "Supervised & Unsupervised Learning",
+            "Predictive Modeling",
+            "Model Evaluation"
+        ]
     }
 ];

@@ -195,7 +195,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           <div>
             <h3 className="font-bold text-slate-100 group-hover:text-sky-300 transition">Education & Credentials</h3>
             <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Review academic milestones from University of Ruhuna, NIBM, and Bandaranayake College.
+              Review academic milestones from University of Ruhuna, NIBM, and Microsoft Power BI (Coursera) certification.
             </p>
           </div>
         </motion.button>
