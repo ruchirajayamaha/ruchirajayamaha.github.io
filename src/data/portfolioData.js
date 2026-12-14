@@ -348,6 +348,7 @@ export const localCertificationsData = [
         credentialId: "Z2L-9039D4E7BA",
         credentialUrl: "https://www.zero2lab.com/certificates/Z2L-9039D4E7BA",
         verifyLabel: "Verify Certificate",
+        pdfUrl: `${import.meta.env.BASE_URL}certificates/zero2lab-machine-learning-certificate.pdf`,
         summary: "Completed practical training demonstrating proficiency in foundational and applied machine learning concepts, predictive modeling workflows, feature engineering, and real-world analytical problem solving.",
         skills: [
             "Machine Learning",
