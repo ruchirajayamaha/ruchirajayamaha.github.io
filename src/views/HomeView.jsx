@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Binary, BrainCircuit, Check, ChevronRight, Copy, GraduationCap, Mail } from 'lucide-react';
+import { ArrowRight, Award, Binary, BrainCircuit, Check, ChevronRight, Copy, GraduationCap, Mail } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import { useMotionVariants } from '../lib/motion';
 import { GithubIcon, LinkedinIcon } from '../components/ui/SocialIcons';
@@ -138,13 +138,13 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
         variants={cardContainerVariants}
         initial="hidden"
         animate="visible"
-        className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2"
       >
         <motion.button
           variants={cardItemVariants}
           whileHover={cardHover}
           onClick={() => onNavigate('competencies')}
-          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-6 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10 transition-colors transition-shadow duration-300 group space-y-3"
+          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10 transition-colors transition-shadow duration-300 group space-y-3"
         >
           <div className="flex items-center justify-between">
             <div className="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
@@ -155,7 +155,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           <div>
             <h3 className="font-bold text-slate-100 group-hover:text-indigo-300 transition">Core Competencies</h3>
             <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Explore specialized skills across Financial Math, ML, SQL, and Statistical Inference.
+              Specialized skills across Financial Math, ML, SQL, and Statistical Inference.
             </p>
           </div>
         </motion.button>
@@ -164,7 +164,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           variants={cardItemVariants}
           whileHover={cardHover}
           onClick={() => onNavigate('projects')}
-          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-6 hover:border-emerald-500/50 hover:shadow-xl hover:shadow-emerald-500/10 transition-colors transition-shadow duration-300 group space-y-3"
+          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 hover:border-emerald-500/50 hover:shadow-xl hover:shadow-emerald-500/10 transition-colors transition-shadow duration-300 group space-y-3"
         >
           <div className="flex items-center justify-between">
             <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
@@ -175,7 +175,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           <div>
             <h3 className="font-bold text-slate-100 group-hover:text-emerald-300 transition">Featured Projects</h3>
             <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              View GARCH(1,1) volatility models, SHAP explainable AI, and Simplex LP optimization.
+              GARCH(1,1) volatility models, SHAP explainable AI, and Simplex LP optimization.
             </p>
           </div>
         </motion.button>
@@ -184,7 +184,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           variants={cardItemVariants}
           whileHover={cardHover}
           onClick={() => onNavigate('education')}
-          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-6 hover:border-sky-500/50 hover:shadow-xl hover:shadow-sky-500/10 transition-colors transition-shadow duration-300 group space-y-3"
+          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 hover:border-sky-500/50 hover:shadow-xl hover:shadow-sky-500/10 transition-colors transition-shadow duration-300 group space-y-3"
         >
           <div className="flex items-center justify-between">
             <div className="p-2.5 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400">
@@ -193,9 +193,29 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
             <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-sky-400 group-hover:translate-x-1 transition" />
           </div>
           <div>
-            <h3 className="font-bold text-slate-100 group-hover:text-sky-300 transition">Education & Credentials</h3>
+            <h3 className="font-bold text-slate-100 group-hover:text-sky-300 transition">Education</h3>
             <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Review academic milestones from University of Ruhuna, NIBM, and Microsoft Power BI (Coursera) certification.
+              Academic degrees from University of Ruhuna, NIBM Data Science, and Bandaranayake College.
+            </p>
+          </div>
+        </motion.button>
+
+        <motion.button
+          variants={cardItemVariants}
+          whileHover={cardHover}
+          onClick={() => onNavigate('certificates')}
+          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 hover:border-amber-500/50 hover:shadow-xl hover:shadow-amber-500/10 transition-colors transition-shadow duration-300 group space-y-3"
+        >
+          <div className="flex items-center justify-between">
+            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
+              <Award className="w-5 h-5" />
+            </div>
+            <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-amber-400 group-hover:translate-x-1 transition" />
+          </div>
+          <div>
+            <h3 className="font-bold text-slate-100 group-hover:text-amber-300 transition">Certificates</h3>
+            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+              Verified Microsoft Power BI Data Analyst (Coursera) & Machine Learning credentials.
             </p>
           </div>
         </motion.button>

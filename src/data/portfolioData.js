@@ -314,6 +314,9 @@ export const certificationsData = [
         credentialUrl: "https://coursera.org/verify/professional-cert/K5ZONXPQP2IU",
         verifyLabel: "Verify on Coursera",
         pdfUrl: `${import.meta.env.BASE_URL}certificates/microsoft-power-bi-professional-certificate.pdf`,
+        thumb1x: `${import.meta.env.BASE_URL}certificates/microsoft-power-bi-thumb-1x.webp`,
+        thumb2x: `${import.meta.env.BASE_URL}certificates/microsoft-power-bi-thumb-2x.webp`,
+        previewImage: `${import.meta.env.BASE_URL}certificates/microsoft-power-bi-preview.webp`,
         summary: "Authorized by Microsoft and offered through Coursera. Completed the full 8-course professional specialization covering end-to-end business intelligence workflows: Excel data preparation, Power Query ETL pipelines, Star-schema data modeling, DAX measures and time intelligence, executive dashboard storytelling, workspace deployment with a capstone project, and PL-300 exam preparation.",
         skills: [
             "Power BI Desktop & Service",
@@ -349,6 +352,9 @@ export const localCertificationsData = [
         credentialUrl: "https://www.zero2lab.com/certificates/Z2L-9039D4E7BA",
         verifyLabel: "Verify Certificate",
         pdfUrl: `${import.meta.env.BASE_URL}certificates/zero2lab-machine-learning-certificate.pdf`,
+        thumb1x: `${import.meta.env.BASE_URL}certificates/zero2lab-ml-thumb-1x.webp`,
+        thumb2x: `${import.meta.env.BASE_URL}certificates/zero2lab-ml-thumb-2x.webp`,
+        previewImage: `${import.meta.env.BASE_URL}certificates/zero2lab-ml-preview.webp`,
         summary: "Completed practical training demonstrating proficiency in foundational and applied machine learning concepts, predictive modeling workflows, feature engineering, and real-world analytical problem solving.",
         skills: [
             "Machine Learning",

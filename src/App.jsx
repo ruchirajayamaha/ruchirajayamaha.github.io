@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Activity,
+  Award,
   Copy,
   FileText,
   FolderGit2,
@@ -25,6 +26,7 @@ import CommandPalette from './components/ui/CommandPalette';
 import { GithubIcon, LinkedinIcon } from './components/ui/SocialIcons';
 import Toast from './components/ui/Toast';
 import AboutView from './views/AboutView';
+import CertificatesView from './views/CertificatesView';
 import CompetenciesView from './views/CompetenciesView';
 import ContactView from './views/ContactView';
 import EducationView from './views/EducationView';
@@ -85,6 +87,7 @@ export default function App() {
         setScrollToLab(true);
       },
     },
+    { id: 'certificates', label: 'Certificates', group: 'Page', icon: Award, keywords: 'coursera microsoft power bi zero2lab pl-300 credentials', run: () => handleTabChange('certificates') },
     { id: 'education', label: 'Education', group: 'Page', icon: GraduationCap, keywords: 'degree university ruhuna nibm', run: () => handleTabChange('education') },
     { id: 'competencies', label: 'Competencies', group: 'Page', icon: Sparkles, keywords: 'skills python sql r stack', run: () => handleTabChange('competencies') },
     { id: 'about', label: 'About', group: 'Page', icon: User, keywords: 'background bio', run: () => handleTabChange('about') },
@@ -129,7 +132,8 @@ export default function App() {
             {activeTab === 'about' && <AboutView onNavigate={handleTabChange} />}
             {activeTab === 'competencies' && <CompetenciesView />}
             {activeTab === 'projects' && <ProjectsView onOpenProject={setActiveProject} />}
-            {activeTab === 'education' && <EducationView />}
+            {activeTab === 'education' && <EducationView onNavigate={handleTabChange} />}
+            {activeTab === 'certificates' && <CertificatesView />}
             {activeTab === 'contact' && <ContactView contact={contact} {...copyProps} />}
           </motion.div>
         </AnimatePresence>
