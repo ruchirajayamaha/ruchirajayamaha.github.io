@@ -16,7 +16,7 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-950/90 border-b border-slate-800/90">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-3">
         {/* Brand / Logo */}
         <button
           onClick={() => handleNavigate('home')}
@@ -31,7 +31,7 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
         </button>
 
         {/* Desktop Tab Switcher */}
-        <nav className="hidden lg:flex items-center gap-1 bg-slate-900/95 p-1.5 rounded-2xl border border-slate-700/90 shadow-lg shadow-black/40">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-slate-900/95 p-1.5 rounded-2xl border border-slate-700/90 shadow-lg shadow-black/40">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -39,7 +39,7 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
                 key={item.id}
                 onClick={() => handleNavigate(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`px-3.5 xl:px-4 py-2 rounded-xl text-[15px] xl:text-base transition-colors duration-150 relative ${
+                className={`px-2.5 xl:px-3.5 py-2 rounded-xl text-sm xl:text-[15px] transition-colors duration-150 relative whitespace-nowrap ${
                   isActive
                     ? 'text-white font-extrabold'
                     : 'text-slate-100 font-bold hover:text-white hover:bg-slate-800/80'
@@ -63,15 +63,15 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
         </nav>
 
         {/* Quick Search, Resume & Mobile Toggle */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={onOpenPalette}
-            className="inline-flex items-center gap-2 p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-700/80 bg-slate-900/80 text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:border-slate-600 transition"
+            className="inline-flex items-center gap-2 p-2 sm:px-2.5 xl:px-3 sm:py-2 rounded-xl border border-slate-700/80 bg-slate-900/80 text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:border-slate-600 transition"
             aria-label="Open quick navigation"
           >
             <Search className="w-4 h-4 text-slate-300" />
-            <span className="hidden sm:inline lg:hidden xl:inline">Search</span>
-            <kbd className="hidden sm:inline font-mono text-[11px] text-slate-400 bg-slate-950/80 px-1.5 py-0.5 rounded border border-slate-800">{IS_MAC ? '⌘K' : 'Ctrl K'}</kbd>
+            <span className="hidden sm:inline lg:hidden 2xl:inline">Search</span>
+            <kbd className="hidden sm:inline lg:hidden xl:inline font-mono text-[11px] text-slate-400 bg-slate-950/80 px-1.5 py-0.5 rounded border border-slate-800">{IS_MAC ? '⌘K' : 'Ctrl K'}</kbd>
           </button>
 
           <button
