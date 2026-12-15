@@ -52,7 +52,7 @@ function MethodologyPanel({ project }) {
           Analytical Framework Equation
         </span>
         <div className="overflow-x-auto no-scrollbar max-w-full py-1">
-          <MathFormula math={project.formula} block={true} />
+          <MathFormula math={project.formula} block={true} fit={true} />
         </div>
       </div>
 
@@ -67,7 +67,7 @@ function MethodologyPanel({ project }) {
         </h4>
         <p>{project.insight.summary}</p>
         <div className="overflow-x-auto no-scrollbar max-w-full">
-          <MathFormula math={project.insight.formula} block={true} />
+          <MathFormula math={project.insight.formula} block={true} fit={true} />
         </div>
       </div>
 

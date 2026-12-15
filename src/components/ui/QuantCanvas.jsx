@@ -214,13 +214,14 @@ function ProofOfWork({ result, seed }) {
       <div className="space-y-3 min-w-0">
         <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90">
           <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block mb-1">Asset price SDE</span>
-          <MathFormula math="dS_t = \mu S_t \, dt + \sigma S_t \, dW_t" block={true} />
+          <MathFormula math="dS_t = \mu S_t \, dt + \sigma S_t \, dW_t" block={true} fit={true} />
         </div>
         <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90">
           <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block mb-1">Exact log-normal transition</span>
           <MathFormula
             math="S_{t+\Delta t} = S_t \exp\left[\left(\mu - \tfrac{1}{2}\sigma^2\right)\Delta t + \sigma\sqrt{\Delta t}\, Z\right]"
             block={true}
+            fit={true}
           />
         </div>
         <p className="text-xs text-slate-400 leading-relaxed">

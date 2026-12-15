@@ -76,44 +76,42 @@ function CertificationCard({ cert, variants, accent = 'amber', onPreview }) {
               <IssuerBadge brand={cert.brand} />
             </div>
             <div className="space-y-1.5 min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-md">
-                  <CheckCircle2 className="w-3 h-3" /> {cert.status}
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-md whitespace-nowrap">
+                  <CheckCircle2 className="w-3 h-3 shrink-0" /> {cert.status}
                 </span>
                 {cert.platform === 'Coursera' && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-sky-300 bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 rounded-md">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-sky-300 bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 rounded-md whitespace-nowrap">
                     Coursera
                   </span>
                 )}
                 {cert.date && (
-                  <span className={`text-xs font-mono ${dateColor} uppercase tracking-wide`}>
-                    {cert.date}{cert.period ? ` • ${cert.period}` : ''}
+                  <span className={`text-xs font-mono ${dateColor} uppercase tracking-wide whitespace-nowrap`}>
+                    {cert.date}{cert.period ? ` · ${cert.period}` : ''}
                   </span>
                 )}
               </div>
               <h3 className="text-base sm:text-lg font-bold text-slate-100 leading-snug">
                 {cert.title}
               </h3>
-              <p className="text-xs sm:text-sm font-medium text-slate-300 flex flex-wrap items-center gap-1.5">
-                <Award className={`w-4 h-4 ${awardColor} shrink-0`} />
-                <span className="text-slate-100 font-semibold">{cert.issuer}</span>
+              <div className="text-xs sm:text-sm font-medium text-slate-300 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-y-1 sm:gap-x-2">
+                <span className="inline-flex items-center gap-1.5 text-slate-100 font-semibold">
+                  <Award className={`w-4 h-4 ${awardColor} shrink-0`} />
+                  {cert.issuer}
+                </span>
                 {cert.platform && (
-                  <>
-                    <span className="text-slate-600">•</span>
-                    <span className="text-slate-200 font-medium">
-                      {cert.platform === 'Coursera' ? 'Offered through Coursera' : `via ${cert.platform}`}
-                    </span>
-                  </>
+                  <span className="inline-flex items-center gap-2 text-slate-200 font-medium">
+                    <span className="hidden sm:inline text-slate-600" aria-hidden="true">•</span>
+                    {cert.platform === 'Coursera' ? 'Offered through Coursera' : `via ${cert.platform}`}
+                  </span>
                 )}
                 {cert.credentialId && (
-                  <>
-                    <span className="text-slate-600">•</span>
-                    <span className="text-xs font-mono text-slate-400">
-                      ID: <span className="text-slate-300">{cert.credentialId}</span>
-                    </span>
-                  </>
+                  <span className="inline-flex items-center gap-2 text-xs font-mono text-slate-400">
+                    <span className="hidden sm:inline text-slate-600" aria-hidden="true">•</span>
+                    <span>ID: <span className="text-slate-200">{cert.credentialId}</span></span>
+                  </span>
                 )}
-              </p>
+              </div>
             </div>
           </div>
 
@@ -252,9 +250,9 @@ export default function CertificatesView() {
     <div className="space-y-10 py-4">
       <div>
         <span className="text-xs font-mono uppercase tracking-widest text-amber-400">Verified Credentials</span>
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
           Certificates & Specializations
-        </h2>
+        </h1>
         <p className="text-slate-400 text-sm mt-1 max-w-2xl">
           Industry-recognized global specializations and practical technical training with direct credential verification.
         </p>
