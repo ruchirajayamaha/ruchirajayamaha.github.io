@@ -276,7 +276,7 @@ export const educationData = [
         focus: "Specialized training in financial mathematics, stochastic processes, econometric modeling, industrial statistics, and mathematical optimization.",
         code: "UoR",
         badgeColor: "indigo",
-        logo: `${import.meta.env.BASE_URL}ruhuna-logo.png`
+        logo: `${import.meta.env.BASE_URL}ruhuna-logo.webp`
     },
     {
         id: 2,
@@ -286,7 +286,7 @@ export const educationData = [
         focus: "Practical curriculum covering data science workflows, machine learning models, relational databases (SQL), and enterprise analytics.",
         code: "NIBM",
         badgeColor: "emerald",
-        logo: `${import.meta.env.BASE_URL}nibm-logo.png`
+        logo: `${import.meta.env.BASE_URL}nibm-logo.webp`
     },
     {
         id: 3,
@@ -296,7 +296,7 @@ export const educationData = [
         focus: "Advanced mathematics, physics, and chemistry foundational education.",
         code: "BCG",
         badgeColor: "amber",
-        logo: `${import.meta.env.BASE_URL}bcg-logo.png`
+        logo: `${import.meta.env.BASE_URL}bcg-logo.webp`
     }
 ];
 

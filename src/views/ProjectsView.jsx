@@ -12,7 +12,7 @@ export default function ProjectsView({ onOpenProject }) {
     <div className="space-y-8 py-4">
       <div>
         <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Proven Evidence</span>
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Featured Projects</h2>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Featured Projects</h1>
         <p className="text-slate-400 text-sm mt-1 max-w-2xl">
           Showcasing formal mathematical modeling, empirical validation, and measurable impact.
         </p>
@@ -29,9 +29,9 @@ export default function ProjectsView({ onOpenProject }) {
             key={proj.id}
             variants={cardItemVariants}
             whileHover={cardHover}
-            className="bg-slate-900/60 backdrop-blur-sm border border-slate-800/90 rounded-2xl p-6 flex flex-col justify-between h-full hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10 transition-colors transition-shadow duration-300 group"
+            className="bg-slate-900/60 border border-slate-800/90 rounded-2xl p-6 flex flex-col h-full hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10 transition-colors transition-shadow duration-300 group"
           >
-            <div className="space-y-3 flex-1 flex flex-col justify-between">
+            <div className="space-y-3">
               <div className="space-y-3">
                 <div>
                   <span className="text-[11px] font-mono text-indigo-400 tracking-wider uppercase font-semibold">
@@ -48,7 +48,7 @@ export default function ProjectsView({ onOpenProject }) {
                     {proj.quantChips.map((chip, cIdx) => (
                       <span
                         key={cIdx}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-semibold"
+                        className="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-semibold"
                       >
                         {chip}
                       </span>
@@ -56,31 +56,29 @@ export default function ProjectsView({ onOpenProject }) {
                   </div>
                 )}
 
-                {/* Responsive LaTeX Math Formula Container with Fade Mask */}
+                {/* LaTeX formula, scaled to fit the card width */}
                 {proj.formula && (
-                  <div className="p-3 rounded-xl bg-slate-950/90 border border-indigo-500/20 my-3 shadow-inner max-w-full overflow-hidden relative">
+                  <div className="p-3 rounded-xl bg-slate-950/90 border border-indigo-500/20 my-3 shadow-inner max-w-full overflow-hidden">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] font-mono text-indigo-400/90 uppercase tracking-wider block">
+                      <span className="text-[11px] font-mono text-indigo-400/90 uppercase tracking-wider block">
                         Mathematical Formulation
                       </span>
-                      <span className="text-[9px] font-mono text-slate-500">LaTeX</span>
+                      <span className="text-[10px] font-mono text-slate-400">LaTeX</span>
                     </div>
-                    <div className="overflow-x-auto no-scrollbar max-w-full py-1 formula-mask">
-                      <MathFormula math={proj.formula} block={true} />
-                    </div>
+                    <MathFormula math={proj.formula} block={true} fit={true} />
                   </div>
                 )}
 
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-sm text-slate-400 leading-relaxed">
                   {proj.description}
                 </p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800/90 space-y-1 mt-3">
-                <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider block font-semibold">
+                <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider block font-semibold">
                   Quantified Empirical Impact
                 </span>
-                <p className="text-xs font-medium text-emerald-400 leading-relaxed">
+                <p className="text-sm font-medium text-emerald-400 leading-relaxed">
                   {proj.metrics}
                 </p>
               </div>

@@ -49,22 +49,22 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           </div>
 
           {/* Primary SPA Action Buttons */}
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               onClick={() => onNavigate('projects')}
-              className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-all duration-200 shadow-lg shadow-indigo-600/25 flex items-center gap-2"
+              className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all duration-200 shadow-lg shadow-indigo-600/25 flex items-center gap-2"
             >
               View Projects <ChevronRight className="w-4 h-4" />
             </button>
             <button
               onClick={() => onNavigate('contact')}
-              className="px-5 py-2.5 rounded-lg border border-slate-800 bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white font-medium text-sm transition-all duration-200 flex items-center gap-2"
+              className="px-5 py-2.5 rounded-lg border border-slate-700/90 bg-slate-900/80 hover:bg-slate-800 text-slate-200 hover:text-white font-medium text-sm transition-all duration-200 flex items-center gap-2"
             >
-              <Mail className="w-4 h-4 text-slate-400" /> Get in Touch
+              <Mail className="w-4 h-4 text-slate-300" /> Get in Touch
             </button>
             <button
               onClick={onCopyEmail}
-              className="px-3.5 py-2.5 rounded-lg border border-slate-800 bg-slate-900/80 hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition text-xs font-mono flex items-center gap-1.5"
+              className="px-3.5 py-2.5 rounded-lg border border-slate-700/90 bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white transition text-xs font-mono flex items-center gap-1.5"
               title="Copy Email Address"
               aria-label="Copy Email Address"
             >
@@ -76,19 +76,19 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
               ) : (
                 <>
                   <Copy className="w-4 h-4" />
-                  <span className="hidden sm:inline">Copy Email</span>
+                  <span>Copy Email</span>
                 </>
               )}
             </button>
           </div>
 
           {/* Social Icons Row */}
-          <div className="flex items-center gap-4 pt-4 border-t border-slate-800/80 text-slate-400">
+          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800/80 text-slate-300">
             <a
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900/50 hover:bg-slate-800/80 hover:text-white transition flex items-center gap-2 text-xs font-medium"
+              className="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900/60 hover:bg-slate-800/80 hover:text-white transition flex items-center gap-2 text-xs font-medium"
             >
               <GithubIcon className="w-4 h-4" /> GitHub
             </a>
@@ -96,12 +96,12 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900/50 hover:bg-slate-800/80 hover:text-white transition flex items-center gap-2 text-xs font-medium"
+              className="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900/60 hover:bg-slate-800/80 hover:text-white transition flex items-center gap-2 text-xs font-medium"
             >
               <LinkedinIcon className="w-4 h-4" /> LinkedIn
             </a>
-            <span className="text-xs text-slate-600">|</span>
-            <span className="text-xs text-slate-500 font-mono">Based in {personalInfo.location}</span>
+            <span className="hidden sm:inline text-xs text-slate-600" aria-hidden="true">|</span>
+            <span className="text-xs text-slate-400 font-mono whitespace-nowrap">Based in {personalInfo.location}</span>
           </div>
         </div>
 
@@ -114,7 +114,13 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
             {/* Rounded containment container */}
             <div className="relative aspect-[4/5] rounded-2xl border border-slate-800/80 shadow-xl shadow-violet-500/5 overflow-hidden bg-slate-950">
               <img
-                src={`${import.meta.env.BASE_URL}profile.png`}
+                src={`${import.meta.env.BASE_URL}profile-680.webp`}
+                srcSet={`${import.meta.env.BASE_URL}profile-340.webp 340w, ${import.meta.env.BASE_URL}profile-680.webp 680w`}
+                sizes="(max-width: 640px) 280px, 340px"
+                width="680"
+                height="907"
+                fetchPriority="high"
+                decoding="async"
                 alt={personalInfo.name}
                 className="w-full h-full object-cover object-top filter brightness-[0.98] contrast-[1.02] group-hover:scale-105 transition-all duration-700 rounded-2xl"
                 onError={(e) => {
@@ -122,10 +128,10 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
                 }}
               />
 
-              {/* Gradient overlays: subtle top & edge vignette plus bottom dark fade to blend stark white studio background into dark theme */}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-slate-950/10 pointer-events-none" />
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(2,6,23,0.35)_100%)] pointer-events-none" />
-              <div className="absolute inset-0 ring-1 ring-inset ring-slate-800/80 rounded-2xl pointer-events-none" />
+              {/* Gradient overlays: blend studio backdrop smoothly into the dark surface */}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-slate-950/40 pointer-events-none" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(2,6,23,0.55)_100%)] pointer-events-none" />
+              <div className="absolute inset-0 ring-1 ring-inset ring-slate-700/70 rounded-2xl pointer-events-none" />
             </div>
           </div>
         </div>

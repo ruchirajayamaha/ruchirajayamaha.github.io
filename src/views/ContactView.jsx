@@ -17,43 +17,44 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
   const emailFallbackHref = `mailto:${personalInfo.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(form.message)}`;
 
   return (
-    <div className="py-6 min-h-[75vh] flex flex-col justify-center">
-      <div className="max-w-4xl mx-auto w-full space-y-8">
-        
-        {/* Header & Quick Metadata Pills */}
-        <div className="text-center space-y-4">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Let's Connect for Opportunities</h2>
-          <p className="text-slate-400 text-sm max-w-xl mx-auto leading-relaxed">
-            I am actively preparing for an internship opportunity in Data Science, Machine Learning, or Analytics. Reach out directly for collaboration or interview inquiries.
+    <div className="space-y-8 py-4">
+      {/* Header & Quick Metadata Pills (aligned with all other views) */}
+      <div className="space-y-4">
+        <div>
+          <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Get in Touch</span>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Let's Connect for Opportunities</h1>
+          <p className="text-slate-400 text-sm max-w-2xl mt-1.5 leading-relaxed">
+            Open for Data Science, Machine Learning, and Quantitative Analytics roles or internships. Reach out directly for interviews, research, or collaboration inquiries.
           </p>
-
-          {/* Quick Metadata Badges */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-mono font-medium shadow-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              Status: Available in 3 Months
-            </div>
-
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-mono font-medium shadow-sm">
-              <MapPin className="w-3.5 h-3.5 text-indigo-400" />
-              Location: Colombo, Sri Lanka (UTC+05:30)
-            </div>
-          </div>
         </div>
 
-        {/* Grid: Web3Forms Form & Secondary Channels */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Quick Metadata Badges */}
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-mono font-medium shadow-sm">
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            {personalInfo.status}
+          </div>
+
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-mono font-medium shadow-sm">
+            <MapPin className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+            Colombo, Sri Lanka (UTC+05:30)
+          </div>
+        </div>
+      </div>
+
+      {/* Grid: Web3Forms Form & Secondary Channels */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left: Glassmorphic Contact Form */}
-          <div className="lg:col-span-7 bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
-              <h3 className="text-base font-bold text-white flex items-center gap-2 font-mono uppercase tracking-wider text-indigo-400">
+          <div className="lg:col-span-7 bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-4">
+              <h2 className="text-sm sm:text-base font-bold flex items-center gap-2 font-mono uppercase tracking-wider text-indigo-400">
                 <Send className="w-4 h-4 text-indigo-400" /> Direct Inquiry Form
-              </h3>
-              <span className="text-[10px] font-mono text-slate-500 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
+              </h2>
+              <span className="text-[11px] font-mono text-slate-400 bg-slate-950 px-2.5 py-0.5 rounded border border-slate-800">
                 Powered by Web3Forms
               </span>
             </div>
@@ -120,7 +121,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
                   type="text"
                   required
                   autoComplete="name"
-                  placeholder="e.g. Sarah Jenkins"
+                  placeholder="Your full name"
                   value={form.name}
                   onChange={(e) => updateField('name', e.target.value)}
                   aria-invalid={Boolean(fieldErrors.name)}
@@ -160,6 +161,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
                 onChange={(e) => updateField('subject', e.target.value)}
                 className={inputClass(false)}
               >
+                <option value="Data Science / ML Role">Data Science / ML Role</option>
                 <option value="Internship Opportunity">Internship Opportunity</option>
                 <option value="Quant / ML Collaboration">Quant / ML Collaboration</option>
                 <option value="General Inquiry">General Inquiry</option>
@@ -206,10 +208,10 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
 
           {/* Right: Secondary Contact Options Card */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl">
-              <h3 className="text-base font-bold text-white font-mono uppercase tracking-wider text-indigo-400 border-b border-slate-800/80 pb-3">
+            <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl">
+              <h2 className="text-sm sm:text-base font-bold font-mono uppercase tracking-wider text-indigo-400 border-b border-slate-800/80 pb-3">
                 Secondary Channels
-              </h3>
+              </h2>
               
               <div className="space-y-3">
                 <a
@@ -239,7 +241,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
                   {copiedEmail ? (
                     <Check className="w-4 h-4 text-emerald-400" />
                   ) : (
-                    <span className="text-[10px] text-slate-500 font-mono">Gmail</span>
+                    <span className="text-[11px] text-slate-400 font-mono">Clipboard</span>
                   )}
                 </button>
 
@@ -252,7 +254,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
                   <span className="flex items-center gap-2">
                     <LinkedinIcon className="w-4 h-4 text-sky-400" /> Connect on LinkedIn
                   </span>
-                  <ExternalLink className="w-4 h-4 text-slate-500" />
+                  <ExternalLink className="w-4 h-4 text-slate-400" />
                 </a>
               </div>
             </div>
@@ -263,7 +265,6 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
             </div>
           </div>
 
-        </div>
       </div>
     </div>
   );

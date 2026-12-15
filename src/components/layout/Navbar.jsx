@@ -71,7 +71,7 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
           >
             <Search className="w-4 h-4 text-slate-300" />
             <span className="hidden sm:inline lg:hidden 2xl:inline">Search</span>
-            <kbd className="hidden sm:inline lg:hidden xl:inline font-mono text-[11px] text-slate-400 bg-slate-950/80 px-1.5 py-0.5 rounded border border-slate-800">{IS_MAC ? '⌘K' : 'Ctrl K'}</kbd>
+            <kbd className="hidden sm:inline lg:hidden xl:inline font-mono text-[11px] text-slate-300 bg-slate-950/90 px-1.5 py-0.5 rounded border border-slate-700/80">{IS_MAC ? '⌘K' : 'Ctrl K'}</kbd>
           </button>
 
           <button

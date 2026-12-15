@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Activity,
@@ -25,18 +25,45 @@ import ResumeModal from './components/modals/ResumeModal';
 import CommandPalette from './components/ui/CommandPalette';
 import { GithubIcon, LinkedinIcon } from './components/ui/SocialIcons';
 import Toast from './components/ui/Toast';
-import AboutView from './views/AboutView';
-import CertificatesView from './views/CertificatesView';
-import CompetenciesView from './views/CompetenciesView';
-import ContactView from './views/ContactView';
-import EducationView from './views/EducationView';
 import HomeView from './views/HomeView';
-import ProjectsView from './views/ProjectsView';
+
+// Home ships in the main bundle; every other view is split out and prefetched once the page is idle.
+const viewLoaders = {
+  about: () => import('./views/AboutView'),
+  competencies: () => import('./views/CompetenciesView'),
+  projects: () => import('./views/ProjectsView'),
+  education: () => import('./views/EducationView'),
+  certificates: () => import('./views/CertificatesView'),
+  contact: () => import('./views/ContactView'),
+};
+
+const AboutView = lazy(viewLoaders.about);
+const CompetenciesView = lazy(viewLoaders.competencies);
+const ProjectsView = lazy(viewLoaders.projects);
+const EducationView = lazy(viewLoaders.education);
+const CertificatesView = lazy(viewLoaders.certificates);
+const ContactView = lazy(viewLoaders.contact);
+
+const TAB_IDS = new Set(navItems.map((item) => item.id));
+
+// Each tab gets its own URL (#projects, #certificates, ...) so links can be shared and Back works.
+const tabFromHash = () => {
+  const id = window.location.hash.replace(/^#\/?/, '');
+  return TAB_IDS.has(id) ? id : 'home';
+};
 
 const openExternal = (url) => window.open(url, '_blank', 'noopener,noreferrer');
 
+function ViewFallback() {
+  return (
+    <div className="min-h-[50vh] flex items-center justify-center" role="status" aria-label="Loading section">
+      <span className="w-6 h-6 rounded-full border-2 border-slate-700 border-t-indigo-400 animate-spin" />
+    </div>
+  );
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState('home');
+  const [activeTab, setActiveTab] = useState(tabFromHash);
   const [activeProject, setActiveProject] = useState(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
@@ -47,15 +74,43 @@ export default function App() {
   const { copiedEmail, copyEmail } = useCopyEmail(showToast);
   const contact = useContactForm(showToast);
 
-  const handleTabChange = useCallback((tabId) => {
+  const navigate = useCallback((tabId, { scroll = true } = {}) => {
     setActiveTab(tabId);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const nextHash = tabId === 'home' ? '' : `#${tabId}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash || `${window.location.pathname}${window.location.search}`);
+    }
+    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  const handleTabChange = useCallback((tabId) => navigate(tabId), [navigate]);
 
   const closeResume = useCallback(() => setIsResumeOpen(false), []);
   const closePalette = useCallback(() => setIsPaletteOpen(false), []);
   const closeProject = useCallback(() => setActiveProject(null), []);
   const clearLabScroll = useCallback(() => setScrollToLab(false), []);
+
+  // Browser Back / Forward, or a hand-edited hash, moves between tabs.
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveTab(tabFromHash());
+      setActiveProject(null);
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Warm the other views in the background so switching tabs stays instant.
+  useEffect(() => {
+    const prefetch = () => Object.values(viewLoaders).forEach((load) => load());
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(prefetch, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(prefetch, 1500);
+    return () => window.clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     document.title = navItems.find((item) => item.id === activeTab).title;
@@ -83,7 +138,7 @@ export default function App() {
       icon: Activity,
       keywords: 'monte carlo gbm simulation var sharpe interactive',
       run: () => {
-        setActiveTab('home');
+        navigate('home', { scroll: false });
         setScrollToLab(true);
       },
     },
@@ -97,16 +152,15 @@ export default function App() {
     { id: 'copy-email', label: 'Copy Email', group: 'Action', icon: Copy, keywords: 'address clipboard', run: () => copyEmail() },
     { id: 'github', label: 'GitHub', group: 'Link', icon: GithubIcon, keywords: 'code repositories source', run: () => openExternal(personalInfo.github) },
     { id: 'linkedin', label: 'LinkedIn', group: 'Link', icon: LinkedinIcon, keywords: 'profile network', run: () => openExternal(personalInfo.linkedin) },
-  ], [copyEmail, handleTabChange]);
+  ], [copyEmail, handleTabChange, navigate]);
 
   const copyProps = { onCopyEmail: copyEmail, copiedEmail };
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500/30 selection:text-indigo-200 flex flex-col justify-between relative overflow-x-hidden">
-      {/* Background Ambience Gradients & Stochastic Grid */}
+      {/* Background ambience: static gradients instead of large blur filters, so scrolling stays smooth on phones */}
       <div className="fixed inset-0 -z-10 bg-stochastic-grid opacity-35 pointer-events-none" />
-      <div className="fixed top-0 left-1/4 -z-10 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[130px] pointer-events-none" />
-      <div className="fixed bottom-1/4 right-1/4 -z-10 w-[500px] h-[500px] bg-emerald-600/10 rounded-full blur-[130px] pointer-events-none" />
+      <div className="fixed inset-0 -z-10 bg-ambient pointer-events-none" />
 
       <Navbar
         activeTab={activeTab}
@@ -116,7 +170,7 @@ export default function App() {
       />
 
       {/* Main SPA Content Container */}
-      <main className="max-w-6xl mx-auto px-6 py-8 md:py-12 flex-1 w-full flex flex-col justify-start md:justify-center min-h-[calc(100vh-14rem)]">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-12 flex-1 w-full flex flex-col justify-start md:justify-center min-h-[calc(100vh-14rem)]">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -126,15 +180,17 @@ export default function App() {
             exit="exit"
             className="my-auto w-full"
           >
-            {activeTab === 'home' && (
-              <HomeView onNavigate={handleTabChange} {...copyProps} scrollToLab={scrollToLab} onLabScrolled={clearLabScroll} />
-            )}
-            {activeTab === 'about' && <AboutView onNavigate={handleTabChange} />}
-            {activeTab === 'competencies' && <CompetenciesView />}
-            {activeTab === 'projects' && <ProjectsView onOpenProject={setActiveProject} />}
-            {activeTab === 'education' && <EducationView onNavigate={handleTabChange} />}
-            {activeTab === 'certificates' && <CertificatesView />}
-            {activeTab === 'contact' && <ContactView contact={contact} {...copyProps} />}
+            <Suspense fallback={<ViewFallback />}>
+              {activeTab === 'home' && (
+                <HomeView onNavigate={handleTabChange} {...copyProps} scrollToLab={scrollToLab} onLabScrolled={clearLabScroll} />
+              )}
+              {activeTab === 'about' && <AboutView onNavigate={handleTabChange} />}
+              {activeTab === 'competencies' && <CompetenciesView />}
+              {activeTab === 'projects' && <ProjectsView onOpenProject={setActiveProject} />}
+              {activeTab === 'education' && <EducationView onNavigate={handleTabChange} />}
+              {activeTab === 'certificates' && <CertificatesView />}
+              {activeTab === 'contact' && <ContactView contact={contact} {...copyProps} />}
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>

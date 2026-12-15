@@ -11,7 +11,7 @@ export default function EducationView({ onNavigate }) {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Academic Background</span>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Education</h2>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Education</h1>
         </div>
 
         {onNavigate && (

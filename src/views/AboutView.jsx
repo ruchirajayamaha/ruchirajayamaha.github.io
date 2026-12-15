@@ -5,12 +5,12 @@ export default function AboutView({ onNavigate }) {
     <div className="space-y-8 py-4">
       <div>
         <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Background & Focus</span>
-        <h2 className="text-3xl font-bold tracking-tight text-white mt-1">About Ruchira Jayamaha</h2>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">About Ruchira Jayamaha</h1>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Main Bio Card */}
-        <div className="lg:col-span-7 bg-slate-900/60 border border-slate-800/90 rounded-2xl p-6 sm:p-8 space-y-6 flex flex-col justify-between hover:border-slate-700/80 transition shadow-lg">
+        <div className="lg:col-span-7 bg-slate-900/60 border border-slate-800/90 rounded-2xl p-6 sm:p-8 space-y-6 hover:border-slate-700/80 transition shadow-lg">
           <div className="space-y-4">
             <p className="text-slate-300 text-base leading-relaxed">
               I am a final-year <strong className="text-white">B.Sc. (Hons) in Financial Mathematics and Industrial Statistics</strong> undergraduate at the <strong className="text-white">University of Ruhuna, Sri Lanka</strong>, holding an <strong className="text-white">Advanced Diploma in Data Science</strong> from NIBM and the <strong className="text-white">Microsoft Power BI Data Analyst Professional Certificate</strong> via <strong className="text-white">Coursera</strong>.
@@ -25,11 +25,11 @@ export default function AboutView({ onNavigate }) {
 
           <div className="pt-4 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-              <span className="text-slate-500 block">Current Academic Status</span>
+              <span className="text-slate-400 block">Current Academic Status</span>
               <span className="text-emerald-400 font-semibold">Undergraduate (Final Year)</span>
             </div>
             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-              <span className="text-slate-500 block">Primary Specialization</span>
+              <span className="text-slate-400 block">Primary Specialization</span>
               <span className="text-indigo-400 font-semibold">Financial Math & Ind. Statistics</span>
             </div>
           </div>
@@ -47,8 +47,8 @@ export default function AboutView({ onNavigate }) {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 text-center">
-                <span className="text-2xl font-bold text-indigo-400 font-mono block">3+</span>
-                <span className="text-[11px] text-slate-400">Quant & ML Models</span>
+                <span className="text-2xl font-bold text-indigo-400 font-mono block">22.6%</span>
+                <span className="text-[11px] text-slate-400">Brier Score Gain (CSE)</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 text-center">
                 <span className="text-2xl font-bold text-emerald-400 font-mono block">0.88</span>
