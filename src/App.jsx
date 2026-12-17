@@ -26,6 +26,10 @@ import CommandPalette from './components/ui/CommandPalette';
 import { GithubIcon, LinkedinIcon } from './components/ui/SocialIcons';
 import Toast from './components/ui/Toast';
 import HomeView from './views/HomeView';
+import MaintenanceView from './views/MaintenanceView';
+
+// Flip to `false` and push to restore full public access immediately.
+const MAINTENANCE_MODE = true;
 
 // Home ships in the main bundle; every other view is split out and prefetched once the page is idle.
 const viewLoaders = {
@@ -103,6 +107,7 @@ export default function App() {
 
   // Warm the other views in the background so switching tabs stays instant.
   useEffect(() => {
+    if (MAINTENANCE_MODE) return undefined;
     const prefetch = () => Object.values(viewLoaders).forEach((load) => load());
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(prefetch, { timeout: 3000 });
@@ -113,10 +118,12 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (MAINTENANCE_MODE) return;
     document.title = navItems.find((item) => item.id === activeTab).title;
   }, [activeTab]);
 
   useEffect(() => {
+    if (MAINTENANCE_MODE) return undefined;
     const handleShortcut = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -155,6 +162,15 @@ export default function App() {
   ], [copyEmail, handleTabChange, navigate]);
 
   const copyProps = { onCopyEmail: copyEmail, copiedEmail };
+
+  if (MAINTENANCE_MODE) {
+    return (
+      <>
+        <MaintenanceView {...copyProps} />
+        <Toast toast={toast} />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500/30 selection:text-indigo-200 flex flex-col justify-between relative overflow-x-hidden">
