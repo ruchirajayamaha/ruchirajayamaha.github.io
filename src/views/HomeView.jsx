@@ -221,7 +221,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           <div>
             <h3 className="font-bold text-slate-100 group-hover:text-amber-300 transition">Certificates</h3>
             <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Verified Microsoft Power BI Data Analyst (Coursera) & Machine Learning credentials.
+              Stanford & DeepLearning.AI Machine Learning, Microsoft Power BI (Coursera), and local credentials.
             </p>
           </div>
         </motion.button>

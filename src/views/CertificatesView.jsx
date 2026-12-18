@@ -29,6 +29,14 @@ function MicrosoftMark() {
   );
 }
 
+function DeepLearningMark() {
+  return (
+    <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-rose-600 via-red-600 to-indigo-600 flex items-center justify-center shadow-sm border border-rose-400/30">
+      <BrainCircuit className="w-4 h-4 text-white" />
+    </div>
+  );
+}
+
 function Zero2LabMark() {
   return (
     <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-sky-600 to-cyan-400 flex items-center justify-center shadow-sm">
@@ -39,6 +47,7 @@ function Zero2LabMark() {
 
 function IssuerBadge({ brand }) {
   if (brand === 'microsoft') return <MicrosoftMark />;
+  if (brand === 'deeplearning') return <DeepLearningMark />;
   if (brand === 'zero2lab') return <Zero2LabMark />;
   return <Award className="w-6 h-6 text-indigo-400" />;
 }
