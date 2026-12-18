@@ -30,7 +30,7 @@ import MaintenanceView from './views/MaintenanceView';
 
 // Flip `MAINTENANCE_ENABLED` to `false` and push to restore full public access immediately.
 // Local dev server (`npm run dev`) bypasses maintenance mode so you can preview edits privately.
-const MAINTENANCE_ENABLED = true;
+const MAINTENANCE_ENABLED = false;
 const MAINTENANCE_MODE = MAINTENANCE_ENABLED && import.meta.env.PROD;
 
 // Home ships in the main bundle; every other view is split out and prefetched once the page is idle.
