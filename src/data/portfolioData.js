@@ -303,6 +303,37 @@ export const educationData = [
 export const certificationsData = [
     {
         id: 1,
+        brand: "deeplearning",
+        title: "Machine Learning Specialization",
+        issuer: "Stanford Online & DeepLearning.AI",
+        platform: "Coursera",
+        status: "Verified Specialization",
+        date: "Dec 2026",
+        period: "3-Course Specialization",
+        credentialId: "64O9LQAMOJE4",
+        credentialUrl: "https://coursera.org/verify/specialization/64O9LQAMOJE4",
+        verifyLabel: "Verify on Coursera",
+        pdfUrl: `${import.meta.env.BASE_URL}certificates/stanford-deeplearning-ml-specialization.pdf`,
+        thumb1x: `${import.meta.env.BASE_URL}certificates/stanford-ml-thumb-1x.webp`,
+        thumb2x: `${import.meta.env.BASE_URL}certificates/stanford-ml-thumb-2x.webp`,
+        previewImage: `${import.meta.env.BASE_URL}certificates/stanford-ml-preview.webp`,
+        summary: "Authorized by Stanford Online and DeepLearning.AI and offered through Coursera. Completed the 3-course specialization covering supervised regression and classification, neural networks and tree ensembles, model diagnostics, unsupervised clustering, anomaly detection, recommender systems, and reinforcement learning.",
+        skills: [
+            "Supervised Learning",
+            "Neural Networks (TensorFlow)",
+            "Decision Trees & Ensembles",
+            "Clustering & Anomaly Detection",
+            "Recommender Systems",
+            "Reinforcement Learning"
+        ],
+        courses: [
+            "Supervised Machine Learning: Regression and Classification",
+            "Advanced Learning Algorithms",
+            "Unsupervised Learning, Recommenders, Reinforcement Learning"
+        ]
+    },
+    {
+        id: 2,
         brand: "microsoft",
         title: "Microsoft Power BI Data Analyst Professional Certificate",
         issuer: "Microsoft",
