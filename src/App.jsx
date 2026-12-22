@@ -8,6 +8,7 @@ import {
   FolderGit2,
   GraduationCap,
   Home,
+  Layers,
   Mail,
   Sparkles,
   User,
@@ -38,6 +39,7 @@ const viewLoaders = {
   about: () => import('./views/AboutView'),
   competencies: () => import('./views/CompetenciesView'),
   projects: () => import('./views/ProjectsView'),
+  quantfin: () => import('./views/QuantfinCaseStudyView'),
   education: () => import('./views/EducationView'),
   certificates: () => import('./views/CertificatesView'),
   contact: () => import('./views/ContactView'),
@@ -46,16 +48,21 @@ const viewLoaders = {
 const AboutView = lazy(viewLoaders.about);
 const CompetenciesView = lazy(viewLoaders.competencies);
 const ProjectsView = lazy(viewLoaders.projects);
+const QuantfinCaseStudyView = lazy(viewLoaders.quantfin);
 const EducationView = lazy(viewLoaders.education);
 const CertificatesView = lazy(viewLoaders.certificates);
 const ContactView = lazy(viewLoaders.contact);
 
 const TAB_IDS = new Set(navItems.map((item) => item.id));
+const CASE_STUDY_SLUG = 'quantfin-360';
 
-// Each tab gets its own URL (#projects, #certificates, ...) so links can be shared and Back works.
-const tabFromHash = () => {
-  const id = window.location.hash.replace(/^#\/?/, '');
-  return TAB_IDS.has(id) ? id : 'home';
+// Each tab and flagship case study gets its own URL (#projects, #projects/quantfin-360, ...) so links share and Back works.
+const routeFromHash = () => {
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  if (raw === `projects/${CASE_STUDY_SLUG}`) {
+    return { tab: 'projects', slug: CASE_STUDY_SLUG };
+  }
+  return { tab: TAB_IDS.has(raw) ? raw : 'home', slug: null };
 };
 
 const openExternal = (url) => window.open(url, '_blank', 'noopener,noreferrer');
@@ -69,37 +76,41 @@ function ViewFallback() {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState(tabFromHash);
+  const [route, setRoute] = useState(routeFromHash);
   const [activeProject, setActiveProject] = useState(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [scrollToLab, setScrollToLab] = useState(false);
+
+  const activeTab = route.tab;
+  const activeSlug = route.slug;
 
   const { pageVariants } = useMotionVariants();
   const { toast, showToast } = useToast();
   const { copiedEmail, copyEmail } = useCopyEmail(showToast);
   const contact = useContactForm(showToast);
 
-  const navigate = useCallback((tabId, { scroll = true } = {}) => {
-    setActiveTab(tabId);
-    const nextHash = tabId === 'home' ? '' : `#${tabId}`;
+  const navigate = useCallback((tabId, { scroll = true, slug = null } = {}) => {
+    setRoute({ tab: tabId, slug });
+    const nextHash = slug ? `#${tabId}/${slug}` : (tabId === 'home' ? '' : `#${tabId}`);
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash || `${window.location.pathname}${window.location.search}`);
     }
     if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleTabChange = useCallback((tabId) => navigate(tabId), [navigate]);
+  const handleTabChange = useCallback((tabId) => navigate(tabId, { slug: null }), [navigate]);
+  const openQuantfinCaseStudy = useCallback(() => navigate('projects', { slug: CASE_STUDY_SLUG }), [navigate]);
 
   const closeResume = useCallback(() => setIsResumeOpen(false), []);
   const closePalette = useCallback(() => setIsPaletteOpen(false), []);
   const closeProject = useCallback(() => setActiveProject(null), []);
   const clearLabScroll = useCallback(() => setScrollToLab(false), []);
 
-  // Browser Back / Forward, or a hand-edited hash, moves between tabs.
+  // Browser Back / Forward, or a hand-edited hash, moves between tabs and case studies.
   useEffect(() => {
     const handlePopState = () => {
-      setActiveTab(tabFromHash());
+      setRoute(routeFromHash());
       setActiveProject(null);
       window.scrollTo({ top: 0 });
     };
@@ -121,8 +132,12 @@ export default function App() {
 
   useEffect(() => {
     if (MAINTENANCE_MODE) return;
+    if (activeSlug === CASE_STUDY_SLUG) {
+      document.title = 'QUANTFIN 360 Case Study | Ruchira Jayamaha';
+      return;
+    }
     document.title = navItems.find((item) => item.id === activeTab).title;
-  }, [activeTab]);
+  }, [activeTab, activeSlug]);
 
   useEffect(() => {
     if (MAINTENANCE_MODE) return undefined;
@@ -139,7 +154,8 @@ export default function App() {
   }, []);
 
   const commands = useMemo(() => [
-    { id: 'projects', label: 'Projects', group: 'Page', icon: FolderGit2, keywords: 'garch churn shap simplex models work', run: () => handleTabChange('projects') },
+    { id: 'quantfin-360', label: 'QUANTFIN 360 (Case Study)', group: 'Flagship', icon: Layers, keywords: 'quantfin 360 power bi dax duckdb sql portfolio optimization risk backtesting ewma var business intelligence', run: openQuantfinCaseStudy },
+    { id: 'projects', label: 'Projects', group: 'Page', icon: FolderGit2, keywords: 'quantfin power bi dax garch churn shap simplex models work financial analytics', run: () => handleTabChange('projects') },
     {
       id: 'quant-lab',
       label: 'Quant Lab',
@@ -161,7 +177,7 @@ export default function App() {
     { id: 'copy-email', label: 'Copy Email', group: 'Action', icon: Copy, keywords: 'address clipboard', run: () => copyEmail() },
     { id: 'github', label: 'GitHub', group: 'Link', icon: GithubIcon, keywords: 'code repositories source', run: () => openExternal(personalInfo.github) },
     { id: 'linkedin', label: 'LinkedIn', group: 'Link', icon: LinkedinIcon, keywords: 'profile network', run: () => openExternal(personalInfo.linkedin) },
-  ], [copyEmail, handleTabChange, navigate]);
+  ], [copyEmail, handleTabChange, navigate, openQuantfinCaseStudy]);
 
   const copyProps = { onCopyEmail: copyEmail, copiedEmail };
 
@@ -191,7 +207,7 @@ export default function App() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-12 flex-1 w-full flex flex-col justify-start md:justify-center min-h-[calc(100vh-14rem)]">
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeTab}
+            key={activeSlug ? `${activeTab}-${activeSlug}` : activeTab}
             variants={pageVariants}
             initial="initial"
             animate="animate"
@@ -200,11 +216,22 @@ export default function App() {
           >
             <Suspense fallback={<ViewFallback />}>
               {activeTab === 'home' && (
-                <HomeView onNavigate={handleTabChange} {...copyProps} scrollToLab={scrollToLab} onLabScrolled={clearLabScroll} />
+                <HomeView
+                  onNavigate={handleTabChange}
+                  onOpenQuantfin={openQuantfinCaseStudy}
+                  {...copyProps}
+                  scrollToLab={scrollToLab}
+                  onLabScrolled={clearLabScroll}
+                />
               )}
               {activeTab === 'about' && <AboutView onNavigate={handleTabChange} />}
               {activeTab === 'competencies' && <CompetenciesView />}
-              {activeTab === 'projects' && <ProjectsView onOpenProject={setActiveProject} />}
+              {activeTab === 'projects' && activeSlug === CASE_STUDY_SLUG && (
+                <QuantfinCaseStudyView onBack={() => handleTabChange('projects')} />
+              )}
+              {activeTab === 'projects' && !activeSlug && (
+                <ProjectsView onOpenProject={setActiveProject} onOpenQuantfin={openQuantfinCaseStudy} />
+              )}
               {activeTab === 'education' && <EducationView onNavigate={handleTabChange} />}
               {activeTab === 'certificates' && <CertificatesView />}
               {activeTab === 'contact' && <ContactView contact={contact} {...copyProps} />}
