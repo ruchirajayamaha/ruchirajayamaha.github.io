@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 807" width="1440" height="807" role="img" aria-label="Enterprise Customer Churn with Explainable AI — Methodology and Mathematical Formulation">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050B16"/>
+      <stop offset="60%" stop-color="#091324"/>
+      <stop offset="100%" stop-color="#0C192E"/>
+    </linearGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1" fill="#1E2F4A" opacity="0.75"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="807" fill="url(#bg)"/>
+  <rect width="1440" height="807" fill="url(#dots)"/>
+  <rect x="0" y="0" width="1440" height="4" fill="#34D399" opacity="0.75"/>
+
+  <!-- Header -->
+  <text x="64" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#34D399" letter-spacing="1.6">CLASSIFICATION &amp; FEATURE ATTRIBUTION</text>
+  <text x="64" y="110" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="34" font-weight="800" fill="#F8FAFC" letter-spacing="-0.4">Enterprise Customer Churn with Explainable AI</text>
+  <text x="1376" y="64" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#64748B">METHODOLOGY ILLUSTRATION</text>
+
+  <!-- Primary Mathematical Formulation Panel -->
+  <rect x="64" y="148" width="1312" height="206" rx="18" fill="#0B1526" stroke="#059669" stroke-width="1.6"/>
+  <rect x="64" y="148" width="6" height="206" rx="3" fill="#34D399"/>
+  <text x="104" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#34D399" letter-spacing="1.4">SHAPLEY FEATURE ATTRIBUTION  ·  EXACT TREESHAP ADDITIVITY</text>
+  <text x="720" y="256" text-anchor="middle" font-family="Georgia, Cambria, Times New Roman, serif" font-size="40" font-style="italic" fill="#F8FAFC">φ<tspan baseline-shift="sub" font-size="25">i</tspan>  =  ∑  [ |S|! (|N| − |S| − 1)! / |N|! ]  ·  ( v(S ∪ {i}) − v(S) )</text>
+  <text x="720" y="314" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#94A3B8">Additivity:  ∑ φ<tspan baseline-shift="sub" font-size="12">i</tspan> = f(x) − E[f(X)]    ·    Exact polynomial-time computation via TreeSHAP</text>
+
+  <!-- Pipeline Section Label -->
+  <text x="64" y="396" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#94A3B8" letter-spacing="1.5">DOCUMENTED IMPLEMENTATION PIPELINE</text>
+  
+    <rect x="64" y="418" width="312" height="172" rx="14" fill="#0F1B2E" stroke="#24354E" stroke-width="1.4"/>
+    <rect x="86" y="438" width="76" height="24" rx="6" fill="#0C2926" stroke="#059669" stroke-width="1"/>
+    <text x="124" y="454" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#34D399">STEP 01</text>
+    <text x="86" y="492" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#F1F5F9">SQL Feature Windows</text>
+    <text x="86" y="526" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">Rolling usage &amp; engagement</text>
+    <text x="86" y="549" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">aggregated via window CTEs.</text>
+    <line x1="380" y1="504" x2="392" y2="504" stroke="#34D399" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="396" y="418" width="312" height="172" rx="14" fill="#0F1B2E" stroke="#24354E" stroke-width="1.4"/>
+    <rect x="418" y="438" width="76" height="24" rx="6" fill="#0C2926" stroke="#059669" stroke-width="1"/>
+    <text x="456" y="454" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#34D399">STEP 02</text>
+    <text x="418" y="492" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#F1F5F9">SMOTE-Tomek</text>
+    <text x="418" y="526" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">Applied inside training folds</text>
+    <text x="418" y="549" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">only to preserve test prevalence.</text>
+    <line x1="712" y1="504" x2="724" y2="504" stroke="#34D399" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="728" y="418" width="312" height="172" rx="14" fill="#0F1B2E" stroke="#24354E" stroke-width="1.4"/>
+    <rect x="750" y="438" width="76" height="24" rx="6" fill="#0C2926" stroke="#059669" stroke-width="1"/>
+    <text x="788" y="454" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#34D399">STEP 03</text>
+    <text x="750" y="492" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#F1F5F9">LightGBM Model</text>
+    <text x="750" y="526" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">Gradient-boosted trees rank</text>
+    <text x="750" y="549" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">at-risk accounts by churn score.</text>
+    <line x1="1044" y1="504" x2="1056" y2="504" stroke="#34D399" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="1060" y="418" width="312" height="172" rx="14" fill="#0F1B2E" stroke="#24354E" stroke-width="1.4"/>
+    <rect x="1082" y="438" width="76" height="24" rx="6" fill="#0C2926" stroke="#059669" stroke-width="1"/>
+    <text x="1120" y="454" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#34D399">STEP 04</text>
+    <text x="1082" y="492" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#F1F5F9">TreeSHAP Engine</text>
+    <text x="1082" y="526" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">Per-account factor attribution</text>
+    <text x="1082" y="549" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">for stakeholder summary views.</text>
+    
+
+  <!-- Verified Metrics Strip -->
+  
+    <rect x="64" y="628" width="420" height="86" rx="12" fill="#0B1526" stroke="#1E304A" stroke-width="1.2"/>
+    <text x="86" y="657" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#94A3B8" letter-spacing="0.8">VALIDATION SCHEME</text>
+    <text x="86" y="692" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="20.5" font-weight="700" fill="#F8FAFC">Stratified 5-Fold (In-Fold Resample)</text>
+    <rect x="510" y="628" width="420" height="86" rx="12" fill="#0B1526" stroke="#1E304A" stroke-width="1.2"/>
+    <text x="532" y="657" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#94A3B8" letter-spacing="0.8">EVALUATION METRICS</text>
+    <text x="532" y="692" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="20.5" font-weight="700" fill="#F8FAFC">0.88 ROC-AUC  ·  0.74 PR-AUC</text>
+    <rect x="956" y="628" width="420" height="86" rx="12" fill="#0B1526" stroke="#1E304A" stroke-width="1.2"/>
+    <text x="978" y="657" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#94A3B8" letter-spacing="0.8">STACK &amp; SCOPE</text>
+    <text x="978" y="692" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="20.5" font-weight="700" fill="#F8FAFC">Python · Scikit-Learn · LightGBM · SHAP</text>
+
+  <!-- Footer Disclosure -->
+  <text x="64" y="766" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#64748B">Enterprise telecom cohort · PR-AUC reported deliberately for severe class imbalance</text>
+  <text x="1376" y="766" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#64748B">Verified specification · No simulated data</text>
+</svg>

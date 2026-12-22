@@ -6,7 +6,7 @@ export const quantfin360 = {
   hash: '#projects/quantfin-360',
   title: 'QUANTFIN 360',
   subtitle: 'Financial Data Science & Portfolio Intelligence',
-  category: 'Business Intelligence · Financial Analytics · Quantitative Finance',
+  category: 'Power BI Dashboard · Financial Analytics · Quantitative Finance',
   repoUrl: REPO,
   previewImage: `${BASE}01_market_intelligence-preview.webp`,
   previewFullImage: `${BASE}01_market_intelligence.webp`,

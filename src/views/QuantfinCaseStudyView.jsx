@@ -71,7 +71,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
           <div className="p-6 sm:p-8 lg:p-10 space-y-6">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-widest">
               <span className="inline-flex items-center gap-1.5 text-cyan-300 font-semibold">
-                <Layers className="w-3.5 h-3.5" /> Flagship Case Study
+                <Layers className="w-3.5 h-3.5" /> Power BI Dashboard Case Study
               </span>
               <span className="text-slate-600" aria-hidden="true">·</span>
               <span className="text-slate-400">{quantfin360.category}</span>

@@ -56,7 +56,7 @@ const ContactView = lazy(viewLoaders.contact);
 const TAB_IDS = new Set(navItems.map((item) => item.id));
 const CASE_STUDY_SLUG = 'quantfin-360';
 
-// Each tab and flagship case study gets its own URL (#projects, #projects/quantfin-360, ...) so links share and Back works.
+// Each tab and project case study gets its own URL (#projects, #projects/quantfin-360, ...) so links share and Back works.
 const routeFromHash = () => {
   const raw = window.location.hash.replace(/^#\/?/, '');
   if (raw === `projects/${CASE_STUDY_SLUG}`) {
@@ -154,7 +154,7 @@ export default function App() {
   }, []);
 
   const commands = useMemo(() => [
-    { id: 'quantfin-360', label: 'QUANTFIN 360 (Case Study)', group: 'Flagship', icon: Layers, keywords: 'quantfin 360 power bi dax duckdb sql portfolio optimization risk backtesting ewma var business intelligence', run: openQuantfinCaseStudy },
+    { id: 'quantfin-360', label: 'QUANTFIN 360 (Case Study)', group: 'Case Study', icon: Layers, keywords: 'quantfin 360 power bi dax duckdb sql portfolio optimization risk backtesting ewma var business intelligence dashboard', run: openQuantfinCaseStudy },
     { id: 'projects', label: 'Projects', group: 'Page', icon: FolderGit2, keywords: 'quantfin power bi dax garch churn shap simplex models work financial analytics', run: () => handleTabChange('projects') },
     {
       id: 'quant-lab',
@@ -218,7 +218,6 @@ export default function App() {
               {activeTab === 'home' && (
                 <HomeView
                   onNavigate={handleTabChange}
-                  onOpenQuantfin={openQuantfinCaseStudy}
                   {...copyProps}
                   scrollToLab={scrollToLab}
                   onLabScrolled={clearLabScroll}
