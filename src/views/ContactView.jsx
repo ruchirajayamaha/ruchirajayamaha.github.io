@@ -24,7 +24,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
           <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Get in Touch</span>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Let's Connect for Opportunities</h1>
           <p className="text-slate-400 text-sm max-w-2xl mt-1.5 leading-relaxed">
-            Open for Data Science, Machine Learning, and Quantitative Analytics roles or internships. Reach out directly for interviews, research, or collaboration inquiries.
+            Open to Data Analytics, Business Intelligence, Data Science, and Quantitative Finance roles or internships. Reach out directly for interviews, research, or collaboration inquiries.
           </p>
         </div>
 
@@ -161,9 +161,11 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
                 onChange={(e) => updateField('subject', e.target.value)}
                 className={inputClass(false)}
               >
+                <option value="Data Analyst / Business Intelligence Role">Data Analyst / Business Intelligence Role</option>
                 <option value="Data Science / ML Role">Data Science / ML Role</option>
+                <option value="Quantitative Finance / Analytics Role">Quantitative Finance / Analytics Role</option>
                 <option value="Internship Opportunity">Internship Opportunity</option>
-                <option value="Quant / ML Collaboration">Quant / ML Collaboration</option>
+                <option value="Research / Project Collaboration">Research / Project Collaboration</option>
                 <option value="General Inquiry">General Inquiry</option>
               </select>
             </div>
@@ -176,7 +178,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
                 id="contact-message"
                 rows="5"
                 required
-                placeholder="Write your message here regarding internship opportunities or quantitative projects..."
+                placeholder="Write your message here regarding Data Analytics, BI, Data Science, or quantitative opportunities..."
                 value={form.message}
                 onChange={(e) => updateField('message', e.target.value)}
                 aria-invalid={Boolean(fieldErrors.message)}

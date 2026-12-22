@@ -75,5 +75,4 @@
 
   <!-- Footer Disclosure -->
   <text x="64" y="766" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#64748B">Enterprise telecom cohort · PR-AUC reported deliberately for severe class imbalance</text>
-  <text x="1376" y="766" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#64748B">Verified specification · No simulated data</text>
 </svg>

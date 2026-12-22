@@ -1,14 +1,14 @@
 export const personalInfo = {
     name: "Ruchira Jayamaha",
     role: "Financial Mathematics & Industrial Statistics Undergraduate",
-    tagline: "Applying financial mathematics, stochastic processes, and formal statistical inference to production ML systems.",
-    bio: "Final-year Financial Mathematics & Industrial Statistics undergraduate at the University of Ruhuna, holding an Advanced Diploma in Data Science from NIBM. Focused on financial mathematics, time-series forecasting, quantitative modeling, and engineering scalable machine learning pipelines.",
+    tagline: "Applying financial mathematics, stochastic processes, and statistical inference to analytics and machine learning.",
+    bio: "Final-year Financial Mathematics and Industrial Statistics undergraduate at the University of Ruhuna, with an Advanced Diploma in Data Science from NIBM. I use Python, SQL, R and Power BI to explore data, build statistical models and communicate insights, with a particular interest in financial analytics and quantitative research.",
     email: "ruchiralakshithainfo@gmail.com",
     github: "https://github.com/ruchirajayamaha",
     linkedin: "https://www.linkedin.com/in/ruchira-jayamaha",
     website: "https://ruchirajayamaha.me",
     location: "Sri Lanka",
-    status: "Open for Data Science, ML & Quant Analytics Roles"
+    status: "Open to Data Analytics, Business Intelligence, Data Science & Quantitative Finance Opportunities"
 };
 
 export const skillsData = [
@@ -73,7 +73,6 @@ export const projectsData = [
         methodology: "MLE GARCH(1,1) + Expanding Window TimeSeriesSplit (5 Folds)",
         quantChips: ["N=Daily CSE Equities", "T=5-Yr Horizon", "Walk-Forward CV"],
         techStack: ["Python", "Statsmodels", "arch", "XGBoost", "Matplotlib"],
-        githubUrl: "https://github.com/ruchirajayamaha",
         metrics: "Directional Brier score improved 22.6% (0.248 → 0.192) via expanding walk-forward validation — robust across shifting market regimes, not just in-sample.",
         evidence: {
             crossValidation: "Expanding-window TimeSeriesSplit (5 folds)",
@@ -136,8 +135,7 @@ print(f"Walk-forward Brier: {np.mean(scores):.3f}")`
         methodology: "LightGBM + SMOTE-Tomek + TreeSHAP Engine",
         quantChips: ["N=Telecom Cohort", "SMOTE-Tomek", "TreeSHAP Attribution"],
         techStack: ["Python", "Scikit-Learn", "LightGBM", "SHAP", "Power BI"],
-        githubUrl: "https://github.com/ruchirajayamaha",
-        metrics: "0.88 ROC-AUC / 0.74 PR-AUC — PR-AUC reported deliberately for severe class imbalance; TreeSHAP yields instant factor attribution for business stakeholders.",
+        metrics: "0.88 ROC-AUC / 0.74 PR-AUC (reported for class imbalance; note that scikit-learn's average_precision in the illustrative snippet computes step-wise Average Precision rather than trapezoidal PR-AUC). TreeSHAP provides per-account factor attribution.",
         evidence: {
             crossValidation: "Stratified 5-fold, resampling inside training folds",
             evaluationMetric: "ROC-AUC 0.88, PR-AUC 0.74",
@@ -169,6 +167,7 @@ pipeline = Pipeline([
     ("model", LGBMClassifier(n_estimators=400, learning_rate=0.03, verbose=-1)),
 ])
 
+# Note: average_precision computes Average Precision (step-wise summary), closely related to trapezoidal PR-AUC.
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 scores = cross_validate(pipeline, X, y, cv=cv, scoring=["roc_auc", "average_precision"])
 print(scores["test_roc_auc"].mean(), scores["test_average_precision"].mean())
@@ -210,8 +209,7 @@ WINDOW last_3m AS (
         methodology: "Simplex Method + Statistical Process Control (SPC)",
         quantChips: ["Simplex Algorithm", "Multi-Constraint LP", "Shewhart SPC"],
         techStack: ["R", "SciPy Optimize", "NumPy", "Seaborn"],
-        githubUrl: "https://github.com/ruchirajayamaha",
-        metrics: "Modeled an 8.5% reduction in production waste via LP-based resource reallocation, validated against real operational and capacity constraints.",
+        metrics: "Modeled an 8.5% reduction in production waste via LP-based resource reallocation, evaluated against operational and capacity constraints.",
         evidence: {
             crossValidation: "Not applicable: checked against capacity constraints",
             evaluationMetric: "Production waste (8.5% modeled reduction)",

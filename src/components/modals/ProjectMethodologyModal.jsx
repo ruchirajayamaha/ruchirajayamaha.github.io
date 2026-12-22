@@ -43,7 +43,7 @@ function MethodologyPanel({ project }) {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         <EvidenceTag label="Cross-Validation Scheme" value={project.evidence.crossValidation} />
         <EvidenceTag label="Evaluation Metric" value={project.evidence.evaluationMetric} />
-        <EvidenceTag label="Production Readiness" value={project.evidence.productionReadiness} />
+        <EvidenceTag label="Project Status" value={project.evidence.productionReadiness} />
       </div>
 
       {/* LaTeX Equation Container in Modal */}
@@ -97,7 +97,7 @@ function CodePanel({ snippet }) {
         <code>{snippet.code}</code>
       </pre>
       <p className="px-3.5 py-2 border-t border-slate-800 text-[11px] text-slate-500">
-        A condensed sketch of the technique, written for this page. It is not the project's full source.
+        Illustrative sketch of the technique, written for this portfolio page — not the project's original source code.
       </p>
     </div>
   );
@@ -123,7 +123,7 @@ function ProjectDetail({ project, onClose }) {
 
       <div className="pr-10">
         <span className="text-xs font-mono uppercase tracking-widest text-indigo-400 font-semibold">
-          Project Proof of Work & Methodology
+          Methodology & Implementation
         </span>
         <h3 id="project-modal-title" className="text-xl sm:text-2xl font-bold text-white mt-1">
           {project.title}
@@ -152,15 +152,17 @@ function ProjectDetail({ project, onClose }) {
         {activeSnippet ? <CodePanel snippet={activeSnippet} /> : <MethodologyPanel project={project} />}
       </div>
 
-      <div className="flex items-center justify-between pt-4 border-t border-slate-800">
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition flex items-center gap-2"
-        >
-          <GithubIcon className="w-4 h-4" /> View on GitHub
-        </a>
+      <div className={`flex items-center pt-4 border-t border-slate-800 ${project.repoUrl ? 'justify-between' : 'justify-end'}`}>
+        {project.repoUrl && (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition flex items-center gap-2"
+          >
+            <GithubIcon className="w-4 h-4" /> View on GitHub
+          </a>
+        )}
         <button
           onClick={onClose}
           className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs transition"
