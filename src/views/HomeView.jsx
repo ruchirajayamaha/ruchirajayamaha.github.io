@@ -1,13 +1,12 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Award, Binary, BrainCircuit, Check, ChevronRight, Copy, ExternalLink, GraduationCap, Layers, Mail } from 'lucide-react';
+import { ArrowRight, Award, Binary, BrainCircuit, Check, ChevronRight, Copy, GraduationCap, Mail } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
-import { quantfin360 } from '../data/quantfin360Data';
 import { useMotionVariants } from '../lib/motion';
 import { GithubIcon, LinkedinIcon } from '../components/ui/SocialIcons';
 import QuantCanvas from '../components/ui/QuantCanvas';
 
-export default function HomeView({ onNavigate, onOpenQuantfin, onCopyEmail, copiedEmail, scrollToLab, onLabScrolled }) {
+export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollToLab, onLabScrolled }) {
   const { cardContainerVariants, cardItemVariants, cardHover } = useMotionVariants();
 
   // Runs once this view is mounted, so the jump also works when arriving from another tab.
@@ -180,9 +179,9 @@ export default function HomeView({ onNavigate, onOpenQuantfin, onCopyEmail, copi
             <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition" />
           </div>
           <div>
-            <h3 className="font-bold text-slate-100 group-hover:text-emerald-300 transition">Featured Projects</h3>
+            <h3 className="font-bold text-slate-100 group-hover:text-emerald-300 transition">Projects</h3>
             <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              QUANTFIN 360 financial BI, GARCH(1,1) volatility models, SHAP AI, and Simplex LP optimization.
+              QUANTFIN 360 Power BI dashboard, GARCH(1,1) volatility models, SHAP AI, and Simplex LP optimization.
             </p>
           </div>
         </motion.button>
@@ -227,70 +226,6 @@ export default function HomeView({ onNavigate, onOpenQuantfin, onCopyEmail, copi
           </div>
         </motion.button>
       </motion.div>
-
-      {/* Flagship Project Spotlight */}
-      <section aria-labelledby="flagship-home-title" className="rounded-2xl border border-cyan-500/20 bg-slate-900/65 overflow-hidden hover:border-cyan-400/40 transition-colors">
-        <div
-          aria-hidden="true"
-          className="h-[2px] w-full bg-gradient-to-r from-cyan-400/75 via-teal-400/55 to-indigo-500/35"
-        />
-        <div className="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div className="md:col-span-7 space-y-3 min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-widest">
-              <span className="inline-flex items-center gap-1.5 text-cyan-300 font-semibold">
-                <Layers className="w-3.5 h-3.5" /> Flagship Project
-              </span>
-              <span className="text-slate-600" aria-hidden="true">·</span>
-              <span className="text-slate-400">Power BI · Python · SQL · Quant Finance</span>
-            </div>
-            <h2 id="flagship-home-title" className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-              {quantfin360.title} <span className="text-slate-400 font-medium text-base sm:text-lg">— {quantfin360.subtitle}</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300/95 leading-relaxed max-w-2xl">
-              End-to-end financial business intelligence platform analyzing 9 ETFs, 22 macro indicators, and 6 walk-forward portfolio strategies across a DuckDB warehouse and 106 validated DAX measures.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={onOpenQuantfin}
-                className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm transition inline-flex items-center gap-1.5"
-              >
-                Explore Case Study <ArrowRight className="w-4 h-4" />
-              </button>
-              <a
-                href={quantfin360.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3.5 py-2 rounded-xl border border-slate-700/90 bg-slate-950/70 hover:bg-slate-800 text-slate-200 hover:text-white font-medium text-xs sm:text-sm transition inline-flex items-center gap-1.5"
-              >
-                <GithubIcon className="w-3.5 h-3.5" /> GitHub
-                <ExternalLink className="w-3 h-3 text-slate-400" />
-              </a>
-            </div>
-          </div>
-
-          <div className="md:col-span-5 min-w-0">
-            <button
-              type="button"
-              onClick={onOpenQuantfin}
-              className="block w-full rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950 hover:border-cyan-400/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              aria-label="Open QUANTFIN 360 case study"
-            >
-              <div className="aspect-[1440/807] w-full overflow-hidden">
-                <img
-                  src={quantfin360.previewImage}
-                  width={800}
-                  height={448}
-                  loading="lazy"
-                  decoding="async"
-                  alt="QUANTFIN 360 Market Intelligence dashboard preview"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </button>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

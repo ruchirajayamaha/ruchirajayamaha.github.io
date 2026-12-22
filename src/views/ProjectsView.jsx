@@ -1,137 +1,185 @@
+import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { BookOpen } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
+import { quantfin360 } from '../data/quantfin360Data';
 import { useMotionVariants } from '../lib/motion';
-import MathFormula from '../components/MathFormula';
-import FlagshipQuantfinCard from '../components/projects/FlagshipQuantfinCard';
-import { GithubIcon } from '../components/ui/SocialIcons';
+import { ImageLightbox } from '../components/projects/DashboardGallery';
+import ProjectCard from '../components/projects/ProjectCard';
+
+const BASE = `${import.meta.env.BASE_URL}projects/`;
 
 export default function ProjectsView({ onOpenProject, onOpenQuantfin }) {
-  const { cardContainerVariants, cardItemVariants, cardHover } = useMotionVariants();
+  const { cardContainerVariants } = useMotionVariants();
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  const unifiedProjects = useMemo(() => {
+    const [cse, churn, yieldOpt] = projectsData;
+
+    return [
+      {
+        id: 'quantfin-360',
+        accent: 'cyan',
+        eager: true,
+        category: 'Power BI Dashboard · Financial Analytics · Quantitative Finance',
+        title: 'QUANTFIN 360 – Financial Analytics & Portfolio Risk Dashboard',
+        description:
+          'End-to-end Power BI dashboard and Python/DuckDB analytics platform evaluating 9 ETFs, 22 vintage-dated macro indicators, and 6 walk-forward portfolio strategies across 106 validated DAX measures.',
+        findings: [
+          'In 60/40, SPY holds 60% of capital but drives 97.4% of portfolio variance (2015–2026).',
+          '60/40 strategy achieved 0.64 Sharpe net of costs vs 0.67 for cost-free SPY; 9/11 series failed 99% VaR.',
+          'EWMA (λ = 0.94) lowered pooled volatility MAE to 4.39 vs 4.69 pts (not statistically significant).',
+        ],
+        techStack: ['Power BI', 'DAX', 'Power Query', 'Python', 'DuckDB', 'SQL', 'SciPy'],
+        primaryActionLabel: 'View Case Study',
+        primaryActionType: 'case-study',
+        repoUrl: quantfin360.repoUrl,
+        onPrimaryAction: onOpenQuantfin,
+        image: {
+          preview: quantfin360.previewImage,
+          full: quantfin360.previewFullImage,
+          srcSet: `${quantfin360.previewImage} 800w, ${quantfin360.previewFullImage} 1440w`,
+          width: 1440,
+          height: 807,
+          alt: 'QUANTFIN 360 Power BI Market Intelligence dashboard showing growth of $10,000, ETF rankings, correlation matrix, and FRED macro indicators',
+          caption: 'Market Intelligence · Static Power BI preview',
+          title: 'QUANTFIN 360 — Market Intelligence (Power BI Dashboard)',
+          summary:
+            'Static capture from the completed six-page Power BI report (2015-01-02 to 2026-11-30). Open View Case Study to explore all six dashboard pages and technical implementation.',
+        },
+      },
+      {
+        id: `proj-${cse.id}`,
+        accent: 'indigo',
+        eager: false,
+        category: cse.subtitle,
+        title: cse.title,
+        description: cse.description,
+        findings: [
+          'Directional Brier score improved 22.6% (0.248 → 0.192) via expanding 5-fold walk-forward validation.',
+          'GARCH(1,1) conditional variance under Student-t innovations captures volatility clustering without look-ahead bias.',
+        ],
+        techStack: cse.techStack,
+        primaryActionLabel: 'View Methodology',
+        primaryActionType: 'methodology',
+        repoUrl: null,
+        onPrimaryAction: () => onOpenProject(cse),
+        image: {
+          preview: `${BASE}cse_volatility_methodology.svg`,
+          full: `${BASE}cse_volatility_methodology.svg`,
+          width: 1440,
+          height: 807,
+          alt: 'CSE Volatility Dynamics GARCH(1,1) mathematical formulation and 4-step walk-forward XGBoost pipeline',
+          caption: 'Documented methodology & formulation (no fabricated charts)',
+          title: cse.title,
+          summary:
+            'GARCH(1,1) Student-t conditional variance equation and documented 4-step expanding-window walk-forward XGBoost pipeline.',
+        },
+      },
+      {
+        id: `proj-${churn.id}`,
+        accent: 'emerald',
+        eager: false,
+        category: churn.subtitle,
+        title: churn.title,
+        description: churn.description,
+        findings: [
+          'Achieved 0.88 ROC-AUC and 0.74 PR-AUC using stratified 5-fold CV with in-fold SMOTE-Tomek resampling.',
+          'TreeSHAP additive attribution decodes individual churn drivers for non-technical business stakeholders.',
+        ],
+        techStack: churn.techStack,
+        primaryActionLabel: 'View Methodology',
+        primaryActionType: 'methodology',
+        repoUrl: null,
+        onPrimaryAction: () => onOpenProject(churn),
+        image: {
+          preview: `${BASE}customer_churn_methodology.svg`,
+          full: `${BASE}customer_churn_methodology.svg`,
+          width: 1440,
+          height: 807,
+          alt: 'Enterprise Customer Churn Shapley value formulation and 4-step LightGBM TreeSHAP pipeline',
+          caption: 'Documented methodology & formulation (no fabricated charts)',
+          title: churn.title,
+          summary:
+            'Exact Shapley attribution formulation and documented 4-step SQL feature engineering, SMOTE-Tomek, LightGBM, and TreeSHAP pipeline.',
+        },
+      },
+      {
+        id: `proj-${yieldOpt.id}`,
+        accent: 'sky',
+        eager: false,
+        category: yieldOpt.subtitle,
+        title: yieldOpt.title,
+        description: yieldOpt.description,
+        findings: [
+          'Modeled an 8.5% reduction in production waste via capacity-constrained Simplex LP resource reallocation.',
+          'Dual shadow prices rank binding capacity limits alongside automated Shewhart SPC anomaly charts.',
+        ],
+        techStack: yieldOpt.techStack,
+        primaryActionLabel: 'View Methodology',
+        primaryActionType: 'methodology',
+        repoUrl: null,
+        onPrimaryAction: () => onOpenProject(yieldOpt),
+        image: {
+          preview: `${BASE}yield_optimization_methodology.svg`,
+          full: `${BASE}yield_optimization_methodology.svg`,
+          width: 1440,
+          height: 807,
+          alt: 'Industrial Process Yield Optimization linear programming formulation and 4-step Simplex SPC pipeline',
+          caption: 'Documented methodology & formulation (no fabricated charts)',
+          title: yieldOpt.title,
+          summary:
+            'Primal linear programming formulation, strong duality relationship, and documented 4-step Simplex optimization and Shewhart SPC workflow.',
+        },
+      },
+    ];
+  }, [onOpenProject, onOpenQuantfin]);
+
+  const lightboxItems = useMemo(
+    () =>
+      unifiedProjects.map((p) => ({
+        title: p.image.title,
+        label: p.category,
+        full: p.image.full,
+        width: p.image.width,
+        height: p.image.height,
+        summary: p.image.summary,
+      })),
+    [unifiedProjects],
+  );
 
   return (
-    <div className="space-y-10 py-4">
+    <div className="space-y-8 py-4">
       <div>
-        <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Proven Evidence</span>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Featured Projects</h1>
+        <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Selected Work</span>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Projects</h1>
         <p className="text-slate-400 text-sm mt-1 max-w-2xl">
-          Financial business intelligence, formal mathematical modeling, empirical validation, and reproducible analytics.
+          Applied projects across Power BI financial analytics, quantitative modeling, explainable machine learning, and operations research.
         </p>
       </div>
 
-      {/* Primary Flagship Project */}
-      <FlagshipQuantfinCard onOpenCaseStudy={onOpenQuantfin} />
+      {/* Vertically Stacked Full-Width Horizontal Cards (Equal Visual Weight) */}
+      <motion.div
+        variants={cardContainerVariants}
+        initial="hidden"
+        animate="visible"
+        className="flex flex-col gap-6"
+      >
+        {unifiedProjects.map((project, idx) => (
+          <ProjectCard
+            key={project.id}
+            project={project}
+            onPrimaryAction={project.onPrimaryAction}
+            onEnlargeImage={() => setLightboxIndex(idx)}
+          />
+        ))}
+      </motion.div>
 
-      {/* Additional Selected Projects */}
-      <div className="space-y-5">
-        <div className="flex items-center gap-3">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-slate-400 whitespace-nowrap">
-            Additional Research & Modeling Projects
-          </h2>
-          <div className="h-px flex-1 bg-slate-800/80" aria-hidden="true" />
-        </div>
-
-        <motion.div
-          variants={cardContainerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch"
-        >
-          {projectsData.map((proj) => (
-            <motion.div
-              key={proj.id}
-              variants={cardItemVariants}
-              whileHover={cardHover}
-              className="bg-slate-900/60 border border-slate-800/90 rounded-2xl p-6 flex flex-col h-full hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10 transition-colors transition-shadow duration-300 group"
-            >
-              <div className="space-y-3">
-                <div className="space-y-3">
-                  <div>
-                    <span className="text-[11px] font-mono text-indigo-400 tracking-wider uppercase font-semibold">
-                      {proj.subtitle}
-                    </span>
-                    <h3 className="text-lg font-bold text-slate-100 mt-1 group-hover:text-indigo-300 transition">
-                      {proj.title}
-                    </h3>
-                  </div>
-
-                  {/* Quant Chips Badges */}
-                  {proj.quantChips && (
-                    <div className="flex flex-wrap gap-1.5 pt-0.5">
-                      {proj.quantChips.map((chip, cIdx) => (
-                        <span
-                          key={cIdx}
-                          className="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-semibold"
-                        >
-                          {chip}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* LaTeX formula, scaled to fit the card width */}
-                  {proj.formula && (
-                    <div className="p-3 rounded-xl bg-slate-950/90 border border-indigo-500/20 my-3 shadow-inner max-w-full overflow-hidden">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-[11px] font-mono text-indigo-400/90 uppercase tracking-wider block">
-                          Mathematical Formulation
-                        </span>
-                        <span className="text-[10px] font-mono text-slate-400">LaTeX</span>
-                      </div>
-                      <MathFormula math={proj.formula} block={true} fit={true} />
-                    </div>
-                  )}
-
-                  <p className="text-sm text-slate-400 leading-relaxed">
-                    {proj.description}
-                  </p>
-                </div>
-
-                <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800/90 space-y-1 mt-3">
-                  <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider block font-semibold">
-                    Quantified Empirical Impact
-                  </span>
-                  <p className="text-sm font-medium text-emerald-400 leading-relaxed">
-                    {proj.metrics}
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-6 space-y-4 mt-auto">
-                <div className="flex flex-wrap gap-1.5">
-                  {proj.techStack.map((tech, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800/70 text-slate-300 border border-slate-700/40"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Proof of Work Action Buttons */}
-                <div className="flex items-center justify-between pt-3 border-t border-slate-800/80 gap-2">
-                  <a
-                    href={proj.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-medium text-slate-300 hover:text-white flex items-center gap-1.5 transition"
-                  >
-                    <GithubIcon className="w-3.5 h-3.5" /> Source Code
-                  </a>
-
-                  <button
-                    onClick={() => onOpenProject(proj)}
-                    className="text-xs font-medium text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 border border-indigo-500/30 px-2.5 py-1 rounded-lg flex items-center gap-1.5 transition"
-                  >
-                    <BookOpen className="w-3.5 h-3.5" /> View Methodology
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
+      <ImageLightbox
+        items={lightboxItems}
+        activeIndex={lightboxIndex}
+        onChangeIndex={setLightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+      />
     </div>
   );
 }

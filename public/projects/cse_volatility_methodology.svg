@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 807" width="1440" height="807" role="img" aria-label="CSE Volatility Dynamics &amp; Directional Regimes — Methodology and Mathematical Formulation">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050B16"/>
+      <stop offset="60%" stop-color="#091324"/>
+      <stop offset="100%" stop-color="#0C192E"/>
+    </linearGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1" fill="#1E2F4A" opacity="0.75"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="807" fill="url(#bg)"/>
+  <rect width="1440" height="807" fill="url(#dots)"/>
+  <rect x="0" y="0" width="1440" height="4" fill="#818CF8" opacity="0.75"/>
+
+  <!-- Header -->
+  <text x="64" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700" fill="#818CF8" letter-spacing="1.6">STOCHASTIC MODELING &amp; ECONOMETRICS</text>
+  <text x="64" y="110" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="34" font-weight="800" fill="#F8FAFC" letter-spacing="-0.4">CSE Volatility Dynamics &amp; Directional Regimes</text>
+  <text x="1376" y="64" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#64748B">METHODOLOGY ILLUSTRATION</text>
+
+  <!-- Primary Mathematical Formulation Panel -->
+  <rect x="64" y="148" width="1312" height="206" rx="18" fill="#0B1526" stroke="#4F46E5" stroke-width="1.6"/>
+  <rect x="64" y="148" width="6" height="206" rx="3" fill="#818CF8"/>
+  <text x="104" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#818CF8" letter-spacing="1.4">GARCH(1,1) CONDITIONAL VARIANCE  ·  STUDENT-t INNOVATIONS</text>
+  <text x="720" y="256" text-anchor="middle" font-family="Georgia, Cambria, Times New Roman, serif" font-size="46" font-style="italic" fill="#F8FAFC">σ<tspan baseline-shift="sub" font-size="28">t</tspan><tspan baseline-shift="super" font-size="26">2</tspan>  =  ω  +  α ε<tspan baseline-shift="sub" font-size="28">t−1</tspan><tspan baseline-shift="super" font-size="26">2</tspan>  +  β σ<tspan baseline-shift="sub" font-size="28">t−1</tspan><tspan baseline-shift="super" font-size="26">2</tspan></text>
+  <text x="720" y="314" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#94A3B8">Long-run (unconditional) variance:  σ<tspan baseline-shift="super" font-size="12">2</tspan> = ω / (1 − α − β)    ·    Stationarity:  α + β &lt; 1</text>
+
+  <!-- Pipeline Section Label -->
+  <text x="64" y="396" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#94A3B8" letter-spacing="1.5">DOCUMENTED IMPLEMENTATION PIPELINE</text>
+  
+    <rect x="64" y="418" width="312" height="172" rx="14" fill="#0F1B2E" stroke="#24354E" stroke-width="1.4"/>
+    <rect x="86" y="438" width="76" height="24" rx="6" fill="#161D3A" stroke="#4F46E5" stroke-width="1"/>
+    <text x="124" y="454" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#818CF8">STEP 01</text>
+    <text x="86" y="492" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#F1F5F9">Log-Returns &amp; Screening</text>
+    <text x="86" y="526" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">Daily CSE closes converted to</text>
+    <text x="86" y="549" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">log-returns; outliers screened.</text>
+    <line x1="380" y1="504" x2="392" y2="504" stroke="#818CF8" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="396" y="418" width="312" height="172" rx="14" fill="#0F1B2E" stroke="#24354E" stroke-width="1.4"/>
+    <rect x="418" y="438" width="76" height="24" rx="6" fill="#161D3A" stroke="#4F46E5" stroke-width="1"/>
+    <text x="456" y="454" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#818CF8">STEP 02</text>
+    <text x="418" y="492" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#F1F5F9">MLE GARCH(1,1)</text>
+    <text x="418" y="526" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">Conditional variance fitted</text>
+    <text x="418" y="549" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">under Student-t innovations.</text>
+    <line x1="712" y1="504" x2="724" y2="504" stroke="#818CF8" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="728" y="418" width="312" height="172" rx="14" fill="#0F1B2E" stroke="#24354E" stroke-width="1.4"/>
+    <rect x="750" y="438" width="76" height="24" rx="6" fill="#161D3A" stroke="#4F46E5" stroke-width="1"/>
+    <text x="788" y="454" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#818CF8">STEP 03</text>
+    <text x="750" y="492" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#F1F5F9">Walk-Forward CV</text>
+    <text x="750" y="526" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">Expanding 5-fold TimeSeriesSplit</text>
+    <text x="750" y="549" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">prevents future regime leakage.</text>
+    <line x1="1044" y1="504" x2="1056" y2="504" stroke="#818CF8" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="1060" y="418" width="312" height="172" rx="14" fill="#0F1B2E" stroke="#24354E" stroke-width="1.4"/>
+    <rect x="1082" y="438" width="76" height="24" rx="6" fill="#161D3A" stroke="#4F46E5" stroke-width="1"/>
+    <text x="1120" y="454" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#818CF8">STEP 04</text>
+    <text x="1082" y="492" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#F1F5F9">XGBoost Classifier</text>
+    <text x="1082" y="526" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">Forecast variance feeds next-day</text>
+    <text x="1082" y="549" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14.5" fill="#94A3B8">directional probability outputs.</text>
+    
+
+  <!-- Verified Metrics Strip -->
+  
+    <rect x="64" y="628" width="420" height="86" rx="12" fill="#0B1526" stroke="#1E304A" stroke-width="1.2"/>
+    <text x="86" y="657" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#94A3B8" letter-spacing="0.8">VALIDATION SCHEME</text>
+    <text x="86" y="692" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="20.5" font-weight="700" fill="#F8FAFC">Expanding 5-Fold TimeSeriesSplit</text>
+    <rect x="510" y="628" width="420" height="86" rx="12" fill="#0B1526" stroke="#1E304A" stroke-width="1.2"/>
+    <text x="532" y="657" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#94A3B8" letter-spacing="0.8">EMPIRICAL RESULT (BRIER)</text>
+    <text x="532" y="692" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="20.5" font-weight="700" fill="#F8FAFC">0.248 → 0.192  (22.6% lower)</text>
+    <rect x="956" y="628" width="420" height="86" rx="12" fill="#0B1526" stroke="#1E304A" stroke-width="1.2"/>
+    <text x="978" y="657" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#94A3B8" letter-spacing="0.8">STACK &amp; SCOPE</text>
+    <text x="978" y="692" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="20.5" font-weight="700" fill="#F8FAFC">Python · Statsmodels · arch · XGBoost</text>
+
+  <!-- Footer Disclosure -->
+  <text x="64" y="766" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#64748B">Colombo Stock Exchange equities · Offline research prototype (5-year daily horizon)</text>
+  <text x="1376" y="766" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#64748B">Verified specification · No simulated data</text>
+</svg>
