@@ -71,7 +71,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
           <div className="p-6 sm:p-8 lg:p-10 space-y-6">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-widest">
               <span className="inline-flex items-center gap-1.5 text-cyan-300 font-semibold">
-                <Layers className="w-3.5 h-3.5" /> Power BI Dashboard Case Study
+                <Layers className="w-3.5 h-3.5" /> Case Study
               </span>
               <span className="text-slate-600" aria-hidden="true">·</span>
               <span className="text-slate-400">{quantfin360.category}</span>
@@ -221,8 +221,8 @@ export default function QuantfinCaseStudyView({ onBack }) {
       <section id="findings" className="scroll-mt-24 space-y-6">
         <SectionHeading
           eyebrow="04 · Key Analytical Findings"
-          title="Evidence Verified Against the Repository"
-          description="Four empirical findings from the validated pipeline. Past results do not predict future returns, and nothing here is investment advice."
+          title="Key Findings"
+          description="Four findings from the reporting window (2015–2026). Past results do not predict future returns, and nothing here is investment advice."
         />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {quantfin360.findings.map((finding) => (
@@ -335,7 +335,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
           <SectionHeading
             eyebrow="06 · Behind the Dashboard"
             title="Power Query, Star Schema, DAX & Interactivity"
-            description="Authentic captures from Power BI Desktop illustrating the ETL layer, semantic model relationships, DAX code, hover tooltips, and drill-through navigation."
+            description="Captures from Power BI Desktop illustrating the ETL layer, semantic model relationships, DAX code, hover tooltips, and drill-through navigation."
           />
           <button
             type="button"
@@ -404,7 +404,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
       <section className="space-y-4">
         <SectionHeading
           eyebrow="07 · Tools & Technologies"
-          title="Production Stack Used in QUANTFIN 360"
+          title="Technology Stack"
         />
         <div className="flex flex-wrap gap-2">
           {quantfin360.techStack.map((tech) => (
@@ -422,7 +422,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
       <section id="validation" className="scroll-mt-24 space-y-6">
         <SectionHeading
           eyebrow="08 · Validation & Limitations"
-          title="Verification Controls & Honest Constraints"
+          title="Validation & Limitations"
         />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div className="rounded-2xl border border-emerald-500/20 bg-slate-900/60 p-6 space-y-4">
@@ -459,7 +459,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
       <section id="resources" className="scroll-mt-24 space-y-6">
         <SectionHeading
           eyebrow="09 · Project Resources"
-          title="Verified Repository & Documentation Links"
+          title="Repository & Documentation Links"
           description="Populated .pbix files and licensed vendor datasets are intentionally excluded from public distribution; the repository provides the portable PBIP source and reproducible acquisition pipeline."
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

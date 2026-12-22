@@ -16,7 +16,7 @@ export default function AboutView({ onNavigate }) {
               I am a final-year <strong className="text-white">B.Sc. (Hons) in Financial Mathematics and Industrial Statistics</strong> undergraduate at the <strong className="text-white">University of Ruhuna, Sri Lanka</strong>, holding an <strong className="text-white">Advanced Diploma in Data Science</strong> from NIBM, the <strong className="text-white">Stanford Online & DeepLearning.AI Machine Learning Specialization</strong>, and the <strong className="text-white">Microsoft Power BI Data Analyst Professional Certificate</strong> via <strong className="text-white">Coursera</strong>.
             </p>
             <p className="text-slate-400 text-sm leading-relaxed">
-              My core interest lies at the intersection of rigorous probability theory, financial econometrics, and production machine learning pipelines. I focus on developing quantitative algorithms that resolve real-world uncertainty — from predicting high-frequency stock volatility regimes on the Colombo Stock Exchange (CSE) to engineering explainable AI churn classification systems using TreeSHAP.
+              My core interest lies at the intersection of rigorous probability theory, financial econometrics, and applied machine learning workflows. I focus on developing quantitative models that address real-world uncertainty — from daily equity return volatility analysis on the Colombo Stock Exchange (CSE) to explainable machine learning churn classification using TreeSHAP.
             </p>
             <p className="text-slate-400 text-sm leading-relaxed">
               Equipped with deep coursework in probability distributions, matrix decompositions, stochastic analysis, and statistical quality control, I bridge theoretical mathematics with scalable Python/R/SQL implementations.
@@ -52,11 +52,11 @@ export default function AboutView({ onNavigate }) {
               </div>
               <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 text-center">
                 <span className="text-2xl font-bold text-emerald-400 font-mono block">0.88</span>
-                <span className="text-[11px] text-slate-400">ROC-AUC Benchmark</span>
+                <span className="text-[11px] text-slate-400">Churn ROC-AUC</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 text-center">
                 <span className="text-2xl font-bold text-sky-400 font-mono block">CSE</span>
-                <span className="text-[11px] text-slate-400">GARCH(1,1) Volatility</span>
+                <span className="text-[11px] text-slate-400">GARCH(1,1) (Daily)</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 text-center">
                 <span className="text-2xl font-bold text-amber-400 font-mono block">B.Sc.</span>

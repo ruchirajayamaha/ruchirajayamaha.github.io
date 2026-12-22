@@ -23,10 +23,10 @@ export default function ProjectsView({ onOpenProject, onOpenQuantfin }) {
         category: 'Power BI Dashboard · Financial Analytics · Quantitative Finance',
         title: 'QUANTFIN 360 – Financial Analytics & Portfolio Risk Dashboard',
         description:
-          'End-to-end Power BI dashboard and Python/DuckDB analytics platform evaluating 9 ETFs, 22 vintage-dated macro indicators, and 6 walk-forward portfolio strategies across 106 validated DAX measures.',
+          'End-to-end Power BI dashboard and Python/DuckDB analytics platform evaluating 9 ETFs, 22 macroeconomic indicators, and 6 walk-forward simulated strategies across 106 DAX measures (94 visible, 12 hidden helpers).',
         findings: [
-          'In 60/40, SPY holds 60% of capital but drives 97.4% of portfolio variance (2015–2026).',
-          '60/40 strategy achieved 0.64 Sharpe net of costs vs 0.67 for cost-free SPY; 9/11 series failed 99% VaR.',
+          'In the 60/40 reference portfolio, SPY holds 60% of capital but drives 97.4% of portfolio variance (2015–2026).',
+          '60/40 simulated strategy achieved 0.64 Sharpe net of costs vs 0.67 for cost-free SPY; 9/11 series failed 99% VaR.',
           'EWMA (λ = 0.94) lowered pooled volatility MAE to 4.39 vs 4.69 pts (not statistically significant).',
         ],
         techStack: ['Power BI', 'DAX', 'Power Query', 'Python', 'DuckDB', 'SQL', 'SciPy'],
@@ -69,7 +69,7 @@ export default function ProjectsView({ onOpenProject, onOpenQuantfin }) {
           width: 1440,
           height: 807,
           alt: 'CSE Volatility Dynamics GARCH(1,1) mathematical formulation and 4-step walk-forward XGBoost pipeline',
-          caption: 'Documented methodology & formulation (no fabricated charts)',
+          caption: 'Mathematical Formulation & Methodology',
           title: cse.title,
           summary:
             'GARCH(1,1) Student-t conditional variance equation and documented 4-step expanding-window walk-forward XGBoost pipeline.',
@@ -97,7 +97,7 @@ export default function ProjectsView({ onOpenProject, onOpenQuantfin }) {
           width: 1440,
           height: 807,
           alt: 'Enterprise Customer Churn Shapley value formulation and 4-step LightGBM TreeSHAP pipeline',
-          caption: 'Documented methodology & formulation (no fabricated charts)',
+          caption: 'Mathematical Formulation & Methodology',
           title: churn.title,
           summary:
             'Exact Shapley attribution formulation and documented 4-step SQL feature engineering, SMOTE-Tomek, LightGBM, and TreeSHAP pipeline.',
@@ -125,7 +125,7 @@ export default function ProjectsView({ onOpenProject, onOpenQuantfin }) {
           width: 1440,
           height: 807,
           alt: 'Industrial Process Yield Optimization linear programming formulation and 4-step Simplex SPC pipeline',
-          caption: 'Documented methodology & formulation (no fabricated charts)',
+          caption: 'Mathematical Formulation & Methodology',
           title: yieldOpt.title,
           summary:
             'Primal linear programming formulation, strong duality relationship, and documented 4-step Simplex optimization and Shewhart SPC workflow.',

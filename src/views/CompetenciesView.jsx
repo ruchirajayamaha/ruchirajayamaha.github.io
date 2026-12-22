@@ -22,7 +22,7 @@ export default function CompetenciesView() {
         <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Knowledge Architecture</span>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Core Competencies</h1>
         <p className="text-slate-400 text-sm mt-1 max-w-2xl">
-          Equally grounded in pure mathematics, statistical theory, and production-ready programming tools.
+          Equally grounded in pure mathematics, statistical theory, and applied analytics and programming tools.
         </p>
       </div>
 

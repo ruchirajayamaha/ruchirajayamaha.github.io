@@ -12,7 +12,6 @@ export function useMotionVariants() {
     pageVariants: {
       initial: { opacity: 0, y: shouldReduceMotion ? 0 : 8 },
       animate: { opacity: 1, y: 0, transition: { duration, ease: EASE } },
-      exit: { opacity: 0, y: shouldReduceMotion ? 0 : -8, transition: { duration, ease: EASE } },
     },
     cardContainerVariants: {
       hidden: { opacity: 0 },

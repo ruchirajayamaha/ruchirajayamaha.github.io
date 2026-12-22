@@ -27,16 +27,16 @@ export const quantfin360 = {
     researchQuestions: [
       'How did US equities, international equities, sovereign bonds, gold, and REITs perform across shifting rate and crisis regimes?',
       'How far does capital allocation diverge from actual variance risk contribution inside a 60/40 portfolio?',
-      'Do optimization-based strategies outperform simple benchmarks after realistic turnover and transaction costs?',
+      'Do optimization-based simulated strategies outperform simple benchmarks after realistic turnover and transaction costs?',
       'Does EWMA volatility forecasting improve upon a 63-day historical baseline, and is the difference statistically significant?',
       'Are rolling 252-day historical VaR limits calibrated reliably when extreme losses cluster?',
       'How wide is the gap between an illustrative in-sample efficient frontier and walk-forward out-of-sample execution?',
     ],
     scopeStats: [
       { value: '2012–2026', label: 'Full Data Window', detail: '3,749 NYSE sessions (2012–2014 warm-up)' },
-      { value: '2015–2026', label: 'Reporting Window', detail: '2,995 sessions (strategies: 2,994 from Jan 5)' },
+      { value: '2015–2026', label: 'Reporting Window', detail: '2,995 sessions (simulated strategies: 2,994 from Jan 5)' },
       { value: '9 ETFs', label: 'Asset Universe', detail: 'SPY, QQQ, IWM, EFA, EEM, TLT, IEF, GLD, VNQ' },
-      { value: '22 Series', label: 'FRED / ALFRED', detail: '21 vintage-dated + 1 ex-post recession series' },
+      { value: '22 Series', label: 'FRED / ALFRED', detail: '21 real-time series + 1 ex-post indicator (estimated availability disclosed)' },
     ],
     universe: [
       { ticker: 'SPY', name: 'SPDR S&P 500 ETF Trust', assetClass: 'US Equity (Benchmark)' },
@@ -109,7 +109,7 @@ export const quantfin360 = {
       width: 1440,
       height: 807,
       summary:
-        'Pairs drawdown depth and rolling 63/252-day volatility and beta with Euler risk share decomposition and a multi-series risk comparison table. In 60/40, SPY represents 60% of capital but 97% of realized risk; TLT suffered a deeper standalone drawdown (-48.35%) than SPY (-33.72%).',
+        'Pairs drawdown depth and rolling 63/252-day volatility and beta with Euler risk share decomposition and a multi-series risk comparison table. In the 60/40 reference portfolio, SPY represents 60% of capital but 97.4% of portfolio variance; TLT suffered a deeper standalone drawdown (-48.35%) than SPY (-33.72%).',
       metrics: ['Max Drawdown', 'VaR 95% & 99%', 'Expected Shortfall 95%', 'Rolling Beta', 'Asset Risk Share'],
     },
     {
@@ -148,7 +148,7 @@ export const quantfin360 = {
       width: 1440,
       height: 807,
       summary:
-        'Compares six monthly rebalanced strategies (net of 10 bp one-way costs) against cost-free SPY from a shared inception date (2015-01-05 to 2026-11-30). Plain 60/40 led the strategies (0.64 Sharpe, $26,331), while Maximum Sharpe cushioned COVID 2020 (-4.0%) at higher annual cost drag (0.281%).',
+        'Compares six monthly rebalanced simulated trading strategies (1-session execution lag, net of 10 bp one-way costs) against cost-free SPY from a shared inception date (2015-01-05 to 2026-11-30). Plain 60/40 led the simulated strategies (0.64 Sharpe, $26,331), while Maximum Sharpe cushioned COVID 2020 (-4.0%) at higher annual cost drag (0.281%).',
       metrics: ['CAGR', 'Sharpe Ratio', 'Turnover / Year', 'Cost Drag / Year', 'Stress-Period Matrix'],
     },
   ],
@@ -187,9 +187,9 @@ export const quantfin360 = {
       tag: 'Backtesting & Costs',
       metric: '0.64 vs 0.67',
       unit: 'Sharpe (60/40 net vs SPY cost-free)',
-      headline: 'Simple 60/40 led strategies; hindsight overstated optimization',
+      headline: 'Simple 60/40 led simulated strategies; hindsight overstated optimization',
       detail:
-        'Over the shared strategy comparison period (2015-01-05 to 2026-11-30), plain 60/40 achieved a 0.64 Sharpe ratio (0.033%/yr cost drag) versus 0.67 for the cost-free SPY benchmark. The illustrative in-sample Maximum Sharpe frontier point reached 0.86, while the walk-forward Maximum Sharpe strategy achieved 0.58 after costs (259.1%/yr turnover, 0.281%/yr drag). These two figures are not a controlled one-to-one comparison: the frontier uses static hindsight sample means without trading costs, whereas the walk-forward strategy re-estimates monthly on rolling 36-month past windows with Bayes-Stein shrinkage, a 1-session execution lag, and 10 bp one-way costs.',
+        'Over the shared strategy comparison period (2015-01-05 to 2026-11-30), the plain 60/40 simulated trading strategy achieved a 0.64 Sharpe ratio (0.033%/yr cost drag) versus 0.67 for the cost-free SPY benchmark. The illustrative in-sample Maximum Sharpe frontier point reached 0.86, while the walk-forward Maximum Sharpe simulated strategy achieved 0.58 after costs (259.1%/yr turnover, 0.281%/yr drag). These two figures are not a controlled one-to-one comparison: the frontier uses static hindsight sample means without trading costs, whereas the walk-forward strategy re-estimates monthly on rolling 36-month past windows with Bayes-Stein shrinkage, a 1-session execution lag, and 10 bp one-way costs.',
       whyItMatters:
         'Separating in-sample illustrations from cost-adjusted walk-forward tests guards against mistaking optimization hindsight for repeatable skill.',
     },
@@ -201,14 +201,14 @@ export const quantfin360 = {
     { label: 'DuckDB & SQL', detail: 'PK/FK star schema, PIT macro ASOF JOIN, 46 SQL tests' },
     { label: 'Power Query (M)', detail: '47 queries, parameterised fnLoadCsv, Merge / Append / Unpivot' },
     { label: 'Semantic Model', detail: '32 tables, 40 active 1:* single-direction relationships' },
-    { label: 'DAX Layer', detail: '106 measures (94 visible, 12 helpers), validated vs Python' },
+    { label: 'DAX Layer', detail: '106 measures (94 visible, 12 hidden helpers), validated vs Python' },
     { label: 'Interactive Report', detail: '6 pages, 2 hover tooltips, drill-through, 6 reset bookmarks' },
   ],
   technicalHighlights: [
     '47 Power Query queries (32 loaded tables + 15 helper queries) powered by a single DataFolder parameter and reusable fnLoadCsv function.',
     'Core ETL patterns implemented directly in M: Append (unified Series & Returns), Left-Outer Merge (macro coverage & correlation labels), Unpivot (long factor returns), and Filter (DataStartDate).',
     'Constellation star-schema semantic model: 32 tables (9 dimensions, 18 facts, 5 standalone DQ/audit tables) and 40 active many-to-one single-direction relationships.',
-    '106 DAX measures across 10 display folders plus 12 hidden guardrail helpers enforcing single-series selection, common inception, and dynamic filter context — zero calculated columns.',
+    '106 DAX measures total (94 visible across 10 display folders and 12 hidden guardrail helpers) enforcing single-series selection, common inception, and dynamic filter context — zero calculated columns.',
     'Time intelligence and rolling metrics (MTD, QTD, YTD, 63D/252D rolling volatility & beta, monthly-bucketed maximum drawdown optimized for speed).',
     'Walk-forward backtesting engine in Python/SciPy (SLSQP, Ledoit-Wolf shrinkage covariance, Bayes-Stein mean shrinkage, KKT optimality checks, 10 bp one-way costs).',
     'Predictive analytics and risk validation: untuned EWMA (λ = 0.94), 63-day baseline, historical VaR/Expected Shortfall, Kupiec coverage tests, and Newey-West HAC factor regressions.',
@@ -316,14 +316,15 @@ export const quantfin360 = {
     { label: 'Full local validation suite', value: '264 automated pytest tests covering unit logic, data integrity, analytics, backtests, predictive models, warehouse checks, and Power BI integration (subset skips cleanly without local vendor data).' },
     { label: 'SQL & data-quality checks', value: '46 DuckDB SQL tests plus 80 ingestion data-quality checks (69 PASS, 3 WARN, 0 FAIL, 8 INFO), including negative controls that inject corrupted grids or future macro values.' },
     { label: 'Cross-layer reconciliation', value: 'Python vs SQL agreed within 1e-9; Power BI DAX regression verified 39,700 values across 35 queries with 0 numeric differences (largest discrepancy vs Python reference ~4e-14).' },
-    { label: 'Corporate actions & vintages', value: 'Two vendor dividend omissions (TLT 2012-11-01 and QQQ 2020-09-21) verified against iShares/Nasdaq records and corrected immutably; macro series joined point-in-time via ALFRED available dates.' },
+    { label: 'Corporate actions & macro availability', value: 'Two vendor dividend omissions (TLT 2012-11-01 and QQQ 2020-09-21) verified against iShares/Nasdaq records and corrected immutably; 21 real-time macro series are joined point-in-time using ALFRED first-release dates (with estimated availability lags disclosed where vintages were absent across 13 series), and USREC is flagged as ex-post.' },
   ],
   limitations: [
     'Survivorship bias: the 9-ETF universe was chosen ex post; all funds launched between 1993 and 2004 and survived through November 2026.',
     'Single historical path: strong US large-cap equity performance over 2015–2026 favours SPY and limits statistical power (142 non-overlapping monthly forecast windows per series).',
     'Transaction-cost assumptions: backtests charge a flat 10 bp one-way cost per unit of turnover and omit taxes, bid-ask variation, and market impact; SPY is benchmarked without costs.',
     'Non-synchronous closes: EFA and EEM trade in US hours after underlying markets close, which can modestly understate daily correlation with US equities.',
-    'Forecasting & frontier scope: EWMA and the 63-day baseline react to shocks rather than predicting crashes, and the mean-variance efficient frontier is strictly in-sample. Forecasts and return contributions are not computed for walk-forward strategies.',
+    'Macro availability limits: 21 of the 22 macroeconomic indicators use real-time release tracking; where genuine ALFRED vintages were absent (13 series, including 47.4% of DTWEXBGS and 16.3% of BAA10Y observations), estimated typical-lag availability dates are disclosed. USREC is an ex-post NBER recession indicator with no point-in-time release date.',
+    'Forecasting & frontier scope: EWMA and the 63-day baseline react to shocks rather than predicting crashes, and the mean-variance efficient frontier is strictly in-sample. Forecasts and return contributions are computed for ETFs and reference portfolios, not for walk-forward simulated strategies.',
     'Data licensing & desktop scope: vendor datasets, cache.abf, and populated .pbix binaries are not redistributed; users rebuild exports locally from authorised sources. The Power BI layout targets desktop screens (1600×900).',
   ],
   resources: [
@@ -359,7 +360,7 @@ export const quantfin360 = {
     },
     {
       title: 'DAX Measure Documentation',
-      description: 'Complete reference of all 106 DAX measures across 10 folders and helpers.',
+      description: 'Complete reference of all 106 DAX measures (94 visible across 10 display folders and 12 hidden helpers).',
       url: `${REPO}/blob/main/docs/powerbi/DAX_MEASURES.md`,
       label: 'Read DAX Docs',
     },
