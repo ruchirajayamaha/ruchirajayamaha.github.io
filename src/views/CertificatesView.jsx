@@ -84,10 +84,10 @@ function CertificationCard({ cert, variants, accent = 'amber', onPreview }) {
             <div className="w-12 h-12 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center shrink-0 shadow-inner">
               <IssuerBadge brand={cert.brand} />
             </div>
-            <div className="space-y-1.5 min-w-0">
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-md whitespace-nowrap">
-                  <CheckCircle2 className="w-3 h-3 shrink-0" /> {cert.status}
+            <div className="flex-1 space-y-1.5 min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-md max-w-full leading-tight">
+                  <CheckCircle2 className="w-3 h-3 shrink-0" /> <span>{cert.status}</span>
                 </span>
                 {cert.platform === 'Coursera' && (
                   <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-sky-300 bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 rounded-md whitespace-nowrap">
@@ -95,7 +95,7 @@ function CertificationCard({ cert, variants, accent = 'amber', onPreview }) {
                   </span>
                 )}
                 {cert.date && (
-                  <span className={`text-xs font-mono ${dateColor} uppercase tracking-wide whitespace-nowrap`}>
+                  <span className={`text-xs font-mono ${dateColor} uppercase tracking-wide break-words leading-snug sm:whitespace-nowrap`}>
                     {cert.date}{cert.period ? ` · ${cert.period}` : ''}
                   </span>
                 )}
@@ -202,7 +202,7 @@ function CertificationCard({ cert, variants, accent = 'amber', onPreview }) {
             type="button"
             onClick={() => setShowCourses((prev) => !prev)}
             aria-expanded={showCourses}
-            className="w-full flex items-center justify-between text-left py-1 text-xs font-mono text-slate-400 hover:text-slate-200 transition group"
+            className="w-full flex flex-wrap items-center justify-between gap-2 text-left py-1 text-xs font-mono text-slate-400 hover:text-slate-200 transition group"
           >
             <span className="uppercase tracking-wider">
               Included Specialization Courses ({cert.courses.length} / {cert.courses.length} Completed)
