@@ -96,14 +96,37 @@ export default function ProjectCard({ project, onPrimaryAction, onEnlargeImage }
 
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={onPrimaryAction}
-              className={`px-4 py-2.5 rounded-xl text-sm transition-colors duration-200 inline-flex items-center gap-2 ${styles.primaryBtn}`}
-            >
-              {project.primaryActionLabel}
-              <ActionIcon className="w-4 h-4" />
-            </button>
+            {project.primaryUrl ? (
+              <a
+                href={project.primaryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-xl text-sm transition-colors duration-200 inline-flex items-center gap-2 bg-emerald-400 hover:bg-emerald-300 font-bold text-slate-950"
+              >
+                {project.primaryActionLabel}
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={onPrimaryAction}
+                className={`px-4 py-2.5 rounded-xl text-sm transition-colors duration-200 inline-flex items-center gap-2 ${styles.primaryBtn}`}
+              >
+                {project.primaryActionLabel}
+                <ActionIcon className="w-4 h-4" />
+              </button>
+            )}
+
+            {project.reportUrl && (
+              <a
+                href={project.reportUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-xl border border-slate-700/90 bg-slate-950/75 hover:bg-slate-800 text-slate-200 hover:text-white font-medium text-sm inline-flex items-center gap-2"
+              >
+                <BookOpen className="w-4 h-4" /> Report (PDF)
+              </a>
+            )}
 
             {project.repoUrl && (
               <a
@@ -112,7 +135,7 @@ export default function ProjectCard({ project, onPrimaryAction, onEnlargeImage }
                 rel="noopener noreferrer"
                 className="px-4 py-2.5 rounded-xl border border-slate-700/90 bg-slate-950/75 hover:bg-slate-800 text-slate-200 hover:text-white font-medium text-sm transition-colors duration-200 inline-flex items-center gap-2"
               >
-                <GithubIcon className="w-4 h-4" /> GitHub Repository
+                <GithubIcon className="w-4 h-4" /> {project.reportUrl ? 'GitHub' : 'GitHub Repository'}
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
               </a>
             )}

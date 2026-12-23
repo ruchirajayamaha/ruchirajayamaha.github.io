@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quant Research Suite · Ruchira Jayamaha</title>
+<meta name="description" content="A 20-page quantitative finance report on currency exposure, downside risk, derivatives positions and market liquidity.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102c40;--teal:#006f61;--muted:#46606d;--rule:#c9dad9}
+body{margin:0;background:#f7faf8;color:var(--ink);font:16px/1.6 system-ui,sans-serif;border-top:5px solid var(--teal)}
+main,header,footer{width:min(1100px,90%);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:21px 0;color:var(--muted);font-size:14px}
+header{border-bottom:1px solid var(--rule)}
+a{color:var(--teal);text-underline-offset:.24em}
+header a{font:700 1.25rem Georgia,serif;text-decoration:none;color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.18fr .82fr;gap:7%;align-items:center;padding:63px 0 75px}
+.eyebrow,.tag{font-weight:650;color:var(--teal);letter-spacing:.13em;text-transform:uppercase;font-size:.74rem}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.045em;line-height:1.04}
+h1{font-size:clamp(3rem,6.2vw,5.35rem);margin:20px 0 22px}h2{font-size:2.2rem}
+.lead{font-size:1.2rem;color:var(--muted);max-width:46ch}
+.links{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin:31px auto 25px}
+.primary{background:var(--teal);color:white;text-decoration:none;font-weight:650;padding:13px 23px;border-radius:7px}
+.primary:hover{background:#04493f}
+.note{font-size:.9rem;color:var(--muted);max-width:56ch}
+.cover{display:block;background:white;max-width:380px;width:100%;justify-self:center;box-shadow:0 23px 42px -12px #0e354134,0 0 0 1px #05373012}
+.cover img{display:block;width:100%;height:auto}
+section{border-top:1px solid var(--rule);padding:20px 0 40px}
+nav a{display:grid;grid-template-columns:40px 1fr max-content;gap:16px;padding:16px 0;color:var(--ink);border-bottom:1px solid var(--rule);text-decoration:none;font-size:1.04rem;font-weight:550;align-items:baseline}
+nav a:hover{background:#e5f2ee}
+nav small{color:var(--muted);font-size:.85rem;font-weight:450}
+footer{padding-bottom:40px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:34px;padding:32px 0 45px}.cover{max-width:270px}.lead{font-size:1.07rem}h1{font-size:clamp(2.65rem,10.7vw,4rem)}header{padding:16px 0}nav a{gap:8px;grid-template-columns:30px 1fr max-content;font-size:.95rem}.links{gap:17px}h2{font-size:1.85rem}}
+</style>
+</head>
+<body>
+<header><a href="https://ruchirajayamaha.me/">Ruchira Jayamaha</a><span>Quantitative finance &nbsp; / &nbsp; December 2026</span></header>
+<main>
+<div class="hero">
+<div><div class="eyebrow">Research report &nbsp; · &nbsp; 20 pages</div>
+<h1>Quant Research<br>Suite</h1>
+<p class="lead">How far did seven currencies fall together? Explore 21 years of ECB exchange rates, compare four allocation rules and see which forecasts missed the largest losses.</p>
+<div class="links"><a class="primary" href="Quant-Research-Suite.pdf">Read the report &nbsp; ↗</a><a href="index.html">Interactive dashboard ↗</a><a href="Quant-Research-Suite.pdf" download>Download PDF</a></div>
+<p class="note">The portfolio returns are calculated from observed <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB rates</a>. The derivatives study uses reported <a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm">CFTC positions</a>. Results describe historical benchmarks and exclude trading costs.</p></div>
+<a href="Quant-Research-Suite.pdf" class="cover" aria-label="Read the complete report"><img src="Cover.png" alt="Cover of the Quant Research Suite report featuring the historical currency basket drawdown"></a>
+</div>
+<section><div class="eyebrow">Inside the report</div><h2>Explore the seven projects</h2>
+<nav aria-label="Report chapters">
+<a href="Quant-Research-Suite.pdf#page=4"><span class="tag">P1</span>Market data and currency exposure<small>04–05 ↗</small></a>
+<a href="Quant-Research-Suite.pdf#page=6"><span class="tag">P2</span>Portfolio weights and historical performance<small>06–07 ↗</small></a>
+<a href="Quant-Research-Suite.pdf#page=8"><span class="tag">P3</span>Downside risk, copulas, wavelets and forecasts<small>08–11 ↗</small></a>
+<a href="Quant-Research-Suite.pdf#page=12"><span class="tag">P4</span>Futures and options positioning<small>12 ↗</small></a>
+<a href="Quant-Research-Suite.pdf#page=13"><span class="tag">P5</span>Yield curves and credit spreads<small>13 ↗</small></a>
+<a href="Quant-Research-Suite.pdf#page=14"><span class="tag">P6</span>Overnight market liquidity<small>14 ↗</small></a>
+<a href="Quant-Research-Suite.pdf#page=15"><span class="tag">P7</span>Historical stress and loss attribution<small>15–18 ↗</small></a>
+</nav></section></main>
+<footer><span>Research and education · Independent review pending</span><a href="Quant-Research-Suite.pdf#page=19">Verification and sources ↗</a></footer>
+</body></html>

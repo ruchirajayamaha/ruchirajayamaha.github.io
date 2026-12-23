@@ -1,0 +1,11 @@
+Input,SHA-256,Origin
+models.csv,eacce0c2022561fb1ee28dee5ab823378f79fa312440f56d1f31f2cd2126febc,QRS computed forecast output
+scores.csv,d52354aa29c54f5b7963a37341d143132ad42b40ecaa517e2c30049406fd291d,QRS computed forecast output
+ledger.csv,8c88ac1c80dd1d2f21a50b799f380a5bdecbfd276858320d58d604d9790410ed,QRS computed forecast output
+coverage.csv,5bdb5facbe6d238ed1593e57ec78dac2693327c09226c48ea0ef23f662fded51,QRS computed forecast output
+reference.zip,7145e0d05166f7b4099d2aaddffa6d9cddefce8be6b3ceec7a3d6e46ebb6f4a7,https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip
+com_fin_txt_2025.zip,caf7af4b41588fc83b6b599874fc95247f6df6d9146ceae0a3709f2e5dcb403f,https://www.cftc.gov/files/dea/history/com_fin_txt_2025.zip
+fut_fin_txt_2025.zip,2ea0cda6395f7dd6501c27422be3763e1f2f5b41b768cfd36b871f092a07d438,https://www.cftc.gov/files/dea/history/fut_fin_txt_2025.zip
+YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y+SR_10Y.csv,6ff44137cfabf556ccdcbf280aa56a41a63046cf0f26e0506fab89a2fbc08fe6,https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y+SR_10Y?startPeriod=2019-10-01&endPeriod=2025-12-31&format=csvdata
+YC.B.U2.EUR.4F.G_N_C.SV_C_YM.SR_10Y.csv,4c8060187a49fda96f0f5fdfebabcc91910c293e72ba20cb492d8a6e035cbfeb,https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_C.SV_C_YM.SR_10Y?startPeriod=2019-10-01&endPeriod=2025-12-31&format=csvdata
+EST.B.EU000A2X2A25..csv,ddf22008ccbb78e6d8be3f99a70a148459a72d8281fc2c4fa1e89ed43128fd7f,https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.?startPeriod=2019-10-01&endPeriod=2025-12-31&format=csvdata
