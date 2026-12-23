@@ -60,7 +60,7 @@ export default function EducationView({ onNavigate }) {
                       {edu.period}
                     </span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-slate-100 leading-snug">{edu.degree}</h3>
+                  <h2 className="text-base sm:text-lg font-bold text-slate-100 leading-snug">{edu.degree}</h2>
                   <p className="text-xs sm:text-sm font-medium text-slate-300 flex items-center gap-1.5 pt-0.5">
                     <GraduationCap className="w-4 h-4 text-slate-400 shrink-0" /> {edu.institution}
                   </p>

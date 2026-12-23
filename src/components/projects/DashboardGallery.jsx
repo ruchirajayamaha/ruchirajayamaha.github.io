@@ -60,7 +60,6 @@ export function ImageLightbox({ items, activeIndex, onChangeIndex, onClose }) {
               type="button"
               onClick={onClose}
               className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white text-xs font-mono shrink-0 transition"
-              aria-label="Close fullscreen preview"
             >
               Esc · Close
             </button>
@@ -86,7 +85,7 @@ export function ImageLightbox({ items, activeIndex, onChangeIndex, onClose }) {
                   type="button"
                   onClick={goPrev}
                   className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white text-xs font-medium transition"
-                  aria-label="Previous image"
+                  aria-label="Prev image"
                 >
                   <ChevronLeft className="w-4 h-4" /> Prev
                 </button>
@@ -211,7 +210,7 @@ export default function DashboardGallery({ dashboards }) {
                 type="button"
                 onClick={goPrev}
                 className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-700 bg-slate-950/80 hover:bg-slate-800 text-slate-200 hover:text-white text-xs font-medium transition"
-                aria-label="Previous dashboard page"
+                aria-label="Prev dashboard page"
               >
                 <ChevronLeft className="w-4 h-4" /> Prev
               </button>
@@ -227,7 +226,7 @@ export default function DashboardGallery({ dashboards }) {
                 type="button"
                 onClick={() => setLightboxIndex(selectedIndex)}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-xs font-medium text-cyan-200 hover:text-white transition"
-                aria-label="Open fullscreen view"
+                aria-label={`Fullscreen view of ${active.title}`}
               >
                 <Maximize2 className="w-3.5 h-3.5" /> Fullscreen
               </button>
@@ -263,7 +262,6 @@ export default function DashboardGallery({ dashboards }) {
                   ? 'border-cyan-400 ring-1 ring-cyan-400/40 bg-slate-900'
                   : 'border-slate-800 bg-slate-950 opacity-75 hover:opacity-100 hover:border-slate-600'
               }`}
-              aria-label={`Select ${dash.title} dashboard preview`}
               aria-pressed={isSelected}
             >
               <div className="aspect-[1440/807] w-full overflow-hidden bg-slate-950">

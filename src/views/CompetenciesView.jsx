@@ -43,7 +43,7 @@ export default function CompetenciesView() {
               <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/50">
                 {getCategoryIcon(idx)}
               </div>
-              <h3 className="font-semibold text-slate-100">{group.category}</h3>
+              <h2 className="font-semibold text-slate-100">{group.category}</h2>
             </div>
             <div className="flex flex-wrap gap-2">
               {group.skills.map((skill, sIdx) => (

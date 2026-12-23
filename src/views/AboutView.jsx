@@ -16,7 +16,7 @@ export default function AboutView({ onNavigate }) {
               I am a final-year <strong className="text-white">B.Sc. (Hons) in Financial Mathematics and Industrial Statistics</strong> undergraduate at the <strong className="text-white">University of Ruhuna, Sri Lanka</strong>, holding an <strong className="text-white">Advanced Diploma in Data Science</strong> from NIBM, the <strong className="text-white">Stanford Online & DeepLearning.AI Machine Learning Specialization</strong>, and the <strong className="text-white">Microsoft Power BI Data Analyst Professional Certificate</strong> via <strong className="text-white">Coursera</strong>.
             </p>
             <p className="text-slate-400 text-sm leading-relaxed">
-              My core interest lies at the intersection of rigorous probability theory, financial econometrics, and applied machine learning workflows. I focus on developing quantitative models that address real-world uncertainty — from daily equity return volatility analysis on the Colombo Stock Exchange (CSE) to explainable machine learning churn classification using TreeSHAP.
+              My core interest lies at the intersection of rigorous probability theory, financial econometrics, and applied machine learning workflows. I focus on developing quantitative models that address real-world uncertainty — from building a Power BI portfolio analytics platform and modeling daily volatility on the Colombo Stock Exchange (CSE), to explaining churn predictions with TreeSHAP.
             </p>
             <p className="text-slate-400 text-sm leading-relaxed">
               Equipped with deep coursework in probability distributions, matrix decompositions, stochastic analysis, and statistical quality control, I bridge theoretical mathematics with scalable Python/R/SQL implementations.
@@ -41,9 +41,9 @@ export default function AboutView({ onNavigate }) {
           <div className="bg-slate-900/60 border border-slate-800/90 rounded-2xl p-6 space-y-4 hover:border-indigo-500/40 transition-all duration-300">
             <div className="flex items-center gap-2 border-b border-slate-800/80 pb-3">
               <Activity className="w-4 h-4 text-indigo-400" />
-              <h3 className="font-semibold text-slate-100 text-xs font-mono uppercase tracking-wider">
+              <h2 className="font-semibold text-slate-100 text-xs font-mono uppercase tracking-wider">
                 Quant Indicators & Benchmarks
-              </h3>
+              </h2>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 text-center">
@@ -55,12 +55,12 @@ export default function AboutView({ onNavigate }) {
                 <span className="text-[11px] text-slate-400">Churn ROC-AUC</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 text-center">
-                <span className="text-2xl font-bold text-sky-400 font-mono block">CSE</span>
-                <span className="text-[11px] text-slate-400">GARCH(1,1) (Daily)</span>
+                <span className="text-2xl font-bold text-sky-400 font-mono block">106</span>
+                <span className="text-[11px] text-slate-400">QUANTFIN 360 DAX Measures</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 text-center">
-                <span className="text-2xl font-bold text-amber-400 font-mono block">B.Sc.</span>
-                <span className="text-[11px] text-slate-400">Financial Math Hons</span>
+                <span className="text-2xl font-bold text-amber-400 font-mono block">264</span>
+                <span className="text-[11px] text-slate-400">QUANTFIN 360 Auto Tests</span>
               </div>
             </div>
           </div>
@@ -69,9 +69,9 @@ export default function AboutView({ onNavigate }) {
           <div className="bg-slate-900/60 border border-slate-800/90 rounded-2xl p-6 space-y-4 flex-1 hover:border-slate-700/90 transition-all duration-300">
             <div className="flex items-center gap-2 border-b border-slate-800/80 pb-3">
               <Layers className="w-4 h-4 text-emerald-400" />
-              <h3 className="font-semibold text-slate-100 text-xs font-mono uppercase tracking-wider">
+              <h2 className="font-semibold text-slate-100 text-xs font-mono uppercase tracking-wider">
                 Core Quant & Statistical Stack
-              </h3>
+              </h2>
             </div>
 
             <div className="flex flex-wrap gap-2">

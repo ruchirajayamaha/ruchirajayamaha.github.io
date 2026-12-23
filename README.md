@@ -1,16 +1,43 @@
-# React + Vite
+# Ruchira Jayamaha: portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Source for [ruchirajayamaha.me](https://ruchirajayamaha.me), my portfolio in data science, machine learning, business intelligence and quantitative finance. I am a final-year Financial Mathematics and Industrial Statistics undergraduate at the University of Ruhuna.
 
-Currently, two official plugins are available:
+## Featured project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Project | What it covers | Links |
+| --- | --- | --- |
+| QUANTFIN 360 | Python, DuckDB and a six-page Power BI report on nine ETFs | [Case study](https://ruchirajayamaha.me/#projects/quantfin-360) · [Code](https://github.com/ruchirajayamaha/quantfin-360) |
 
-## React Compiler
+The home page also has a Monte Carlo lab that simulates geometric Brownian motion in the browser and checks the result against the closed-form solution.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the Oxlint configuration
+React 19, Vite 8, Tailwind CSS 3, Framer Motion and KaTeX.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Run locally
+
+Needs Node 22.12 or later.
+
+```sh
+npm ci
+npm run dev
+```
+
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Oxlint |
+| `npm test` | Routing and content checks |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serve the production build |
+
+## Where things are
+
+- `src/data/`: all project, skill, education and certificate content
+- `src/views/`: one file per tab, plus the QUANTFIN 360 case study
+- `src/lib/`: hash routing, motion settings and the Monte Carlo maths
+
+To publish a CV, add `public/resume.pdf` and set `RESUME_PDF_AVAILABLE` to `true` in `src/components/modals/ResumeModal.jsx`.
+
+## Deployment
+
+Pushing to `main` runs lint, tests and the build, then deploys to GitHub Pages.

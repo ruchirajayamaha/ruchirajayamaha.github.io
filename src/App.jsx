@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { motion } from 'framer-motion';
 import {
   Activity,
@@ -71,6 +72,8 @@ function ViewFallback() {
 
 export default function App() {
   const [route, setRoute] = useState(routeFromHash);
+  // The landing view skips the fade-in, so its text counts as painted as soon as React mounts.
+  const [landingKey] = useState(() => routeKeyFor(route));
   const [activeProject, setActiveProject] = useState(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
@@ -89,6 +92,8 @@ export default function App() {
     setActiveProject(null);
     const nextHash = hashForRoute(tabId, slug);
     if (window.location.hash !== nextHash) {
+      // Stamp the entry being left with its scroll offset so Back can return to the same spot.
+      window.history.replaceState({ scrollY: window.scrollY }, '');
       window.history.pushState(null, '', nextHash || `${window.location.pathname}${window.location.search}`);
     }
     if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -106,9 +111,12 @@ export default function App() {
   useEffect(() => {
     const syncRouteFromLocation = () => {
       const next = routeFromHash();
-      setRoute((current) => (current.tab === next.tab && current.slug === next.slug ? current : next));
-      setActiveProject(null);
-      window.scrollTo({ top: 0 });
+      // Commit the view first: the page must have its full height before the scroll offset is restored.
+      flushSync(() => {
+        setRoute((current) => (current.tab === next.tab && current.slug === next.slug ? current : next));
+        setActiveProject(null);
+      });
+      window.scrollTo({ top: window.history.state?.scrollY ?? 0, behavior: 'instant' });
     };
     window.addEventListener('popstate', syncRouteFromLocation);
     window.addEventListener('hashchange', syncRouteFromLocation);
@@ -207,7 +215,7 @@ export default function App() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-12 flex-1 w-full flex flex-col justify-start md:justify-center min-h-[calc(100vh-14rem)]">
         <motion.div
           key={routeKeyFor(route)}
-          initial={pageVariants.initial}
+          initial={routeKeyFor(route) === landingKey ? false : pageVariants.initial}
           animate={pageVariants.animate}
           className="my-auto w-full"
         >

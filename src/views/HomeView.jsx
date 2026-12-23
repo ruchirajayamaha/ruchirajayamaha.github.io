@@ -181,7 +181,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           <div>
             <h3 className="font-bold text-slate-100 group-hover:text-emerald-300 transition">Projects</h3>
             <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              QUANTFIN 360 Power BI dashboard, GARCH(1,1) volatility models, Explainable Machine Learning, and Simplex LP optimization.
+              QUANTFIN 360 Power BI dashboard, GARCH volatility models, explainable machine learning, and LP optimization.
             </p>
           </div>
         </motion.button>
@@ -201,7 +201,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           <div>
             <h3 className="font-bold text-slate-100 group-hover:text-sky-300 transition">Education</h3>
             <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Academic degrees from University of Ruhuna, NIBM Data Science, and Bandaranayake College.
+              Financial Mathematics at the University of Ruhuna, a Data Science diploma from NIBM, and Bandaranayake College.
             </p>
           </div>
         </motion.button>
