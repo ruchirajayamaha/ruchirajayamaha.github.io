@@ -16,7 +16,7 @@ export default function AboutView({ onNavigate }) {
               I am a final-year <strong className="text-white">B.Sc. (Hons) in Financial Mathematics and Industrial Statistics</strong> undergraduate at the <strong className="text-white">University of Ruhuna, Sri Lanka</strong>, holding an <strong className="text-white">Advanced Diploma in Data Science</strong> from NIBM, the <strong className="text-white">Stanford Online & DeepLearning.AI Machine Learning Specialization</strong>, and the <strong className="text-white">Microsoft Power BI Data Analyst Professional Certificate</strong> via <strong className="text-white">Coursera</strong>.
             </p>
             <p className="text-slate-400 text-sm leading-relaxed">
-              My core interest lies at the intersection of rigorous probability theory, financial econometrics, and applied machine learning workflows. I focus on developing quantitative models that address real-world uncertainty — from building a Power BI portfolio analytics platform and modeling daily volatility on the Colombo Stock Exchange (CSE), to explaining churn predictions with TreeSHAP.
+              My core interest lies at the intersection of rigorous probability theory, financial econometrics, and applied machine learning workflows. I focus on developing quantitative models that address real-world uncertainty — from my largest project, the Quant Research Suite, which backtests six currency-risk models on 21 years of ECB exchange rates, to a Power BI portfolio analytics platform and explainable churn prediction with TreeSHAP.
             </p>
             <p className="text-slate-400 text-sm leading-relaxed">
               Equipped with deep coursework in probability distributions, matrix decompositions, stochastic analysis, and statistical quality control, I bridge theoretical mathematics with scalable Python/R/SQL implementations.
@@ -47,16 +47,16 @@ export default function AboutView({ onNavigate }) {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 text-center">
-                <span className="text-2xl font-bold text-indigo-400 font-mono block">22.6%</span>
-                <span className="text-[11px] text-slate-400">Brier Score Gain (CSE)</span>
+                <span className="text-2xl font-bold text-indigo-400 font-mono block">4,376</span>
+                <span className="text-[11px] text-slate-400">FX VaR Days Backtested</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 text-center">
                 <span className="text-2xl font-bold text-emerald-400 font-mono block">0.88</span>
                 <span className="text-[11px] text-slate-400">Churn ROC-AUC</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 text-center">
-                <span className="text-2xl font-bold text-sky-400 font-mono block">106</span>
-                <span className="text-[11px] text-slate-400">QUANTFIN 360 DAX Measures</span>
+                <span className="text-2xl font-bold text-sky-400 font-mono block">22.6%</span>
+                <span className="text-[11px] text-slate-400">Brier Score Gain (CSE)</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 text-center">
                 <span className="text-2xl font-bold text-amber-400 font-mono block">264</span>

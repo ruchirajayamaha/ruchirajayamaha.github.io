@@ -2,9 +2,11 @@ import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Award, Binary, BrainCircuit, Check, ChevronRight, Copy, GraduationCap, Mail } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import { quantResearchSuite } from '../data/quantResearchSuiteData';
 import { useMotionVariants } from '../lib/motion';
 import { GithubIcon, LinkedinIcon } from '../components/ui/SocialIcons';
 import QuantCanvas from '../components/ui/QuantCanvas';
+import FeaturedProject from '../components/projects/FeaturedProject';
 
 export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollToLab, onLabScrolled }) {
   const { cardContainerVariants, cardItemVariants, cardHover } = useMotionVariants();
@@ -137,6 +139,8 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
         </div>
       </section>
 
+      <FeaturedProject project={quantResearchSuite} onViewAll={() => onNavigate('projects')} />
+
       <QuantCanvas />
 
       {/* SPA Navigation Teaser Cards */}
@@ -181,7 +185,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           <div>
             <h3 className="font-bold text-slate-100 group-hover:text-emerald-300 transition">Projects</h3>
             <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              QUANTFIN 360 Power BI dashboard, GARCH volatility models, explainable machine learning, and LP optimization.
+              Quant Research Suite, QUANTFIN 360 in Power BI, potato import policy, volatility models, and explainable ML.
             </p>
           </div>
         </motion.button>
