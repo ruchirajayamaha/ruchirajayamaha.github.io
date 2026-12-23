@@ -162,6 +162,7 @@ export default function App() {
   }, []);
 
   const commands = useMemo(() => [
+    { id: 'quant-research-suite', label: 'Quant Research Suite', group: 'Project', icon: Layers, keywords: 'quant risk fx currencies exchange rates ECB CFTC VaR expected shortfall forecast backtesting Python Dash Plotly', run: () => window.location.assign('/quant-research-suite/') },
     { id: 'quantfin-360', label: 'QUANTFIN 360 (Case Study)', group: 'Case Study', icon: Layers, keywords: 'quantfin 360 power bi dax duckdb sql portfolio optimization risk backtesting ewma var business intelligence dashboard', run: openQuantfinCaseStudy },
     { id: 'projects', label: 'Projects', group: 'Page', icon: FolderGit2, keywords: 'quantfin power bi dax garch churn shap simplex models work financial analytics', run: () => handleTabChange('projects') },
     {

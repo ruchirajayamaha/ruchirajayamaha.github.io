@@ -17,9 +17,37 @@ export default function ProjectsView({ onOpenProject, onOpenQuantfin }) {
 
     return [
       {
+        id: 'quant-research-suite',
+        accent: 'emerald',
+        eager: true,
+        category: 'Quantitative Finance · Currency Risk',
+        title: 'Quant Research Suite',
+        description:
+          'How well do risk models warn of losses? Explore 21 years of ECB exchange rates, compare four portfolio rules and test six models on a basket of seven currencies.',
+        findings: [
+          'The equal-weight basket fell 16.80% from its peak in euro terms, before carry and trading costs.',
+          'Losses exceeded the historical VaR forecast on 111 of 4,376 days. The overall rate was close to 2.5%, but the breaches clustered in time.',
+        ],
+        techStack: ['Python', 'Dash', 'Plotly', 'pandas', 'SciPy', 'LaTeX'],
+        primaryActionLabel: 'Open Dashboard',
+        primaryUrl: '/quant-research-suite/',
+        reportUrl: '/quant-research-suite/Quant-Research-Suite.pdf',
+        repoUrl: 'https://github.com/ruchirajayamaha/quant-research-suite',
+        image: {
+          preview: '/quant-research-suite/preview.png',
+          full: '/quant-research-suite/preview.png',
+          width: 1440,
+          height: 807,
+          alt: 'Currency risk dashboard showing the 16.80% decline from the July 2012 peak to the December 2025 low',
+          caption: 'Currency risk · Executive overview',
+          title: 'Quant Research Suite',
+          summary: 'The blue line tracks the basket’s distance below its previous high. Open the dashboard to explore the worst days, alternative allocations and risk forecasts.',
+        },
+      },
+      {
         id: 'quantfin-360',
         accent: 'cyan',
-        eager: true,
+        eager: false,
         category: 'Power BI Dashboard · Financial Analytics · Quantitative Finance',
         title: 'QUANTFIN 360 – Financial Analytics & Portfolio Risk Dashboard',
         description:
@@ -153,7 +181,7 @@ export default function ProjectsView({ onOpenProject, onOpenQuantfin }) {
         <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Selected Work</span>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Projects</h1>
         <p className="text-slate-400 text-sm mt-1 max-w-2xl">
-          Applied projects across Power BI financial analytics, quantitative modeling, explainable machine learning, and operations research.
+          Interactive dashboards and case studies in quantitative finance, explainable machine learning and operations research.
         </p>
       </div>
 
