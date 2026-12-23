@@ -3,7 +3,7 @@ import { AlertCircle, Check, Copy, ExternalLink, Loader2, Mail, MapPin, Send } f
 import { personalInfo } from '../data/portfolioData';
 import { LinkedinIcon } from '../components/ui/SocialIcons';
 
-const inputClass = (hasError) => `w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border text-slate-100 text-sm focus:outline-none focus:border-indigo-500 transition placeholder:text-slate-600 ${
+const inputClass = (hasError) => `w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border text-slate-100 text-sm focus:outline-none focus:border-indigo-500 transition placeholder:text-slate-400 ${
   hasError ? 'border-rose-500/70' : 'border-slate-800'
 }`;
 
@@ -24,7 +24,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
           <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Get in Touch</span>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Let's Connect for Opportunities</h1>
           <p className="text-slate-400 text-sm max-w-2xl mt-1.5 leading-relaxed">
-            Open to Data Analytics, Business Intelligence, Data Science, and Quantitative Finance roles or internships. Reach out directly for interviews, research, or collaboration inquiries.
+            Open to Data Science, AI/ML, Data Analytics, Business Intelligence, and Quantitative Finance roles or internships. Reach out directly for interviews, research, or collaboration inquiries.
           </p>
         </div>
 
@@ -40,7 +40,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-mono font-medium shadow-sm">
             <MapPin className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-            Colombo, Sri Lanka (UTC+05:30)
+            {personalInfo.location} (UTC+05:30)
           </div>
         </div>
       </div>
@@ -66,6 +66,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.18 }}
+                role="status"
                 className="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs space-y-2"
               >
                 <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
@@ -83,6 +84,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.18 }}
+                role="alert"
                 className="p-5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs space-y-3"
               >
                 <div className="flex items-center gap-2 text-rose-400 font-bold text-sm">
@@ -162,7 +164,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
                 className={inputClass(false)}
               >
                 <option value="Data Analyst / Business Intelligence Role">Data Analyst / Business Intelligence Role</option>
-                <option value="Data Science / ML Role">Data Science / ML Role</option>
+                <option value="Data Science / AI / ML Role">Data Science / AI / ML Role</option>
                 <option value="Quantitative Finance / Analytics Role">Quantitative Finance / Analytics Role</option>
                 <option value="Internship Opportunity">Internship Opportunity</option>
                 <option value="Research / Project Collaboration">Research / Project Collaboration</option>
@@ -178,7 +180,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
                 id="contact-message"
                 rows="5"
                 required
-                placeholder="Write your message here regarding Data Analytics, BI, Data Science, or quantitative opportunities..."
+                placeholder="Write your message here regarding Data Science, AI/ML, Analytics, BI, or quantitative opportunities..."
                 value={form.message}
                 onChange={(e) => updateField('message', e.target.value)}
                 aria-invalid={Boolean(fieldErrors.message)}
@@ -217,9 +219,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
               
               <div className="space-y-3">
                 <a
-                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${personalInfo.email}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`mailto:${personalInfo.email}`}
                   className="w-full p-3.5 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 text-white font-semibold text-sm transition flex items-center justify-between shadow-md"
                 >
                   <span className="flex items-center gap-2">

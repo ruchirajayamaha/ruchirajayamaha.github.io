@@ -185,7 +185,7 @@ const drawChart = (ctx, width, height, result, progress) => {
 function MetricTile({ label, value, detail }) {
   return (
     <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 min-w-0">
-      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">{label}</span>
+      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">{label}</span>
       <span className="text-xl sm:text-2xl font-bold text-slate-100 font-mono block mt-0.5">{value}</span>
       <span className="text-[11px] text-slate-400 block">{detail}</span>
     </div>
@@ -213,11 +213,11 @@ function ProofOfWork({ result, seed }) {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
       <div className="space-y-3 min-w-0">
         <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block mb-1">Asset price SDE</span>
+          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Asset price SDE</span>
           <MathFormula math="dS_t = \mu S_t \, dt + \sigma S_t \, dW_t" block={true} fit={true} />
         </div>
         <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block mb-1">Exact log-normal transition</span>
+          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Exact log-normal transition</span>
           <MathFormula
             math="S_{t+\Delta t} = S_t \exp\left[\left(\mu - \tfrac{1}{2}\sigma^2\right)\Delta t + \sigma\sqrt{\Delta t}\, Z\right]"
             block={true}
@@ -234,7 +234,7 @@ function ProofOfWork({ result, seed }) {
           <table className="w-full text-xs font-mono">
             <caption className="sr-only">Simulated metrics compared with closed-form values</caption>
             <thead>
-              <tr className="text-slate-500 text-[10px] uppercase tracking-wider border-b border-slate-800">
+              <tr className="text-slate-400 text-[10px] uppercase tracking-wider border-b border-slate-800">
                 <th scope="col" className="text-left font-medium p-2.5">Metric</th>
                 <th scope="col" className="text-right font-medium p-2.5">Simulated</th>
                 <th scope="col" className="text-right font-medium p-2.5">Closed form</th>
@@ -256,7 +256,7 @@ function ProofOfWork({ result, seed }) {
         <p className="text-xs text-slate-400 leading-relaxed">
           The simulation is checked live against theory: VaR uses the empirical 5th percentile of <span className="font-mono">S_T</span>, and Sharpe is the annualised ratio of pooled daily simple returns with <span className="font-mono">r_f = 0</span>, which tends to <span className="font-mono">μ/σ</span>. Gaps shrink at rate <span className="font-mono">1/√N</span>.
         </p>
-        <p className="text-[11px] font-mono text-slate-500">
+        <p className="text-[11px] font-mono text-slate-400">
           S₀ = {S0} · T = {HORIZON_YEARS}y · Δt = 1/{STEPS} · seed {seed.toString(16)} · synthetic data, not investment advice
         </p>
       </div>
@@ -404,7 +404,7 @@ export default function QuantCanvas() {
             <LegendKey className="w-3 h-3 rounded-sm bg-indigo-400/25">5th–95th pct</LegendKey>
             <LegendKey className="w-4 h-0.5 rounded-full bg-indigo-400">Median</LegendKey>
             <LegendKey className="w-4 h-0.5 rounded-full bg-amber-500">5th pct / VaR tail</LegendKey>
-            <span className="ml-auto font-mono text-slate-500">
+            <span className="ml-auto font-mono text-slate-400">
               Terminal distribution at right{params.paths > MAX_DRAWN_PATHS ? ` · drawing ${MAX_DRAWN_PATHS} of ${params.paths}` : ''}
             </span>
           </div>
@@ -427,7 +427,7 @@ export default function QuantCanvas() {
                   className="absolute top-4 w-36 p-2 rounded-lg bg-slate-950/95 border border-slate-700 text-[11px] font-mono pointer-events-none shadow-lg"
                   style={hover.flip ? { left: hover.left - 152 } : { left: hover.left + 8 }}
                 >
-                  <span className="block text-slate-500 mb-1">Day {result.bands.steps[hover.index]}</span>
+                  <span className="block text-slate-400 mb-1">Day {result.bands.steps[hover.index]}</span>
                   {[
                     { label: '95th', value: result.bands.p95[hover.index], key: 'bg-indigo-400/40' },
                     { label: 'Median', value: result.bands.p50[hover.index], key: 'bg-indigo-400' },
@@ -450,7 +450,7 @@ export default function QuantCanvas() {
             {SLIDERS.map((slider) => (
               <div key={slider.key}>
                 <label htmlFor={`gbm-${slider.key}`} className="flex items-baseline justify-between text-xs text-slate-400 mb-1.5">
-                  <span>{slider.label} <span className="font-mono text-slate-500">({slider.symbol})</span></span>
+                  <span>{slider.label} <span className="font-mono text-slate-400">({slider.symbol})</span></span>
                   <span className="font-mono font-semibold text-slate-100">{slider.format(params[slider.key])}</span>
                 </label>
                 <input

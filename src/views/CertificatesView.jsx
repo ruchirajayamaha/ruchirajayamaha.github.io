@@ -100,9 +100,9 @@ function CertificationCard({ cert, variants, accent = 'amber', onPreview }) {
                   </span>
                 )}
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-slate-100 leading-snug">
+              <h2 className="text-base sm:text-lg font-bold text-slate-100 leading-snug">
                 {cert.title}
-              </h3>
+              </h2>
               <div className="text-xs sm:text-sm font-medium text-slate-300 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-y-1 sm:gap-x-2">
                 <span className="inline-flex items-center gap-1.5 text-slate-100 font-semibold">
                   <Award className={`w-4 h-4 ${awardColor} shrink-0`} />
@@ -172,7 +172,7 @@ function CertificationCard({ cert, variants, accent = 'amber', onPreview }) {
           <button
             type="button"
             onClick={() => onPreview(cert)}
-            aria-label={`Preview ${cert.title} certificate`}
+            aria-label={`Click to enlarge ${cert.title} certificate`}
             className={`group/thumb w-[262px] max-w-full shrink-0 rounded-xl bg-slate-950 p-1.5 border border-slate-700/90 ${thumbHoverBorder} shadow-lg transition-colors duration-200 text-left self-center md:self-start`}
           >
             <div className="w-full rounded-lg overflow-hidden bg-white">
@@ -205,7 +205,7 @@ function CertificationCard({ cert, variants, accent = 'amber', onPreview }) {
             className="w-full flex flex-wrap items-center justify-between gap-2 text-left py-1 text-xs font-mono text-slate-400 hover:text-slate-200 transition group"
           >
             <span className="uppercase tracking-wider">
-              Included Specialization Courses ({cert.courses.length} / {cert.courses.length} Completed)
+              Included Courses ({cert.courses.length} / {cert.courses.length} Completed)
             </span>
             <span className="inline-flex items-center gap-1 text-indigo-400 group-hover:text-indigo-300 font-sans font-medium">
               {showCourses ? 'Hide courses' : `View all ${cert.courses.length} courses`}
@@ -233,7 +233,7 @@ function CertificationCard({ cert, variants, accent = 'amber', onPreview }) {
                       <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 shrink-0">
                         <Check className="w-3 h-3" />
                       </span>
-                      <span className="text-slate-500 font-mono text-[11px] shrink-0">
+                      <span className="text-slate-400 font-mono text-[11px] shrink-0">
                         0{index + 1}
                       </span>
                       <span className="text-slate-300 leading-snug">

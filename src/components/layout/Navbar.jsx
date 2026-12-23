@@ -4,6 +4,7 @@ import { FileText, Menu, Search, X } from 'lucide-react';
 import { navItems } from '../../data/navigation';
 
 const IS_MAC = typeof navigator !== 'undefined' && /mac|iphone|ipad/i.test(navigator.platform);
+const SHORTCUT = IS_MAC ? '⌘K' : 'Ctrl K';
 
 export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPalette }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -67,11 +68,11 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
           <button
             onClick={onOpenPalette}
             className="inline-flex items-center gap-2 p-2 sm:px-2.5 xl:px-3 sm:py-2 rounded-xl border border-slate-700/80 bg-slate-900/80 text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:border-slate-600 transition"
-            aria-label="Open quick navigation"
+            aria-label={`Search ${SHORTCUT}`}
           >
             <Search className="w-4 h-4 text-slate-300" />
             <span className="hidden sm:inline lg:hidden 2xl:inline">Search</span>
-            <kbd className="hidden sm:inline lg:hidden xl:inline font-mono text-[11px] text-slate-300 bg-slate-950/90 px-1.5 py-0.5 rounded border border-slate-700/80">{IS_MAC ? '⌘K' : 'Ctrl K'}</kbd>
+            <kbd className="hidden sm:inline lg:hidden xl:inline font-mono text-[11px] text-slate-300 bg-slate-950/90 px-1.5 py-0.5 rounded border border-slate-700/80">{SHORTCUT}</kbd>
           </button>
 
           <button

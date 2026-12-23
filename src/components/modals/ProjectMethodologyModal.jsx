@@ -91,12 +91,12 @@ function CodePanel({ snippet }) {
     <div className="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
       <div className="flex items-center justify-between gap-3 px-3.5 py-2 border-b border-slate-800">
         <span className="text-[11px] font-mono text-slate-300 truncate">{snippet.filename}</span>
-        <span className="text-[10px] font-mono text-slate-500 shrink-0">Illustrative preview</span>
+        <span className="text-[10px] font-mono text-slate-400 shrink-0">Illustrative preview</span>
       </div>
       <pre className="p-3.5 overflow-x-auto text-[11px] sm:text-xs leading-relaxed text-slate-300 max-h-[46vh]">
         <code>{snippet.code}</code>
       </pre>
-      <p className="px-3.5 py-2 border-t border-slate-800 text-[11px] text-slate-500">
+      <p className="px-3.5 py-2 border-t border-slate-800 text-[11px] text-slate-400">
         Illustrative sketch of the technique, written for this portfolio page — not the project's original source code.
       </p>
     </div>

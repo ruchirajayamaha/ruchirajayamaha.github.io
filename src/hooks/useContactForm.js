@@ -32,7 +32,11 @@ export function useContactForm(showToast) {
 
     const errors = validate(form);
     setFieldErrors(errors);
-    if (Object.keys(errors).length > 0) return;
+    const [firstInvalid] = Object.keys(errors);
+    if (firstInvalid) {
+      document.getElementById(`contact-${firstInvalid}`)?.focus();
+      return;
+    }
 
     setIsSubmitting(true);
     setSubmitStatus('idle');

@@ -24,7 +24,7 @@ const ACCENT_STYLES = {
     hairline: 'from-emerald-400/75 via-teal-400/50 to-slate-700/20',
     category: 'text-emerald-300',
     hoverBorder: 'hover:border-emerald-400/45',
-    primaryBtn: 'bg-emerald-600 hover:bg-emerald-500 text-white font-semibold',
+    primaryBtn: 'bg-emerald-700 hover:bg-emerald-600 text-white font-semibold',
     metricText: 'text-emerald-200',
     imgHover: 'hover:border-emerald-400/50',
   },
@@ -32,7 +32,7 @@ const ACCENT_STYLES = {
     hairline: 'from-sky-400/75 via-indigo-400/50 to-slate-700/20',
     category: 'text-sky-300',
     hoverBorder: 'hover:border-sky-400/45',
-    primaryBtn: 'bg-sky-600 hover:bg-sky-500 text-white font-semibold',
+    primaryBtn: 'bg-sky-700 hover:bg-sky-600 text-white font-semibold',
     metricText: 'text-sky-200',
     imgHover: 'hover:border-sky-400/50',
   },
@@ -150,7 +150,7 @@ export default function ProjectCard({ project, onPrimaryAction, onEnlargeImage }
               type="button"
               onClick={onEnlargeImage}
               className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-300 hover:text-white shrink-0 transition"
-              aria-label={`Open fullscreen preview for ${project.title}`}
+              aria-label={`Enlarge preview of ${project.title}`}
             >
               <Maximize2 className="w-3 h-3" /> Enlarge
             </button>

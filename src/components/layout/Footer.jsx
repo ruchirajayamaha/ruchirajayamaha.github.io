@@ -3,7 +3,7 @@ import { GithubIcon, LinkedinIcon } from '../ui/SocialIcons';
 
 export default function Footer({ onNavigate }) {
   return (
-    <footer className="border-t border-slate-900 py-8 text-slate-500 bg-slate-950/80 mt-auto">
+    <footer className="border-t border-slate-900 py-8 text-slate-400 bg-slate-950/80 mt-auto">
       <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
         <p>© {new Date().getFullYear()} Ruchira Jayamaha. Built with React & Tailwind CSS.</p>
 

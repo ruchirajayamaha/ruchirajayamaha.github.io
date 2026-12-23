@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { navItems } from '../src/data/navigation.js';
 import { CASE_STUDY_SLUG, hashForRoute, parseRouteFromHash, routeKeyFor } from '../src/lib/routing.js';
@@ -26,6 +26,14 @@ describe('hash routing', () => {
   });
 });
 
+describe('404 page', () => {
+  it('forwards every tab path, such as /projects, to its hash route', () => {
+    const [, list] = read('public/404.html').match(/const TABS = (\[[^\]]*\])/);
+    const expected = navItems.map((item) => item.id).filter((id) => id !== 'home');
+    assert.deepEqual(JSON.parse(list.replaceAll("'", '"')), expected);
+  });
+});
+
 describe('regression guards', () => {
   it('does not wrap lazy route views in AnimatePresence mode="wait"', () => {
     const appSource = read('src/App.jsx');
@@ -34,10 +42,11 @@ describe('regression guards', () => {
     assert.equal(appSource.includes("addEventListener('popstate'"), true);
   });
 
-  it('does not fire an unconditional HEAD request for a missing resume.pdf', () => {
+  it('offers the CV download only when public/resume.pdf exists', () => {
     const resumeSource = read('src/components/modals/ResumeModal.jsx');
     assert.equal(/fetch\s*\(/.test(resumeSource), false);
-    assert.equal(resumeSource.includes('RESUME_PDF_AVAILABLE = false'), true);
+    const hasPdf = existsSync(new URL('../public/resume.pdf', import.meta.url));
+    assert.equal(resumeSource.includes(`RESUME_PDF_AVAILABLE = ${hasPdf}`), true);
   });
 
   it('keeps profile-root GitHub links out of project methodology modals', () => {

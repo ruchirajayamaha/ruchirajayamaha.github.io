@@ -2,13 +2,13 @@ export const personalInfo = {
     name: "Ruchira Jayamaha",
     role: "Financial Mathematics & Industrial Statistics Undergraduate",
     tagline: "Applying financial mathematics, stochastic processes, and statistical inference to analytics and machine learning.",
-    bio: "Final-year Financial Mathematics and Industrial Statistics undergraduate at the University of Ruhuna, with an Advanced Diploma in Data Science from NIBM. I use Python, SQL, R and Power BI to explore data, build statistical models and communicate insights, with a particular interest in financial analytics and quantitative research.",
+    bio: "Final-year Financial Mathematics and Industrial Statistics undergraduate at the University of Ruhuna, with an Advanced Diploma in Data Science from NIBM. I use Python, SQL, R and Power BI to explore data, build statistical and machine learning models, and communicate insights, with a particular interest in data science, AI/ML and quantitative finance.",
     email: "ruchiralakshithainfo@gmail.com",
     github: "https://github.com/ruchirajayamaha",
     linkedin: "https://www.linkedin.com/in/ruchira-jayamaha",
     website: "https://ruchirajayamaha.me",
     location: "Sri Lanka",
-    status: "Open to Data Analytics, Business Intelligence, Data Science & Quantitative Finance Opportunities"
+    status: "Open to Data Science, AI/ML, BI & Quant Finance Roles"
 };
 
 export const skillsData = [
@@ -135,7 +135,7 @@ print(f"Walk-forward Brier: {np.mean(scores):.3f}")`
         methodology: "LightGBM + SMOTE-Tomek + TreeSHAP Engine",
         quantChips: ["N=Telecom Cohort", "SMOTE-Tomek", "TreeSHAP Attribution"],
         techStack: ["Python", "Scikit-Learn", "LightGBM", "SHAP", "Power BI"],
-        metrics: "0.88 ROC-AUC / 0.74 PR-AUC (reported for class imbalance; note that scikit-learn's average_precision in the illustrative snippet computes step-wise Average Precision rather than trapezoidal PR-AUC). TreeSHAP provides per-account factor attribution.",
+        metrics: "0.88 ROC-AUC and 0.74 PR-AUC, with PR-AUC reported because churners are the minority class. TreeSHAP attributes each account's score to its drivers.",
         evidence: {
             crossValidation: "Stratified 5-fold, resampling inside training folds",
             evaluationMetric: "ROC-AUC 0.88, PR-AUC 0.74",
@@ -338,7 +338,7 @@ export const certificationsData = [
         platform: "Coursera",
         status: "Verified Professional Certificate",
         date: "Dec 2026",
-        period: "8-Course Specialization",
+        period: "8-Course Program",
         credentialId: "K5ZONXPQP2IU",
         credentialUrl: "https://coursera.org/verify/professional-cert/K5ZONXPQP2IU",
         verifyLabel: "Verify on Coursera",
@@ -346,7 +346,7 @@ export const certificationsData = [
         thumb1x: `${import.meta.env.BASE_URL}certificates/microsoft-power-bi-thumb-1x.webp`,
         thumb2x: `${import.meta.env.BASE_URL}certificates/microsoft-power-bi-thumb-2x.webp`,
         previewImage: `${import.meta.env.BASE_URL}certificates/microsoft-power-bi-preview.webp`,
-        summary: "Authorized by Microsoft and offered through Coursera. Completed the full 8-course professional specialization covering end-to-end business intelligence workflows: Excel data preparation, Power Query ETL pipelines, Star-schema data modeling, DAX measures and time intelligence, executive dashboard storytelling, workspace deployment with a capstone project, and PL-300 exam preparation.",
+        summary: "Authorized by Microsoft and offered through Coursera. Completed the full 8-course program covering end-to-end business intelligence workflows: Excel data preparation, Power Query ETL pipelines, Star-schema data modeling, DAX measures and time intelligence, executive dashboard storytelling, workspace deployment with a capstone project, and PL-300 exam preparation.",
         skills: [
             "Power BI Desktop & Service",
             "Power Query (ETL)",

@@ -304,7 +304,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
                   type="button"
                   onClick={() => setDiagramLightbox(idx)}
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-medium text-slate-200 hover:text-cyan-200 transition shrink-0"
-                  aria-label={`Open ${diag.title} fullscreen`}
+                  aria-label={`Enlarge ${diag.title} fullscreen`}
                 >
                   <Maximize2 className="w-3 h-3" /> Enlarge
                 </button>
