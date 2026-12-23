@@ -59,7 +59,7 @@ export const quantfin360 = {
     {
       title: 'Hidden Risk Concentration',
       detail:
-        'Capital weights rarely match risk weights. A traditional 60/40 portfolio appears balanced in dollars, yet equity volatility dominates portfolio variance — especially when equity-bond correlations turn positive.',
+        'Equity risk dominated the 60/40 reference portfolio, with SPY contributing 97.4% of total portfolio variance. This contribution varied with market volatility and stock–bond correlations.',
     },
     {
       title: 'Costs & Overfitting in Strategy Selection',
