@@ -2,11 +2,12 @@
 
 Source for [ruchirajayamaha.me](https://ruchirajayamaha.me), my portfolio in data science, machine learning, business intelligence and quantitative finance. I am a final-year Financial Mathematics and Industrial Statistics undergraduate at the University of Ruhuna.
 
-## Featured project
+## Featured projects
 
 | Project | What it covers | Links |
 | --- | --- | --- |
 | QUANTFIN 360 | Python, DuckDB and a six-page Power BI report on nine ETFs | [Case study](https://ruchirajayamaha.me/#projects/quantfin-360) · [Code](https://github.com/ruchirajayamaha/quantfin-360) |
+| Potato Import Policy in Sri Lanka | Forecasting, price analysis and goal programming for levy and quota choices | [Case study](https://ruchirajayamaha.me/#projects/potato-import-policy) · [Code](https://github.com/ruchirajayamaha/potato-import-policy) |
 
 The home page also has a Monte Carlo lab that simulates geometric Brownian motion in the browser and checks the result against the closed-form solution.
 
@@ -33,7 +34,7 @@ npm run dev
 ## Where things are
 
 - `src/data/`: all project, skill, education and certificate content
-- `src/views/`: one file per tab, plus the QUANTFIN 360 case study
+- `src/views/`: one file per tab, plus the two case studies
 - `src/lib/`: hash routing, motion settings and the Monte Carlo maths
 
 To publish a CV, add `public/resume.pdf` and set `RESUME_PDF_AVAILABLE` to `true` in `src/components/modals/ResumeModal.jsx`.

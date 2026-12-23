@@ -1,9 +1,19 @@
 export const CASE_STUDY_SLUG = 'quantfin-360';
+export const POTATO_POLICY_SLUG = 'potato-import-policy';
+
+// Every project case study: its slug forms the hash (#projects/<slug>) and `title` feeds document.title.
+export const caseStudies = [
+  { slug: CASE_STUDY_SLUG, title: 'QUANTFIN 360 Case Study | Ruchira Jayamaha' },
+  { slug: POTATO_POLICY_SLUG, title: 'Potato Import Policy Case Study | Ruchira Jayamaha' },
+];
+
+export const findCaseStudy = (slug) => caseStudies.find((study) => study.slug === slug) ?? null;
 
 export function parseRouteFromHash(hash, validTabIds) {
   const raw = (hash || '').replace(/^#\/?/, '');
-  if (raw === `projects/${CASE_STUDY_SLUG}`) {
-    return { tab: 'projects', slug: CASE_STUDY_SLUG };
+  if (raw.startsWith('projects/')) {
+    const study = findCaseStudy(raw.slice('projects/'.length));
+    if (study) return { tab: 'projects', slug: study.slug };
   }
   return { tab: validTabIds.has(raw) ? raw : 'home', slug: null };
 }

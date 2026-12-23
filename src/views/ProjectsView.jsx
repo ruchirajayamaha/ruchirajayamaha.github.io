@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { projectsData } from '../data/portfolioData';
+import { potatoPolicy } from '../data/potatoPolicyData';
 import { quantfin360 } from '../data/quantfin360Data';
 import { useMotionVariants } from '../lib/motion';
 import { ImageLightbox } from '../components/projects/DashboardGallery';
@@ -8,7 +9,7 @@ import ProjectCard from '../components/projects/ProjectCard';
 
 const BASE = `${import.meta.env.BASE_URL}projects/`;
 
-export default function ProjectsView({ onOpenProject, onOpenQuantfin }) {
+export default function ProjectsView({ onOpenProject, onOpenQuantfin, onOpenPotatoPolicy }) {
   const { cardContainerVariants } = useMotionVariants();
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
@@ -42,6 +43,31 @@ export default function ProjectsView({ onOpenProject, onOpenQuantfin }) {
           caption: 'Currency risk · Executive overview',
           title: 'Quant Research Suite',
           summary: 'The blue line tracks the basket’s distance below its previous high. Open the dashboard to explore the worst days, alternative allocations and risk forecasts.',
+        },
+      },
+      {
+        id: potatoPolicy.slug,
+        accent: 'amber',
+        eager: false,
+        category: potatoPolicy.category,
+        title: potatoPolicy.title,
+        description: potatoPolicy.summary,
+        findings: potatoPolicy.cardFindings,
+        techStack: potatoPolicy.techStack,
+        primaryActionLabel: 'View Case Study',
+        primaryActionType: 'case-study',
+        repoUrl: potatoPolicy.repoUrl,
+        onPrimaryAction: onOpenPotatoPolicy,
+        image: {
+          preview: potatoPolicy.previewImage,
+          full: potatoPolicy.previewImage,
+          width: 1440,
+          height: 807,
+          alt: 'Diagram linking a supply forecast study and a price study to a policy study. Same-month mean error is about 3,058 MT against 3,728 MT. Simulated levies are 27.5 to 30, 32.5 and 35 real LKR per kg.',
+          caption: 'How the three studies connect',
+          title: potatoPolicy.title,
+          summary:
+            'Forecast errors and price estimates feed a policy simulation. The levies depend on the model, targets and scenario, and are not a recommended rate.',
         },
       },
       {
@@ -160,7 +186,7 @@ export default function ProjectsView({ onOpenProject, onOpenQuantfin }) {
         },
       },
     ];
-  }, [onOpenProject, onOpenQuantfin]);
+  }, [onOpenProject, onOpenQuantfin, onOpenPotatoPolicy]);
 
   const lightboxItems = useMemo(
     () =>
