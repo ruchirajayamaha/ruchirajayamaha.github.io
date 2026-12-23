@@ -20,6 +20,14 @@ const ACCENT_STYLES = {
     metricText: 'text-indigo-200',
     imgHover: 'hover:border-indigo-400/50',
   },
+  amber: {
+    hairline: 'from-amber-400/75 via-orange-400/50 to-slate-700/20',
+    category: 'text-amber-300',
+    hoverBorder: 'hover:border-amber-400/45',
+    primaryBtn: 'bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold',
+    metricText: 'text-amber-200',
+    imgHover: 'hover:border-amber-400/50',
+  },
   emerald: {
     hairline: 'from-emerald-400/75 via-teal-400/50 to-slate-700/20',
     category: 'text-emerald-300',

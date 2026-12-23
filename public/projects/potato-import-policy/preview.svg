@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 807" width="1440" height="807" role="img" aria-labelledby="t d">
+  <title id="t">Potato import policy: how three studies connect</title>
+  <desc id="d">Study A compares forecast errors: same-month mean about 3,058 metric tons, seasonal naive about 3,728. Study B links a 1% higher imported price with about a 0.27% higher local price. Both feed Study C, where the simulated levy is 27.5 to 30 in the average month, 32.5 under minimax regret and 35 with a high world price, in real LKR per kg.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FBBF24"/></marker></defs>
+  <rect width="1440" height="807" fill="#020617"/>
+  <rect width="1440" height="5" fill="#FBBF24"/>
+  <rect x="48" y="52" width="620" height="378" rx="22" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+  <text x="84" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" fill="#FBBF24" text-anchor="start">STUDY A · SUPPLY</text>
+  <text x="84" y="154" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="32" font-weight="700" fill="#F8FAFC" text-anchor="start">Average forecast error (MT)</text>
+  <text x="84" y="212" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="26" font-weight="500" fill="#CBD5E1" text-anchor="start">Same-month mean</text>
+  <path d="M84 228h300a6 6 0 0 1 6 6v36a6 6 0 0 1 -6 6h-300z" fill="#FBBF24"/>
+  <text x="406" y="264" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="34" font-weight="700" fill="#F8FAFC" text-anchor="start">3,058</text>
+  <text x="84" y="326" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="26" font-weight="500" fill="#CBD5E1" text-anchor="start">Seasonal naive</text>
+  <path d="M84 342h367a6 6 0 0 1 6 6v36a6 6 0 0 1 -6 6h-367z" fill="#64748B"/>
+  <text x="473" y="378" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="34" font-weight="700" fill="#F8FAFC" text-anchor="start">3,728</text>
+  <rect x="48" y="466" width="620" height="290" rx="22" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+  <text x="84" y="522" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" fill="#FBBF24" text-anchor="start">STUDY B · PRICES</text>
+  <text x="84" y="614" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="68" font-weight="800" fill="#F8FAFC" text-anchor="start">≈ 0.27%</text>
+  <text x="84" y="664" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="27" font-weight="500" fill="#CBD5E1" text-anchor="start">higher local retail price when the</text>
+  <text x="84" y="700" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="27" font-weight="500" fill="#CBD5E1" text-anchor="start">imported price was 1% higher</text>
+  <path d="M676 241H760" stroke="#FBBF24" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M676 611H760" stroke="#FBBF24" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="776" y="52" width="616" height="704" rx="22" fill="#131A26" stroke="#FBBF24" stroke-width="2"/>
+  <text x="812" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" fill="#FBBF24" text-anchor="start">STUDY C · POLICY</text>
+  <text x="812" y="154" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="32" font-weight="700" fill="#F8FAFC" text-anchor="start">Simulated levy</text>
+  <text x="812" y="192" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="25" font-weight="500" fill="#94A3B8" text-anchor="start">real LKR per kg, by scenario and rule</text>
+  <text x="812" y="262" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="28" font-weight="500" fill="#CBD5E1" text-anchor="start">Average month</text>
+  <text x="1356" y="264" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="38" font-weight="800" fill="#F8FAFC" text-anchor="end">27.5–30</text>
+  <path d="M836 310H1332" stroke="#334155" stroke-width="3"/>
+  <rect x="921.2" y="296" width="127.2" height="28" rx="14" fill="#FBBF24"/>
+  <text x="812" y="406" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="28" font-weight="500" fill="#CBD5E1" text-anchor="start">Minimax regret</text>
+  <text x="1356" y="408" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="38" font-weight="800" fill="#F8FAFC" text-anchor="end">32.5</text>
+  <path d="M836 454H1332" stroke="#334155" stroke-width="3"/>
+  <rect x="1119.6" y="440" width="28.0" height="28" rx="14" fill="#FBBF24"/>
+  <text x="812" y="550" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="28" font-weight="500" fill="#CBD5E1" text-anchor="start">High world price</text>
+  <text x="1356" y="552" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="38" font-weight="800" fill="#F8FAFC" text-anchor="end">35</text>
+  <path d="M836 598H1332" stroke="#334155" stroke-width="3"/>
+  <rect x="1218.8" y="584" width="28.0" height="28" rx="14" fill="#FBBF24"/>
+  <path d="M836 660H1332" stroke="#64748B" stroke-width="2"/>
+  <path d="M836.0 660v10" stroke="#64748B" stroke-width="2"/>
+  <text x="836.0" y="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="500" fill="#94A3B8" text-anchor="middle">25</text>
+  <path d="M1034.4 660v10" stroke="#64748B" stroke-width="2"/>
+  <text x="1034.4" y="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="500" fill="#94A3B8" text-anchor="middle">30</text>
+  <path d="M1232.8 660v10" stroke="#64748B" stroke-width="2"/>
+  <text x="1232.8" y="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="500" fill="#94A3B8" text-anchor="middle">35</text>
+</svg>

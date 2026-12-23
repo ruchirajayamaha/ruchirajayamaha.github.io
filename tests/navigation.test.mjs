@@ -2,7 +2,15 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { navItems } from '../src/data/navigation.js';
-import { CASE_STUDY_SLUG, hashForRoute, parseRouteFromHash, routeKeyFor } from '../src/lib/routing.js';
+import {
+  CASE_STUDY_SLUG,
+  POTATO_POLICY_SLUG,
+  caseStudies,
+  findCaseStudy,
+  hashForRoute,
+  parseRouteFromHash,
+  routeKeyFor,
+} from '../src/lib/routing.js';
 
 const VALID_TABS = new Set(navItems.map((item) => item.id));
 const read = (relPath) => readFileSync(new URL(`../${relPath}`, import.meta.url), 'utf8');
@@ -24,13 +32,71 @@ describe('hash routing', () => {
     assert.equal(routeKeyFor(parsed), 'projects-quantfin-360');
     assert.equal(hashForRoute('home'), '');
   });
+
+  it('parses and serializes the potato import policy case-study route', () => {
+    for (const hash of ['#projects/potato-import-policy', '#/projects/potato-import-policy']) {
+      assert.deepEqual(parseRouteFromHash(hash, VALID_TABS), { tab: 'projects', slug: POTATO_POLICY_SLUG });
+    }
+    assert.equal(hashForRoute('projects', POTATO_POLICY_SLUG), '#projects/potato-import-policy');
+    assert.equal(routeKeyFor({ tab: 'projects', slug: POTATO_POLICY_SLUG }), 'projects-potato-import-policy');
+  });
+
+  it('sends unknown case-study hashes home', () => {
+    for (const hash of ['#projects/unknown', '#projects/', '#projects/potato-import-policy/extra', '#about/quantfin-360', '#projects/constructor']) {
+      assert.deepEqual(parseRouteFromHash(hash, VALID_TABS), { tab: 'home', slug: null }, hash);
+    }
+  });
+
+  it('gives every case study a unique slug and page title', () => {
+    const titles = [...caseStudies, ...navItems].map((page) => page.title);
+    assert.equal(new Set(titles).size, titles.length);
+    assert.equal(new Set(caseStudies.map((study) => study.slug)).size, caseStudies.length);
+    assert.match(findCaseStudy(CASE_STUDY_SLUG).title, /^QUANTFIN 360/);
+    assert.match(findCaseStudy(POTATO_POLICY_SLUG).title, /^Potato Import Policy/);
+    assert.equal(findCaseStudy(null), null);
+  });
+
+  it('lists each case study once on the Projects page and renders its view', () => {
+    const appSource = read('src/App.jsx');
+    const projectsView = read('src/views/ProjectsView.jsx');
+    assert.equal(projectsView.match(/id: 'quantfin-360'/g).length, 1);
+    assert.equal(projectsView.match(/id: potatoPolicy\.slug/g).length, 1);
+    assert.equal(appSource.includes('activeSlug === CASE_STUDY_SLUG && ('), true);
+    assert.equal(appSource.includes('activeSlug === POTATO_POLICY_SLUG && ('), true);
+  });
 });
 
 describe('404 page', () => {
+  it('forwards every case-study path to its hash route', () => {
+    const [, list] = read('public/404.html').match(/const CASE_STUDIES = (\[[^\]]*\])/);
+    assert.deepEqual(JSON.parse(list.replaceAll("'", '"')).sort(), caseStudies.map((study) => `projects/${study.slug}`).sort());
+  });
+
   it('forwards every tab path, such as /projects, to its hash route', () => {
     const [, list] = read('public/404.html').match(/const TABS = (\[[^\]]*\])/);
     const expected = navItems.map((item) => item.id).filter((id) => id !== 'home');
     assert.deepEqual(JSON.parse(list.replaceAll("'", '"')), expected);
+  });
+});
+
+describe('potato import policy content', () => {
+  const data = read('src/data/potatoPolicyData.js');
+  const view = read('src/views/PotatoPolicyCaseStudyView.jsx');
+
+  it('links to the public repository and ships its preview', () => {
+    assert.equal(data.includes("const REPO = 'https://github.com/ruchirajayamaha/potato-import-policy'"), true);
+    assert.equal(existsSync(new URL('../public/projects/potato-import-policy/preview.svg', import.meta.url)), true);
+  });
+
+  it('keeps the chart figures and the preview in step', () => {
+    const preview = read('public/projects/potato-import-policy/preview.svg');
+    for (const value of ['3,058', '3,728', '0.27%', '27.5–30', '32.5', '35']) assert.equal(preview.includes(`>${value}<`) || preview.includes(`>≈ ${value}<`), true, value);
+    for (const field of ['mae: 3058', 'mae: 3728', 'low: 27.5, high: 30', 'low: 32.5, high: 32.5', 'low: 35, high: 35']) assert.equal(data.includes(field), true, field);
+  });
+
+  it('offers no thesis, data or dashboard download', () => {
+    assert.equal(/\.(pdf|csv|xlsx|zip)\b/i.test(data + view), false);
+    assert.equal(/download/i.test(data + view), false);
   });
 });
 
