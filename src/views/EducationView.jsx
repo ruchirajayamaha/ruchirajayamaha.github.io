@@ -59,6 +59,11 @@ export default function EducationView({ onNavigate }) {
                     <span className="text-xs font-mono font-semibold text-indigo-400 uppercase tracking-wide">
                       {edu.period}
                     </span>
+                    {edu.gpa && (
+                      <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono font-semibold text-emerald-300">
+                        GPA {edu.gpa}
+                      </span>
+                    )}
                   </div>
                   <h2 className="text-base sm:text-lg font-bold text-slate-100 leading-snug">{edu.degree}</h2>
                   <p className="text-xs sm:text-sm font-medium text-slate-300 flex items-center gap-1.5 pt-0.5">

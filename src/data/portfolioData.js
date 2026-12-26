@@ -281,6 +281,7 @@ export const educationData = [
         institution: "National Institute of Business Management (NIBM)",
         degree: "Advanced Diploma in Data Science",
         period: "Completed",
+        gpa: "3.88",
         focus: "Practical curriculum covering data science workflows, machine learning models, relational databases (SQL), and enterprise analytics.",
         code: "NIBM",
         badgeColor: "emerald",
