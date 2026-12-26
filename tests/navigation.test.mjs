@@ -94,8 +94,10 @@ describe('potato import policy content', () => {
     for (const field of ['mae: 3058', 'mae: 3728', 'low: 27.5, high: 30', 'low: 32.5, high: 32.5', 'low: 35, high: 35']) assert.equal(data.includes(field), true, field);
   });
 
-  it('offers no thesis, data or dashboard download', () => {
-    assert.equal(/\.(pdf|csv|xlsx|zip)\b/i.test(data + view), false);
+  it('links the thesis PDF and offers no data or dashboard download', () => {
+    assert.equal(existsSync(new URL('../public/projects/potato-import-policy/thesis.pdf', import.meta.url)), true);
+    assert.deepEqual([...new Set((data + view).match(/[\w-]+\.pdf\b/gi))], ['thesis.pdf']);
+    assert.equal(/\.(csv|xlsx|zip)\b/i.test(data + view), false);
     assert.equal(/download/i.test(data + view), false);
   });
 });

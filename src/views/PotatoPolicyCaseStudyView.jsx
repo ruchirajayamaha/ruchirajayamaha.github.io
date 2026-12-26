@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowDown, ArrowLeft, ArrowRight, ExternalLink, Layers } from 'lucide-react';
+import { AlertTriangle, ArrowDown, ArrowLeft, ArrowRight, BookOpen, ExternalLink, Layers } from 'lucide-react';
 import { potatoPolicy } from '../data/potatoPolicyData';
 import { GithubIcon } from '../components/ui/SocialIcons';
 
@@ -174,6 +174,14 @@ export default function PotatoPolicyCaseStudyView({ onBack }) {
               >
                 <GithubIcon className="w-4 h-4" /> GitHub Repository
                 <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={potatoPolicy.thesisUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-950/70 hover:bg-slate-800 text-slate-200 hover:text-white font-medium text-sm transition inline-flex items-center gap-2"
+              >
+                <BookOpen className="w-4 h-4" /> Thesis (PDF)
               </a>
               <button
                 type="button"
@@ -364,10 +372,10 @@ export default function PotatoPolicyCaseStudyView({ onBack }) {
       <section id="resources" className="scroll-mt-24 space-y-6">
         <SectionHeading
           eyebrow="08 · Project Resources"
-          title="Code and Documentation"
-          description="The repository holds the code, tests and documentation. The study data and thesis are not published. Exact reproduction of the results needs all nine matching input files."
+          title="Thesis, Code and Documentation"
+          description="The repository holds the code, tests and documentation. The study data are not published. Exact reproduction of the results needs all nine matching input files."
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {potatoPolicy.resources.map((res) => (
             <a
               key={res.title}

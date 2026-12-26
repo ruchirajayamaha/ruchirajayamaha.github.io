@@ -1,5 +1,6 @@
 const REPO = 'https://github.com/ruchirajayamaha/potato-import-policy';
 const FILE = `${REPO}/blob/main`;
+const THESIS = `${import.meta.env.BASE_URL}projects/potato-import-policy/thesis.pdf`;
 
 // All figures come from the public repository's README, config and evidence notes.
 export const potatoPolicy = {
@@ -7,6 +8,7 @@ export const potatoPolicy = {
   title: 'Potato Import Policy in Sri Lanka',
   category: 'Operations Research · Forecasting · Econometrics',
   repoUrl: REPO,
+  thesisUrl: THESIS,
   previewImage: `${import.meta.env.BASE_URL}projects/potato-import-policy/preview.svg`,
   summary:
     "How can Sri Lanka balance farmers' unsold harvests, consumer prices and government revenue when setting potato import levies and quotas? I combined seasonal forecasts, price analysis and goal programming to compare policy choices under different harvest and world-price scenarios.",
@@ -52,6 +54,7 @@ export const potatoPolicy = {
     { title: 'Incomplete source details', detail: 'The HARTI records do not show the bulletin issue, market or averaging rule behind each price. Missing prices and quantities were left missing.' },
   ],
   resources: [
+    { title: 'Thesis (PDF)', description: 'The full 91-page reading edition, with methods, results and references.', label: 'Read the thesis', url: THESIS },
     { title: 'GitHub repository', description: 'Analysis code, settings, tests and an overview of the findings.', label: 'Open repository', url: REPO },
     { title: 'Methods and evidence', description: 'Each modelling decision, the alternatives considered and the reason for the choice.', label: 'Read the notes', url: `${FILE}/references/literature_evidence.md` },
     { title: 'Input catalogue', description: 'Sources, coverage, column names and known gaps for the nine study files.', label: 'View the catalogue', url: `${FILE}/documentation/data_documentation.md` },
