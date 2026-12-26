@@ -8,6 +8,8 @@ import {
   caseStudies,
   findCaseStudy,
   hashForRoute,
+  HOME_SECTIONS,
+  homeSectionFromHash,
   parseRouteFromHash,
   routeKeyFor,
 } from '../src/lib/routing.js';
@@ -47,6 +49,17 @@ describe('hash routing', () => {
     }
   });
 
+  it('opens Home sections, such as the old #about page, on the Home tab', () => {
+    const sources = read('src/components/home/AboutSection.jsx') + read('src/components/ui/QuantCanvas.jsx');
+    for (const id of HOME_SECTIONS) {
+      assert.deepEqual(parseRouteFromHash(`#${id}`, VALID_TABS), { tab: 'home', slug: null });
+      assert.equal(homeSectionFromHash(`#${id}`), id);
+      assert.equal(homeSectionFromHash(`#/${id}`), id);
+      assert.equal(sources.includes(`id="${id}"`), true, id);
+    }
+    for (const hash of ['', '#projects', '#unknown', '#about/x']) assert.equal(homeSectionFromHash(hash), null, hash);
+  });
+
   it('gives every case study a unique slug and page title', () => {
     const titles = [...caseStudies, ...navItems].map((page) => page.title);
     assert.equal(new Set(titles).size, titles.length);
@@ -76,6 +89,11 @@ describe('404 page', () => {
     const [, list] = read('public/404.html').match(/const TABS = (\[[^\]]*\])/);
     const expected = navItems.map((item) => item.id).filter((id) => id !== 'home');
     assert.deepEqual(JSON.parse(list.replaceAll("'", '"')), expected);
+  });
+
+  it('forwards every Home section path, such as /about, to its hash route', () => {
+    const [, list] = read('public/404.html').match(/const HOME_SECTIONS = (\[[^\]]*\])/);
+    assert.deepEqual(JSON.parse(list.replaceAll("'", '"')), HOME_SECTIONS);
   });
 });
 
@@ -129,14 +147,14 @@ describe('regression guards', () => {
     const projectsView = read('src/views/ProjectsView.jsx');
     const quantfinData = read('src/data/quantfin360Data.js');
     const caseStudy = read('src/views/QuantfinCaseStudyView.jsx');
-    const aboutView = read('src/views/AboutView.jsx');
+    const aboutSource = read('src/components/home/AboutSection.jsx') + read('src/data/portfolioData.js');
     const homeView = read('src/views/HomeView.jsx');
 
     assert.equal(/vintage-dated macro indicators/i.test(projectsView), false);
     assert.equal(/no fabricated charts/i.test(projectsView), false);
     assert.equal(/plus 12 hidden/i.test(quantfinData), false);
     assert.equal(quantfinData.includes('94 visible across 10 display folders and 12 hidden'), true);
-    assert.equal(/high-frequency/i.test(aboutView), false);
+    assert.equal(/high-frequency/i.test(aboutSource), false);
     assert.equal(/SHAP AI/.test(homeView), false);
     assert.equal(/Power BI Dashboard Case Study/.test(caseStudy), false);
     assert.equal(/Evidence Verified Against the Repository/.test(caseStudy), false);

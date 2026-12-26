@@ -9,6 +9,14 @@ export const caseStudies = [
 
 export const findCaseStudy = (slug) => caseStudies.find((study) => study.slug === slug) ?? null;
 
+// Sections of the Home page with their own link, such as #about.
+export const HOME_SECTIONS = ['about', 'quant-lab'];
+
+export function homeSectionFromHash(hash) {
+  const raw = (hash || '').replace(/^#\/?/, '');
+  return HOME_SECTIONS.includes(raw) ? raw : null;
+}
+
 export function parseRouteFromHash(hash, validTabIds) {
   const raw = (hash || '').replace(/^#\/?/, '');
   if (raw.startsWith('projects/')) {

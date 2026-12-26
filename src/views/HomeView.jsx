@@ -1,22 +1,23 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Award, Binary, BrainCircuit, Check, ChevronRight, Copy, GraduationCap, Mail } from 'lucide-react';
+import { ArrowDown, ArrowRight, Award, Binary, BrainCircuit, Check, ChevronRight, Copy, GraduationCap, Mail } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import { quantResearchSuite } from '../data/quantResearchSuiteData';
 import { useMotionVariants } from '../lib/motion';
 import { GithubIcon, LinkedinIcon } from '../components/ui/SocialIcons';
 import QuantCanvas from '../components/ui/QuantCanvas';
+import AboutSection from '../components/home/AboutSection';
 import FeaturedProject from '../components/projects/FeaturedProject';
 
-export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollToLab, onLabScrolled }) {
+export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollTarget, onScrolled }) {
   const { cardContainerVariants, cardItemVariants, cardHover } = useMotionVariants();
 
   // Runs once this view is mounted, so the jump also works when arriving from another tab.
   useEffect(() => {
-    if (!scrollToLab) return;
-    document.getElementById('quant-lab')?.scrollIntoView();
-    onLabScrolled();
-  }, [scrollToLab, onLabScrolled]);
+    if (!scrollTarget) return;
+    document.getElementById(scrollTarget)?.scrollIntoView();
+    onScrolled();
+  }, [scrollTarget, onScrolled]);
 
   return (
     <div className="space-y-14">
@@ -43,11 +44,15 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
 
           <div className="space-y-3 max-w-2xl">
             <p className="text-slate-300 font-medium text-base sm:text-lg leading-relaxed">
-              Applying stochastic modeling, statistical inference, and machine learning to high-impact quantitative problems.
+              I use statistics, machine learning and financial mathematics to answer practical questions with data.
             </p>
-            <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-              {personalInfo.bio}
-            </p>
+            <button
+              type="button"
+              onClick={() => document.getElementById('about')?.scrollIntoView()}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-300 hover:text-indigo-200 transition"
+            >
+              More about me <ArrowDown className="w-4 h-4" />
+            </button>
           </div>
 
           {/* Primary SPA Action Buttons */}
@@ -141,6 +146,8 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
 
       <FeaturedProject project={quantResearchSuite} onViewAll={() => onNavigate('projects')} />
 
+      <AboutSection onNavigate={onNavigate} />
+
       <QuantCanvas />
 
       {/* SPA Navigation Teaser Cards */}
@@ -154,7 +161,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           variants={cardItemVariants}
           whileHover={cardHover}
           onClick={() => onNavigate('competencies')}
-          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10 transition-colors transition-shadow duration-300 group space-y-3"
+          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10 transition-colors transition-shadow duration-300 group flex flex-col gap-3"
         >
           <div className="flex items-center justify-between">
             <div className="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
@@ -174,7 +181,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           variants={cardItemVariants}
           whileHover={cardHover}
           onClick={() => onNavigate('projects')}
-          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 hover:border-emerald-500/50 hover:shadow-xl hover:shadow-emerald-500/10 transition-colors transition-shadow duration-300 group space-y-3"
+          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 hover:border-emerald-500/50 hover:shadow-xl hover:shadow-emerald-500/10 transition-colors transition-shadow duration-300 group flex flex-col gap-3"
         >
           <div className="flex items-center justify-between">
             <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
@@ -194,7 +201,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           variants={cardItemVariants}
           whileHover={cardHover}
           onClick={() => onNavigate('education')}
-          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 hover:border-sky-500/50 hover:shadow-xl hover:shadow-sky-500/10 transition-colors transition-shadow duration-300 group space-y-3"
+          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 hover:border-sky-500/50 hover:shadow-xl hover:shadow-sky-500/10 transition-colors transition-shadow duration-300 group flex flex-col gap-3"
         >
           <div className="flex items-center justify-between">
             <div className="p-2.5 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400">
@@ -214,7 +221,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           variants={cardItemVariants}
           whileHover={cardHover}
           onClick={() => onNavigate('certificates')}
-          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 hover:border-amber-500/50 hover:shadow-xl hover:shadow-amber-500/10 transition-colors transition-shadow duration-300 group space-y-3"
+          className="text-left bg-slate-900/60 border border-slate-800/90 rounded-2xl p-5 hover:border-amber-500/50 hover:shadow-xl hover:shadow-amber-500/10 transition-colors transition-shadow duration-300 group flex flex-col gap-3"
         >
           <div className="flex items-center justify-between">
             <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">

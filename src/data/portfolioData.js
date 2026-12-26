@@ -2,13 +2,39 @@ export const personalInfo = {
     name: "Ruchira Jayamaha",
     role: "Financial Mathematics & Industrial Statistics Undergraduate",
     tagline: "Applying financial mathematics, stochastic processes, and statistical inference to analytics and machine learning.",
-    bio: "Final-year Financial Mathematics and Industrial Statistics undergraduate at the University of Ruhuna, with an Advanced Diploma in Data Science from NIBM. I use Python, SQL, R and Power BI to explore data, build statistical and machine learning models, and communicate insights, with a particular interest in data science, AI/ML and quantitative finance.",
     email: "ruchiralakshithainfo@gmail.com",
     github: "https://github.com/ruchirajayamaha",
     linkedin: "https://www.linkedin.com/in/ruchira-jayamaha",
     website: "https://ruchirajayamaha.me",
     location: "Sri Lanka",
     status: "Open to Data Science, AI/ML, BI & Quant Finance Roles"
+};
+
+// Home "About me" section. Each principle points to a project on this site that shows it.
+export const aboutContent = {
+    heading: "Turning uncertain data into clear decisions",
+    paragraphs: [
+        "I build statistical and machine learning models for problems where a wrong answer is costly: currency risk, customer churn and food import policy. For me, a good model is not the most complex one. It is the one whose answer can be trusted.",
+        "I work through the whole problem: framing the question, preparing the data, testing the model, and presenting the result in a dashboard or report that people can use.",
+        "I'm looking for a role in data science, AI/ML, business intelligence or quantitative finance."
+    ],
+    principles: [
+        {
+            id: "benchmark",
+            title: "Benchmark before complexity",
+            detail: "In my potato production study, a same-month average had the lowest error of the four main models, so that is the result I reported."
+        },
+        {
+            id: "evidence",
+            title: "Validate on unseen data",
+            detail: "The Quant Research Suite tests its risk forecasts on up to 4,376 days, using only the information available before each one."
+        },
+        {
+            id: "explain",
+            title: "Communicate results clearly",
+            detail: "I explain individual churn predictions with SHAP and present portfolio analysis in interactive Power BI reports."
+        }
+    ]
 };
 
 export const coreTools = ["Python", "R", "SQL", "Power BI", "Excel", "MATLAB"];

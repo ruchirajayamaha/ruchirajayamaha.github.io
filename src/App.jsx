@@ -20,7 +20,7 @@ import { useContactForm } from './hooks/useContactForm';
 import { useCopyEmail } from './hooks/useCopyEmail';
 import { useToast } from './hooks/useToast';
 import { useMotionVariants } from './lib/motion';
-import { CASE_STUDY_SLUG, POTATO_POLICY_SLUG, findCaseStudy, hashForRoute, parseRouteFromHash, routeKeyFor } from './lib/routing';
+import { CASE_STUDY_SLUG, POTATO_POLICY_SLUG, findCaseStudy, hashForRoute, homeSectionFromHash, parseRouteFromHash, routeKeyFor } from './lib/routing';
 import Footer from './components/layout/Footer';
 import Navbar from './components/layout/Navbar';
 import ProjectMethodologyModal from './components/modals/ProjectMethodologyModal';
@@ -38,7 +38,6 @@ const MAINTENANCE_MODE = MAINTENANCE_ENABLED && import.meta.env.PROD;
 
 // Home ships in the main bundle; every other view is split out and prefetched once the page is idle.
 const viewLoaders = {
-  about: () => import('./views/AboutView'),
   competencies: () => import('./views/CompetenciesView'),
   projects: () => import('./views/ProjectsView'),
   quantfin: () => import('./views/QuantfinCaseStudyView'),
@@ -48,7 +47,6 @@ const viewLoaders = {
   contact: () => import('./views/ContactView'),
 };
 
-const AboutView = lazy(viewLoaders.about);
 const CompetenciesView = lazy(viewLoaders.competencies);
 const ProjectsView = lazy(viewLoaders.projects);
 const QuantfinCaseStudyView = lazy(viewLoaders.quantfin);
@@ -79,7 +77,8 @@ export default function App() {
   const [activeProject, setActiveProject] = useState(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
-  const [scrollToLab, setScrollToLab] = useState(false);
+  // Section of Home to scroll to once it is on screen; set by #about style links and the command palette.
+  const [scrollTarget, setScrollTarget] = useState(() => homeSectionFromHash(window.location.hash));
 
   const activeTab = route.tab;
   const activeSlug = route.slug;
@@ -108,7 +107,11 @@ export default function App() {
   const closeResume = useCallback(() => setIsResumeOpen(false), []);
   const closePalette = useCallback(() => setIsPaletteOpen(false), []);
   const closeProject = useCallback(() => setActiveProject(null), []);
-  const clearLabScroll = useCallback(() => setScrollToLab(false), []);
+  const clearScrollTarget = useCallback(() => setScrollTarget(null), []);
+  const showHomeSection = useCallback((id) => {
+    navigate('home', { scroll: false });
+    setScrollTarget(id);
+  }, [navigate]);
 
   // Browser Back / Forward, or a hand-edited hash, moves between tabs and case studies.
   useEffect(() => {
@@ -119,7 +122,11 @@ export default function App() {
         setRoute((current) => (current.tab === next.tab && current.slug === next.slug ? current : next));
         setActiveProject(null);
       });
-      window.scrollTo({ top: window.history.state?.scrollY ?? 0, behavior: 'instant' });
+      const savedScroll = window.history.state?.scrollY;
+      const section = savedScroll === undefined ? homeSectionFromHash(window.location.hash) : null;
+      // A hash edit fires both popstate and hashchange, so jumping to the top first could cancel the section scroll.
+      if (section) setScrollTarget(section);
+      else window.scrollTo({ top: savedScroll ?? 0, behavior: 'instant' });
     };
     window.addEventListener('popstate', syncRouteFromLocation);
     window.addEventListener('hashchange', syncRouteFromLocation);
@@ -176,22 +183,19 @@ export default function App() {
       group: 'Page',
       icon: Activity,
       keywords: 'monte carlo gbm simulation var sharpe interactive',
-      run: () => {
-        navigate('home', { scroll: false });
-        setScrollToLab(true);
-      },
+      run: () => showHomeSection('quant-lab'),
     },
     { id: 'certificates', label: 'Certificates', group: 'Page', icon: Award, keywords: 'coursera microsoft power bi zero2lab pl-300 credentials', run: () => handleTabChange('certificates') },
     { id: 'education', label: 'Education', group: 'Page', icon: GraduationCap, keywords: 'degree university ruhuna nibm', run: () => handleTabChange('education') },
     { id: 'competencies', label: 'Competencies', group: 'Page', icon: Sparkles, keywords: 'skills python sql r matlab excel power bi mysql mongodb redis neo4j machine learning deep learning pytorch nlp statistics finance stack', run: () => handleTabChange('competencies') },
-    { id: 'about', label: 'About', group: 'Page', icon: User, keywords: 'background bio', run: () => handleTabChange('about') },
+    { id: 'about', label: 'About', group: 'Page', icon: User, keywords: 'background bio who', run: () => showHomeSection('about') },
     { id: 'contact', label: 'Contact', group: 'Page', icon: Mail, keywords: 'hire message inquiry form', run: () => handleTabChange('contact') },
     { id: 'home', label: 'Home', group: 'Page', icon: Home, keywords: 'start landing', run: () => handleTabChange('home') },
     { id: 'resume', label: 'Request CV', group: 'Action', icon: FileText, keywords: 'cv resume pdf request', run: () => setIsResumeOpen(true) },
     { id: 'copy-email', label: 'Copy Email', group: 'Action', icon: Copy, keywords: 'address clipboard', run: () => copyEmail() },
     { id: 'github', label: 'GitHub', group: 'Link', icon: GithubIcon, keywords: 'code repositories source', run: () => openExternal(personalInfo.github) },
     { id: 'linkedin', label: 'LinkedIn', group: 'Link', icon: LinkedinIcon, keywords: 'profile network', run: () => openExternal(personalInfo.linkedin) },
-  ], [copyEmail, handleTabChange, navigate, openPotatoPolicyCaseStudy, openQuantfinCaseStudy]);
+  ], [copyEmail, handleTabChange, showHomeSection, openPotatoPolicyCaseStudy, openQuantfinCaseStudy]);
 
   const copyProps = { onCopyEmail: copyEmail, copiedEmail };
 
@@ -230,11 +234,10 @@ export default function App() {
               <HomeView
                 onNavigate={handleTabChange}
                 {...copyProps}
-                scrollToLab={scrollToLab}
-                onLabScrolled={clearLabScroll}
+                scrollTarget={scrollTarget}
+                onScrolled={clearScrollTarget}
               />
             )}
-            {activeTab === 'about' && <AboutView onNavigate={handleTabChange} />}
             {activeTab === 'competencies' && <CompetenciesView />}
             {activeTab === 'projects' && activeSlug === CASE_STUDY_SLUG && (
               <QuantfinCaseStudyView onBack={() => handleTabChange('projects')} />
