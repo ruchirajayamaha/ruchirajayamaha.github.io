@@ -11,54 +11,128 @@ export const personalInfo = {
     status: "Open to Data Science, AI/ML, BI & Quant Finance Roles"
 };
 
+export const coreTools = ["Python", "R", "SQL", "Power BI", "Excel", "MATLAB"];
+
+// Every entry comes from coursework, a certificate, self-study or a project on this site.
 export const skillsData = [
     {
-        category: "Mathematical & Statistical Rigor",
-        badgeColor: "indigo",
+        id: "statistics",
+        category: "Statistics & Probability",
+        summary: "Collecting data well, testing ideas and measuring uncertainty.",
+        skills: [
+            "Probability Distributions",
+            "Statistical Inference & Hypothesis Testing",
+            "Regression Analysis",
+            "Bayesian Inference",
+            "Multivariate Analysis",
+            "Categorical Data Analysis",
+            "Design of Experiments",
+            "Sampling & Survey Design",
+            "Non-Parametric Methods",
+            "Survival Analysis",
+            "Statistical Quality Control"
+        ]
+    },
+    {
+        id: "finance",
+        category: "Quantitative Finance & Risk",
+        summary: "Modeling returns, volatility and the size of possible losses.",
         skills: [
             "Financial Mathematics",
-            "Probability Distributions",
-            "Hypothesis Testing & A/B Testing",
-            "Linear Algebra & Matrix Decompositions",
-            "Multivariate Statistics",
-            "Stochastic Processes",
-            "Time Series (ARIMA / SARIMA / GARCH)",
-            "Mathematical Optimization (LP / Simplex)"
+            "Financial Time Series (ARIMA, SARIMA)",
+            "Volatility Modeling (GARCH)",
+            "Value at Risk & Expected Shortfall",
+            "Portfolio Analysis & Backtesting",
+            "Life & Non-Life Insurance",
+            "Credibility Theory",
+            "Financial Management",
+            "Mathematical Economics"
         ]
     },
     {
-        category: "Data Science & Machine Learning",
-        badgeColor: "emerald",
+        id: "machine-learning",
+        category: "Machine Learning",
+        summary: "Building, checking and explaining predictive models.",
         skills: [
-            "Supervised & Unsupervised Learning",
+            "Regression & Classification",
+            "Decision Trees & Ensembles",
             "Gradient Boosting (XGBoost, LightGBM)",
-            "Class Imbalance Handling (SMOTE)",
-            "Model Evaluation (ROC-AUC, PR-AUC, F1-Score)",
-            "Explainable AI (SHAP)",
-            "Deep Learning & Neural Architectures"
+            "Clustering & Anomaly Detection",
+            "Class Imbalance (SMOTE-Tomek)",
+            "Cross-Validation & Model Evaluation",
+            "Explainable AI (SHAP)"
         ]
     },
     {
-        category: "Programming & Data Engineering",
-        badgeColor: "sky",
+        id: "deep-learning",
+        category: "Deep Learning & NLP",
+        summary: "Neural networks for tabular, image, sequence and text data.",
         skills: [
-            "Python (Pandas, NumPy, Scikit-Learn, Statsmodels)",
-            "R (Statistical Computing, ggplot2)",
-            "SQL (PostgreSQL, Window Functions, CTEs)",
-            "Git & GitHub Version Control",
-            "FastAPI",
-            "Docker (Containerization)"
+            "Artificial Neural Networks (ANN)",
+            "Convolutional Neural Networks (CNN)",
+            "Recurrent Neural Networks (RNN)",
+            "Natural Language Processing (NLP)",
+            "PyTorch"
         ]
     },
     {
-        category: "Analytics & Visualization",
-        badgeColor: "amber",
+        id: "programming",
+        category: "Programming & Tools",
+        summary: "Writing clear analysis code that others can run again.",
         skills: [
-            "Power BI (Power Query, Data Modeling, DAX, Dashboards)",
-            "Matplotlib & Seaborn",
-            "Plotly (Interactive Visuals)",
-            "Jupyter Lab & VS Code",
-            "Advanced Excel"
+            "Python (pandas, NumPy, SciPy)",
+            "scikit-learn & statsmodels",
+            "R & ggplot2",
+            "MATLAB",
+            "Git & GitHub",
+            "Jupyter & VS Code",
+            "LaTeX"
+        ]
+    },
+    {
+        id: "databases",
+        category: "Databases & Cloud",
+        summary: "Storing and querying relational, document, key-value and graph data.",
+        skills: [
+            "SQL (CTEs, Window Functions)",
+            "MySQL",
+            "MongoDB",
+            "Redis",
+            "Neo4j",
+            "DuckDB",
+            "Database Design",
+            "Cloud Computing Fundamentals"
+        ]
+    },
+    {
+        id: "visualization",
+        category: "Business Intelligence & Visualization",
+        summary: "Turning results into reports that people can act on.",
+        skills: [
+            "Power BI",
+            "Power Query",
+            "DAX & Time Intelligence",
+            "Star-Schema Data Modeling",
+            "Dashboard Design",
+            "Microsoft Excel",
+            "Plotly",
+            "Matplotlib & Seaborn"
+        ]
+    },
+    {
+        id: "mathematics",
+        category: "Mathematics & Optimization",
+        summary: "The theory behind the models, and finding the best decision.",
+        skills: [
+            "Calculus",
+            "Linear Algebra",
+            "Numerical Analysis",
+            "Stochastic Processes",
+            "Operational Research",
+            "Linear Programming (Simplex)",
+            "Nonlinear Programming",
+            "Goal Programming",
+            "Decision Theory"
         ]
     }
 ];
@@ -281,8 +355,8 @@ export const educationData = [
         institution: "National Institute of Business Management (NIBM)",
         degree: "Advanced Diploma in Data Science",
         period: "Completed",
-        gpa: "3.88",
-        focus: "Practical curriculum covering data science workflows, machine learning models, relational databases (SQL), and enterprise analytics.",
+        results: ["GPA 3.88 / 4.00", "Distinction"],
+        focus: "Programming in Python and R, statistics, linear algebra and calculus, SQL and NoSQL databases, cloud computing, machine learning, and a data science research project.",
         code: "NIBM",
         badgeColor: "emerald",
         logo: `${import.meta.env.BASE_URL}nibm-logo.webp`

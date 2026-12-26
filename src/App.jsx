@@ -183,7 +183,7 @@ export default function App() {
     },
     { id: 'certificates', label: 'Certificates', group: 'Page', icon: Award, keywords: 'coursera microsoft power bi zero2lab pl-300 credentials', run: () => handleTabChange('certificates') },
     { id: 'education', label: 'Education', group: 'Page', icon: GraduationCap, keywords: 'degree university ruhuna nibm', run: () => handleTabChange('education') },
-    { id: 'competencies', label: 'Competencies', group: 'Page', icon: Sparkles, keywords: 'skills python sql r stack', run: () => handleTabChange('competencies') },
+    { id: 'competencies', label: 'Competencies', group: 'Page', icon: Sparkles, keywords: 'skills python sql r matlab excel power bi mysql mongodb redis neo4j machine learning deep learning pytorch nlp statistics finance stack', run: () => handleTabChange('competencies') },
     { id: 'about', label: 'About', group: 'Page', icon: User, keywords: 'background bio', run: () => handleTabChange('about') },
     { id: 'contact', label: 'Contact', group: 'Page', icon: Mail, keywords: 'hire message inquiry form', run: () => handleTabChange('contact') },
     { id: 'home', label: 'Home', group: 'Page', icon: Home, keywords: 'start landing', run: () => handleTabChange('home') },

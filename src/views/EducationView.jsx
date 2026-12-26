@@ -59,10 +59,17 @@ export default function EducationView({ onNavigate }) {
                     <span className="text-xs font-mono font-semibold text-indigo-400 uppercase tracking-wide">
                       {edu.period}
                     </span>
-                    {edu.gpa && (
-                      <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono font-semibold text-emerald-300">
-                        GPA {edu.gpa}
-                      </span>
+                    {edu.results && (
+                      <div className="flex flex-wrap gap-2">
+                        {edu.results.map((result) => (
+                          <span
+                            key={result}
+                            className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono font-semibold text-emerald-300 whitespace-nowrap"
+                          >
+                            {result}
+                          </span>
+                        ))}
+                      </div>
                     )}
                   </div>
                   <h2 className="text-base sm:text-lg font-bold text-slate-100 leading-snug">{edu.degree}</h2>

@@ -19,7 +19,7 @@ export default function AboutView({ onNavigate }) {
               My core interest lies at the intersection of rigorous probability theory, financial econometrics, and applied machine learning workflows. I focus on developing quantitative models that address real-world uncertainty — from my largest project, the Quant Research Suite, which backtests six currency-risk models on 21 years of ECB exchange rates, to a Power BI portfolio analytics platform and explainable churn prediction with TreeSHAP.
             </p>
             <p className="text-slate-400 text-sm leading-relaxed">
-              Equipped with deep coursework in probability distributions, matrix decompositions, stochastic analysis, and statistical quality control, I bridge theoretical mathematics with scalable Python/R/SQL implementations.
+              Equipped with deep coursework in probability distributions, linear algebra, stochastic processes, and statistical quality control, I bridge theoretical mathematics with scalable Python/R/SQL implementations.
             </p>
           </div>
 
@@ -77,13 +77,13 @@ export default function AboutView({ onNavigate }) {
             <div className="flex flex-wrap gap-2">
               {[
                 "Financial Econometrics",
-                "Stochastic Calculus",
+                "Stochastic Processes",
                 "GARCH(1,1) Volatility",
                 "TreeSHAP Explainability",
                 "SMOTE-Tomek Imbalance",
                 "Simplex LP Optimization",
                 "Statsmodels & arch",
-                "PostgreSQL Window CTEs",
+                "SQL CTEs & Window Functions",
                 "Power BI DAX"
               ].map((chip, cIdx) => (
                 <span

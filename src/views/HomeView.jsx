@@ -165,7 +165,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           <div>
             <h3 className="font-bold text-slate-100 group-hover:text-indigo-300 transition">Core Competencies</h3>
             <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Specialized skills across Financial Math, ML, SQL, and Statistical Inference.
+              Statistics, quantitative finance, machine learning, deep learning, databases and Power BI.
             </p>
           </div>
         </motion.button>
