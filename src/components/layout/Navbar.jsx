@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { FileText, Menu, Search, X } from 'lucide-react';
 import { navItems } from '../../data/navigation';
@@ -8,7 +8,15 @@ const SHORTCUT = IS_MAC ? '⌘K' : 'Ctrl K';
 
 export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPalette }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const update = () => setIsScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
   const handleNavigate = (tabId) => {
     setIsMobileMenuOpen(false);
@@ -16,7 +24,14 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
   };
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-950/90 border-b border-slate-800/90">
+    // layoutRoot keeps the active pill's slide inside the sticky bar when the page scroll jumps.
+    // A near-solid background replaces the blur, which had to be repainted on every scroll frame.
+    <motion.header
+      layoutRoot
+      className={`sticky top-0 z-50 bg-slate-950/95 border-b transition-[border-color,box-shadow] duration-300 ${
+        isScrolled ? 'border-slate-700/80 shadow-lg shadow-black/40' : 'border-slate-800/90 shadow-none'
+      }`}
+    >
       <div className="max-w-7xl 2xl:max-w-[84rem] mx-auto px-4 sm:px-6 h-[4.5rem] lg:h-20 flex items-center justify-between gap-2 xl:gap-3">
         {/* Brand / Logo */}
         <button
@@ -53,7 +68,7 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
                     transition={
                       shouldReduceMotion
                         ? { duration: 0 }
-                        : { type: 'spring', stiffness: 450, damping: 35, duration: 0.22 }
+                        : { type: 'spring', bounce: 0, duration: 0.4 }
                     }
                   />
                 )}
@@ -104,7 +119,7 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="lg:hidden border-b border-slate-800 bg-slate-950/95 px-6 py-4 space-y-2 overflow-hidden"
+            className="lg:hidden border-b border-slate-800 bg-slate-950/95 px-6 py-4 space-y-2 max-h-[calc(100dvh-4.5rem)] overflow-y-auto"
           >
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
@@ -126,6 +141,6 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

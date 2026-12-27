@@ -92,12 +92,15 @@ export default function App() {
     setRoute((current) => (current.tab === tabId && current.slug === slug ? current : { tab: tabId, slug }));
     setActiveProject(null);
     const nextHash = hashForRoute(tabId, slug);
+    const from = routeFromHash();
+    const isNewPage = from.tab !== tabId || from.slug !== slug;
     if (window.location.hash !== nextHash) {
       // Stamp the entry being left with its scroll offset so Back can return to the same spot.
       window.history.replaceState({ scrollY: window.scrollY }, '');
       window.history.pushState(null, '', nextHash || `${window.location.pathname}${window.location.search}`);
     }
-    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    // A new page fades in from its top; only a click on the current page scrolls up through it.
+    if (scroll) window.scrollTo({ top: 0, behavior: isNewPage ? 'instant' : 'smooth' });
   }, []);
 
   const handleTabChange = useCallback((tabId) => navigate(tabId, { slug: null }), [navigate]);
@@ -208,8 +211,9 @@ export default function App() {
     );
   }
 
+  // overflow-x-clip, not hidden: hidden turns this div into a scroll container and stops the header from sticking. Hidden stays as a fallback for older browsers.
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500/30 selection:text-indigo-200 flex flex-col justify-between relative overflow-x-hidden">
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500/30 selection:text-indigo-200 flex flex-col justify-between relative overflow-x-hidden overflow-x-clip">
       {/* Background ambience: static gradients instead of large blur filters, so scrolling stays smooth on phones */}
       <div className="fixed inset-0 -z-10 bg-stochastic-grid opacity-35 pointer-events-none" />
       <div className="fixed inset-0 -z-10 bg-ambient pointer-events-none" />
