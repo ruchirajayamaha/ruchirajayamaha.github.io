@@ -4,6 +4,7 @@ import { describe, it } from 'node:test';
 import { navItems } from '../src/data/navigation.js';
 import {
   CASE_STUDY_SLUG,
+  GDP_STUDY_SLUG,
   POTATO_POLICY_SLUG,
   caseStudies,
   findCaseStudy,
@@ -66,6 +67,7 @@ describe('hash routing', () => {
     assert.equal(new Set(caseStudies.map((study) => study.slug)).size, caseStudies.length);
     assert.match(findCaseStudy(CASE_STUDY_SLUG).title, /^QUANTFIN 360/);
     assert.match(findCaseStudy(POTATO_POLICY_SLUG).title, /^Potato Import Policy/);
+    assert.match(findCaseStudy(GDP_STUDY_SLUG).title, /^Sri Lanka GDP/);
     assert.equal(findCaseStudy(null), null);
   });
 
@@ -74,6 +76,8 @@ describe('hash routing', () => {
     const projectsView = read('src/views/ProjectsView.jsx');
     assert.equal(projectsView.match(/id: 'quantfin-360'/g).length, 1);
     assert.equal(projectsView.match(/id: potatoPolicy\.slug/g).length, 1);
+    assert.equal(projectsView.match(/id: gdpStudy\.slug/g).length, 1);
+    assert.equal(appSource.includes('activeSlug === GDP_STUDY_SLUG && ('), true);
     assert.equal(appSource.includes('activeSlug === CASE_STUDY_SLUG && ('), true);
     assert.equal(appSource.includes('activeSlug === POTATO_POLICY_SLUG && ('), true);
   });
@@ -120,6 +124,17 @@ describe('potato import policy content', () => {
   });
 });
 
+describe('Sri Lanka GDP study content', () => {
+  it('ships the report and preview, and credits every author', () => {
+    for (const file of ['report.pdf', 'preview.webp']) {
+      assert.equal(existsSync(new URL(`../public/projects/sri-lanka-gdp/${file}`, import.meta.url)), true, file);
+    }
+    const data = read('src/data/gdpStudyData.js');
+    for (const author of ['Samarasinghe', 'Jayamaha', 'Handagala', 'Gokul']) assert.equal(data.includes(author), true, author);
+    assert.equal(/journal/i.test(data), false);
+  });
+});
+
 describe('regression guards', () => {
   it('does not wrap lazy route views in AnimatePresence mode="wait"', () => {
     const appSource = read('src/App.jsx');
@@ -141,6 +156,7 @@ describe('regression guards', () => {
       ['quantResearchSuiteData', 'quant-research-suite'],
       ['quantfin360Data', 'quantfin-360'],
       ['potatoPolicyData', 'potato-import-policy'],
+      ['gdpStudyData', 'sri-lanka-gdp-regression'],
     ]) {
       assert.equal(read(`src/data/${file}.js`).includes(`${owner}${repo}'`), true, file);
     }

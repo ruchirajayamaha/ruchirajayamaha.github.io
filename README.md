@@ -9,6 +9,7 @@ Source for [ruchirajayamaha.me](https://ruchirajayamaha.me), my portfolio in dat
 | Quant Research Suite | Currency risk over 21 years of ECB rates: four allocation rules and six VaR and ES models | [Dashboard](https://ruchirajayamaha.me/quant-research-suite/) · [Code](https://github.com/ruchirajayamaha/quant-research-suite) |
 | QUANTFIN 360 | Python, DuckDB and a six-page Power BI report on nine ETFs | [Case study](https://ruchirajayamaha.me/#projects/quantfin-360) · [Code](https://github.com/ruchirajayamaha/quantfin-360) |
 | Potato Import Policy in Sri Lanka | Forecasting, price analysis and goal programming for levy and quota choices | [Case study](https://ruchirajayamaha.me/#projects/potato-import-policy) · [Code](https://github.com/ruchirajayamaha/potato-import-policy) |
+| Sri Lanka's GDP (published abstract) | Multiple linear regression on World Bank indicators, 1970 to 2023 | [Case study](https://ruchirajayamaha.me/#projects/sri-lanka-gdp) · [Code](https://github.com/ruchirajayamaha/sri-lanka-gdp-regression) |
 
 The home page also has a Monte Carlo lab that simulates geometric Brownian motion in the browser and checks the result against the closed-form solution.
 
@@ -35,7 +36,7 @@ npm run dev
 ## Where things are
 
 - `src/data/`: all project, skill, education and certificate content
-- `src/views/`: one file per tab, plus the two case studies
+- `src/views/`: one file per tab, plus the three case studies
 - `public/quant-research-suite/`: static export of the Quant Research Suite dashboard
 - `src/lib/`: hash routing, motion settings and the Monte Carlo maths
 

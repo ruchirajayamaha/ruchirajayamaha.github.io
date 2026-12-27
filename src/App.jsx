@@ -20,7 +20,7 @@ import { useContactForm } from './hooks/useContactForm';
 import { useCopyEmail } from './hooks/useCopyEmail';
 import { useToast } from './hooks/useToast';
 import { useMotionVariants } from './lib/motion';
-import { CASE_STUDY_SLUG, POTATO_POLICY_SLUG, findCaseStudy, hashForRoute, homeSectionFromHash, parseRouteFromHash, routeKeyFor } from './lib/routing';
+import { CASE_STUDY_SLUG, GDP_STUDY_SLUG, POTATO_POLICY_SLUG, findCaseStudy, hashForRoute, homeSectionFromHash, parseRouteFromHash, routeKeyFor } from './lib/routing';
 import Footer from './components/layout/Footer';
 import Navbar from './components/layout/Navbar';
 import ResumeModal from './components/modals/ResumeModal';
@@ -41,6 +41,7 @@ const viewLoaders = {
   projects: () => import('./views/ProjectsView'),
   quantfin: () => import('./views/QuantfinCaseStudyView'),
   potatoPolicy: () => import('./views/PotatoPolicyCaseStudyView'),
+  gdpStudy: () => import('./views/GdpStudyView'),
   education: () => import('./views/EducationView'),
   certificates: () => import('./views/CertificatesView'),
   contact: () => import('./views/ContactView'),
@@ -50,6 +51,7 @@ const CompetenciesView = lazy(viewLoaders.competencies);
 const ProjectsView = lazy(viewLoaders.projects);
 const QuantfinCaseStudyView = lazy(viewLoaders.quantfin);
 const PotatoPolicyCaseStudyView = lazy(viewLoaders.potatoPolicy);
+const GdpStudyView = lazy(viewLoaders.gdpStudy);
 const EducationView = lazy(viewLoaders.education);
 const CertificatesView = lazy(viewLoaders.certificates);
 const ContactView = lazy(viewLoaders.contact);
@@ -103,6 +105,7 @@ export default function App() {
   const handleTabChange = useCallback((tabId) => navigate(tabId, { slug: null }), [navigate]);
   const openQuantfinCaseStudy = useCallback(() => navigate('projects', { slug: CASE_STUDY_SLUG }), [navigate]);
   const openPotatoPolicyCaseStudy = useCallback(() => navigate('projects', { slug: POTATO_POLICY_SLUG }), [navigate]);
+  const openGdpStudy = useCallback(() => navigate('projects', { slug: GDP_STUDY_SLUG }), [navigate]);
 
   const closeResume = useCallback(() => setIsResumeOpen(false), []);
   const closePalette = useCallback(() => setIsPaletteOpen(false), []);
@@ -173,6 +176,7 @@ export default function App() {
     { id: 'quant-research-suite', label: 'Quant Research Suite', group: 'Project', icon: Layers, keywords: 'quant risk fx currencies exchange rates ECB CFTC VaR expected shortfall forecast backtesting Python Dash Plotly', run: () => window.location.assign('/quant-research-suite/') },
     { id: 'quantfin-360', label: 'QUANTFIN 360 (Case Study)', group: 'Case Study', icon: Layers, keywords: 'quantfin 360 power bi dax duckdb sql portfolio optimization risk backtesting ewma var business intelligence dashboard', run: openQuantfinCaseStudy },
     { id: 'potato-import-policy', label: 'Potato Import Policy in Sri Lanka (Case Study)', group: 'Case Study', icon: Layers, keywords: 'potato import levy quota tariff sri lanka operations research forecasting econometrics goal programming sarima agriculture policy', run: openPotatoPolicyCaseStudy },
+    { id: 'sri-lanka-gdp', label: "Sri Lanka's GDP (Published Case Study)", group: 'Case Study', icon: Layers, keywords: 'gdp sri lanka multiple linear regression macroeconomic indicators econometrics published abstract symposium R fdi trade credit', run: openGdpStudy },
     { id: 'projects', label: 'Projects', group: 'Page', icon: FolderGit2, keywords: 'quantfin power bi dax quant risk potato policy forecasting work financial analytics', run: () => handleTabChange('projects') },
     {
       id: 'quant-lab',
@@ -192,7 +196,7 @@ export default function App() {
     { id: 'copy-email', label: 'Copy Email', group: 'Action', icon: Copy, keywords: 'address clipboard', run: () => copyEmail() },
     { id: 'github', label: 'GitHub', group: 'Link', icon: GithubIcon, keywords: 'code repositories source', run: () => openExternal(personalInfo.github) },
     { id: 'linkedin', label: 'LinkedIn', group: 'Link', icon: LinkedinIcon, keywords: 'profile network', run: () => openExternal(personalInfo.linkedin) },
-  ], [copyEmail, handleTabChange, showHomeSection, openPotatoPolicyCaseStudy, openQuantfinCaseStudy]);
+  ], [copyEmail, handleTabChange, showHomeSection, openGdpStudy, openPotatoPolicyCaseStudy, openQuantfinCaseStudy]);
 
   const copyProps = { onCopyEmail: copyEmail, copiedEmail };
 
@@ -243,10 +247,14 @@ export default function App() {
             {activeTab === 'projects' && activeSlug === POTATO_POLICY_SLUG && (
               <PotatoPolicyCaseStudyView onBack={() => handleTabChange('projects')} />
             )}
+            {activeTab === 'projects' && activeSlug === GDP_STUDY_SLUG && (
+              <GdpStudyView onBack={() => handleTabChange('projects')} />
+            )}
             {activeTab === 'projects' && !activeSlug && (
               <ProjectsView
                 onOpenQuantfin={openQuantfinCaseStudy}
                 onOpenPotatoPolicy={openPotatoPolicyCaseStudy}
+                onOpenGdpStudy={openGdpStudy}
               />
             )}
             {activeTab === 'education' && <EducationView onNavigate={handleTabChange} />}

@@ -11,7 +11,7 @@
       // The site uses hash routes, so /projects lives at /#projects. Kept in sync with navigation.js by a test.
       const TABS = ['competencies', 'projects', 'education', 'certificates', 'contact'];
       const HOME_SECTIONS = ['about', 'quant-lab'];
-      const CASE_STUDIES = ['projects/quantfin-360', 'projects/potato-import-policy'];
+      const CASE_STUDIES = ['projects/quantfin-360', 'projects/potato-import-policy', 'projects/sri-lanka-gdp'];
       const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
       if (TABS.includes(path) || HOME_SECTIONS.includes(path) || CASE_STUDIES.includes(path)) window.location.replace('/#' + path);
     </script>

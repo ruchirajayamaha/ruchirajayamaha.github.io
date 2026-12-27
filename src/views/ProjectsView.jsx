@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import { gdpStudy } from '../data/gdpStudyData';
 import { potatoPolicy } from '../data/potatoPolicyData';
 import { quantfin360 } from '../data/quantfin360Data';
 import { quantResearchSuite } from '../data/quantResearchSuiteData';
@@ -7,7 +8,7 @@ import { useMotionVariants } from '../lib/motion';
 import { ImageLightbox } from '../components/projects/DashboardGallery';
 import ProjectCard from '../components/projects/ProjectCard';
 
-export default function ProjectsView({ onOpenQuantfin, onOpenPotatoPolicy }) {
+export default function ProjectsView({ onOpenQuantfin, onOpenPotatoPolicy, onOpenGdpStudy }) {
   const { cardContainerVariants } = useMotionVariants();
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
@@ -68,8 +69,32 @@ export default function ProjectsView({ onOpenQuantfin, onOpenPotatoPolicy }) {
             'Static capture from the completed six-page Power BI report (2015-01-02 to 2026-11-30). Open View Case Study to explore all six dashboard pages and technical implementation.',
         },
       },
+      {
+        id: gdpStudy.slug,
+        accent: 'emerald',
+        eager: false,
+        category: gdpStudy.category,
+        title: gdpStudy.title,
+        description: gdpStudy.summary,
+        findings: gdpStudy.cardFindings,
+        techStack: gdpStudy.techStack,
+        primaryActionLabel: 'View Case Study',
+        reportUrl: gdpStudy.reportUrl,
+        repoUrl: gdpStudy.repoUrl,
+        onPrimaryAction: onOpenGdpStudy,
+        image: {
+          preview: gdpStudy.previewImage,
+          full: gdpStudy.previewImage,
+          width: 1440,
+          height: 807,
+          alt: "Line chart of Sri Lanka's GDP per capita from 1970 to 2023 against values fitted by the reduced regression model",
+          caption: 'Observed and fitted GDP per capita',
+          title: gdpStudy.title,
+          summary: 'The three-predictor model follows the long-run rise in GDP per capita but differs for several years at a time. This is an in-sample fit, not a forecast.',
+        },
+      },
     ];
-  }, [onOpenQuantfin, onOpenPotatoPolicy]);
+  }, [onOpenQuantfin, onOpenPotatoPolicy, onOpenGdpStudy]);
 
   const lightboxItems = useMemo(
     () =>
@@ -90,7 +115,7 @@ export default function ProjectsView({ onOpenQuantfin, onOpenPotatoPolicy }) {
         <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Selected Work</span>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Projects</h1>
         <p className="text-slate-400 text-sm mt-1 max-w-2xl">
-          Interactive dashboards and case studies in quantitative finance, forecasting and operations research.
+          Interactive dashboards and case studies in quantitative finance, forecasting, econometrics and operations research.
         </p>
       </div>
 

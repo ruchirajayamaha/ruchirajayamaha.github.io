@@ -1,10 +1,12 @@
 export const CASE_STUDY_SLUG = 'quantfin-360';
 export const POTATO_POLICY_SLUG = 'potato-import-policy';
+export const GDP_STUDY_SLUG = 'sri-lanka-gdp';
 
 // Every project case study: its slug forms the hash (#projects/<slug>) and `title` feeds document.title.
 export const caseStudies = [
   { slug: CASE_STUDY_SLUG, title: 'QUANTFIN 360 Case Study | Ruchira Jayamaha' },
   { slug: POTATO_POLICY_SLUG, title: 'Potato Import Policy Case Study | Ruchira Jayamaha' },
+  { slug: GDP_STUDY_SLUG, title: 'Sri Lanka GDP Case Study | Ruchira Jayamaha' },
 ];
 
 export const findCaseStudy = (slug) => caseStudies.find((study) => study.slug === slug) ?? null;

@@ -192,7 +192,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
           <div>
             <h3 className="font-bold text-slate-100 group-hover:text-emerald-300 transition">Projects</h3>
             <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Quant Research Suite, QUANTFIN 360 in Power BI, and a study of potato import policy in Sri Lanka.
+              Quant Research Suite, QUANTFIN 360 in Power BI, and studies of potato import policy and GDP in Sri Lanka.
             </p>
           </div>
         </motion.button>
