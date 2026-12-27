@@ -135,12 +135,15 @@ describe('regression guards', () => {
     assert.equal(resumeSource.includes(`RESUME_PDF_AVAILABLE = ${hasPdf}`), true);
   });
 
-  it('keeps profile-root GitHub links out of project methodology modals', () => {
-    const modalSource = read('src/components/modals/ProjectMethodologyModal.jsx');
-    const portfolioSource = read('src/data/portfolioData.js');
-    assert.equal(modalSource.includes('project.githubUrl'), false);
-    assert.equal(modalSource.includes('{project.repoUrl && ('), true);
-    assert.equal(/githubUrl\s*:/.test(portfolioSource), false);
+  it('links every listed project to its own public repository', () => {
+    const owner = 'https://github.com/ruchirajayamaha/';
+    for (const [file, repo] of [
+      ['quantResearchSuiteData', 'quant-research-suite'],
+      ['quantfin360Data', 'quantfin-360'],
+      ['potatoPolicyData', 'potato-import-policy'],
+    ]) {
+      assert.equal(read(`src/data/${file}.js`).includes(`${owner}${repo}'`), true, file);
+    }
   });
 
   it('keeps wording and technical counts consistent', () => {
@@ -159,13 +162,5 @@ describe('regression guards', () => {
     assert.equal(/Power BI Dashboard Case Study/.test(caseStudy), false);
     assert.equal(/Evidence Verified Against the Repository/.test(caseStudy), false);
     assert.equal(/Verification Controls & Honest Constraints/.test(caseStudy), false);
-
-    for (const svg of [
-      'public/projects/cse_volatility_methodology.svg',
-      'public/projects/customer_churn_methodology.svg',
-      'public/projects/yield_optimization_methodology.svg',
-    ]) {
-      assert.equal(/No simulated data|Verified specification/i.test(read(svg)), false);
-    }
   });
 });

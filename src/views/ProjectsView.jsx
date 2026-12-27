@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { projectsData } from '../data/portfolioData';
 import { potatoPolicy } from '../data/potatoPolicyData';
 import { quantfin360 } from '../data/quantfin360Data';
 import { quantResearchSuite } from '../data/quantResearchSuiteData';
@@ -8,15 +7,11 @@ import { useMotionVariants } from '../lib/motion';
 import { ImageLightbox } from '../components/projects/DashboardGallery';
 import ProjectCard from '../components/projects/ProjectCard';
 
-const BASE = `${import.meta.env.BASE_URL}projects/`;
-
-export default function ProjectsView({ onOpenProject, onOpenQuantfin, onOpenPotatoPolicy }) {
+export default function ProjectsView({ onOpenQuantfin, onOpenPotatoPolicy }) {
   const { cardContainerVariants } = useMotionVariants();
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const unifiedProjects = useMemo(() => {
-    const [cse, churn, yieldOpt] = projectsData;
-
     return [
       quantResearchSuite,
       {
@@ -29,7 +24,6 @@ export default function ProjectsView({ onOpenProject, onOpenQuantfin, onOpenPota
         findings: potatoPolicy.cardFindings,
         techStack: potatoPolicy.techStack,
         primaryActionLabel: 'View Case Study',
-        primaryActionType: 'case-study',
         repoUrl: potatoPolicy.repoUrl,
         onPrimaryAction: onOpenPotatoPolicy,
         image: {
@@ -59,7 +53,6 @@ export default function ProjectsView({ onOpenProject, onOpenQuantfin, onOpenPota
         ],
         techStack: ['Power BI', 'DAX', 'Power Query', 'Python', 'DuckDB', 'SQL', 'SciPy'],
         primaryActionLabel: 'View Case Study',
-        primaryActionType: 'case-study',
         repoUrl: quantfin360.repoUrl,
         onPrimaryAction: onOpenQuantfin,
         image: {
@@ -75,92 +68,8 @@ export default function ProjectsView({ onOpenProject, onOpenQuantfin, onOpenPota
             'Static capture from the completed six-page Power BI report (2015-01-02 to 2026-11-30). Open View Case Study to explore all six dashboard pages and technical implementation.',
         },
       },
-      {
-        id: `proj-${cse.id}`,
-        accent: 'indigo',
-        eager: false,
-        category: cse.subtitle,
-        title: cse.title,
-        description: cse.description,
-        findings: [
-          'Directional Brier score improved 22.6% (0.248 → 0.192) via expanding 5-fold walk-forward validation.',
-          'GARCH(1,1) conditional variance under Student-t innovations captures volatility clustering without look-ahead bias.',
-        ],
-        techStack: cse.techStack,
-        primaryActionLabel: 'View Methodology',
-        primaryActionType: 'methodology',
-        repoUrl: null,
-        onPrimaryAction: () => onOpenProject(cse),
-        image: {
-          preview: `${BASE}cse_volatility_methodology.svg`,
-          full: `${BASE}cse_volatility_methodology.svg`,
-          width: 1440,
-          height: 807,
-          alt: 'CSE Volatility Dynamics GARCH(1,1) mathematical formulation and 4-step walk-forward XGBoost pipeline',
-          caption: 'Mathematical Formulation & Methodology',
-          title: cse.title,
-          summary:
-            'GARCH(1,1) Student-t conditional variance equation and documented 4-step expanding-window walk-forward XGBoost pipeline.',
-        },
-      },
-      {
-        id: `proj-${churn.id}`,
-        accent: 'emerald',
-        eager: false,
-        category: churn.subtitle,
-        title: churn.title,
-        description: churn.description,
-        findings: [
-          'Achieved 0.88 ROC-AUC and 0.74 PR-AUC using stratified 5-fold CV with in-fold SMOTE-Tomek resampling.',
-          'TreeSHAP additive attribution decodes individual churn drivers for non-technical business stakeholders.',
-        ],
-        techStack: churn.techStack,
-        primaryActionLabel: 'View Methodology',
-        primaryActionType: 'methodology',
-        repoUrl: null,
-        onPrimaryAction: () => onOpenProject(churn),
-        image: {
-          preview: `${BASE}customer_churn_methodology.svg`,
-          full: `${BASE}customer_churn_methodology.svg`,
-          width: 1440,
-          height: 807,
-          alt: 'Enterprise Customer Churn Shapley value formulation and 4-step LightGBM TreeSHAP pipeline',
-          caption: 'Mathematical Formulation & Methodology',
-          title: churn.title,
-          summary:
-            'Exact Shapley attribution formulation and documented 4-step SQL feature engineering, SMOTE-Tomek, LightGBM, and TreeSHAP pipeline.',
-        },
-      },
-      {
-        id: `proj-${yieldOpt.id}`,
-        accent: 'sky',
-        eager: false,
-        category: yieldOpt.subtitle,
-        title: yieldOpt.title,
-        description: yieldOpt.description,
-        findings: [
-          'Modeled an 8.5% reduction in production waste via capacity-constrained Simplex LP resource reallocation.',
-          'Dual shadow prices rank binding capacity limits alongside automated Shewhart SPC anomaly charts.',
-        ],
-        techStack: yieldOpt.techStack,
-        primaryActionLabel: 'View Methodology',
-        primaryActionType: 'methodology',
-        repoUrl: null,
-        onPrimaryAction: () => onOpenProject(yieldOpt),
-        image: {
-          preview: `${BASE}yield_optimization_methodology.svg`,
-          full: `${BASE}yield_optimization_methodology.svg`,
-          width: 1440,
-          height: 807,
-          alt: 'Industrial Process Yield Optimization linear programming formulation and 4-step Simplex SPC pipeline',
-          caption: 'Mathematical Formulation & Methodology',
-          title: yieldOpt.title,
-          summary:
-            'Primal linear programming formulation, strong duality relationship, and documented 4-step Simplex optimization and Shewhart SPC workflow.',
-        },
-      },
     ];
-  }, [onOpenProject, onOpenQuantfin, onOpenPotatoPolicy]);
+  }, [onOpenQuantfin, onOpenPotatoPolicy]);
 
   const lightboxItems = useMemo(
     () =>
@@ -181,7 +90,7 @@ export default function ProjectsView({ onOpenProject, onOpenQuantfin, onOpenPota
         <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Selected Work</span>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">Projects</h1>
         <p className="text-slate-400 text-sm mt-1 max-w-2xl">
-          Interactive dashboards and case studies in quantitative finance, explainable machine learning and operations research.
+          Interactive dashboards and case studies in quantitative finance, forecasting and operations research.
         </p>
       </div>
 

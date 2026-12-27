@@ -36,20 +36,11 @@ const ACCENT_STYLES = {
     metricText: 'text-emerald-200',
     imgHover: 'hover:border-emerald-400/50',
   },
-  sky: {
-    hairline: 'from-sky-400/75 via-indigo-400/50 to-slate-700/20',
-    category: 'text-sky-300',
-    hoverBorder: 'hover:border-sky-400/45',
-    primaryBtn: 'bg-sky-700 hover:bg-sky-600 text-white font-semibold',
-    metricText: 'text-sky-200',
-    imgHover: 'hover:border-sky-400/50',
-  },
 };
 
 export default function ProjectCard({ project, onPrimaryAction, onEnlargeImage }) {
   const { cardItemVariants, cardHover } = useMotionVariants();
   const styles = ACCENT_STYLES[project.accent] ?? ACCENT_STYLES.indigo;
-  const ActionIcon = project.primaryActionType === 'case-study' ? ArrowRight : BookOpen;
 
   return (
     <motion.article
@@ -121,7 +112,7 @@ export default function ProjectCard({ project, onPrimaryAction, onEnlargeImage }
                 className={`px-4 py-2.5 rounded-xl text-sm transition-colors duration-200 inline-flex items-center gap-2 ${styles.primaryBtn}`}
               >
                 {project.primaryActionLabel}
-                <ActionIcon className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             )}
 

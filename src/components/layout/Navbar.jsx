@@ -86,7 +86,7 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
             aria-label={`Search ${SHORTCUT}`}
           >
             <Search className="w-4 h-4 text-slate-300" />
-            <span className="hidden sm:inline lg:hidden 2xl:inline">Search</span>
+            <span className="hidden sm:inline lg:hidden 2xl:inline">Search</span>{' '}
             <kbd className="hidden sm:inline lg:hidden min-[1360px]:inline font-mono text-[0.6875rem] text-slate-300 bg-slate-950/90 px-1.5 py-0.5 rounded border border-slate-700/80">{SHORTCUT}</kbd>
           </button>
 

@@ -23,7 +23,6 @@ import { useMotionVariants } from './lib/motion';
 import { CASE_STUDY_SLUG, POTATO_POLICY_SLUG, findCaseStudy, hashForRoute, homeSectionFromHash, parseRouteFromHash, routeKeyFor } from './lib/routing';
 import Footer from './components/layout/Footer';
 import Navbar from './components/layout/Navbar';
-import ProjectMethodologyModal from './components/modals/ProjectMethodologyModal';
 import ResumeModal from './components/modals/ResumeModal';
 import CommandPalette from './components/ui/CommandPalette';
 import { GithubIcon, LinkedinIcon } from './components/ui/SocialIcons';
@@ -74,7 +73,6 @@ export default function App() {
   const [route, setRoute] = useState(routeFromHash);
   // The landing view skips the fade-in, so its text counts as painted as soon as React mounts.
   const [landingKey] = useState(() => routeKeyFor(route));
-  const [activeProject, setActiveProject] = useState(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   // Section of Home to scroll to once it is on screen; set by #about style links and the command palette.
@@ -90,7 +88,6 @@ export default function App() {
 
   const navigate = useCallback((tabId, { scroll = true, slug = null } = {}) => {
     setRoute((current) => (current.tab === tabId && current.slug === slug ? current : { tab: tabId, slug }));
-    setActiveProject(null);
     const nextHash = hashForRoute(tabId, slug);
     const from = routeFromHash();
     const isNewPage = from.tab !== tabId || from.slug !== slug;
@@ -109,7 +106,6 @@ export default function App() {
 
   const closeResume = useCallback(() => setIsResumeOpen(false), []);
   const closePalette = useCallback(() => setIsPaletteOpen(false), []);
-  const closeProject = useCallback(() => setActiveProject(null), []);
   const clearScrollTarget = useCallback(() => setScrollTarget(null), []);
   const showHomeSection = useCallback((id) => {
     navigate('home', { scroll: false });
@@ -123,7 +119,6 @@ export default function App() {
       // Commit the view first: the page must have its full height before the scroll offset is restored.
       flushSync(() => {
         setRoute((current) => (current.tab === next.tab && current.slug === next.slug ? current : next));
-        setActiveProject(null);
       });
       const savedScroll = window.history.state?.scrollY;
       const section = savedScroll === undefined ? homeSectionFromHash(window.location.hash) : null;
@@ -166,7 +161,6 @@ export default function App() {
     const handleShortcut = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setActiveProject(null);
         setIsResumeOpen(false);
         setIsPaletteOpen((isOpen) => !isOpen);
       }
@@ -179,7 +173,7 @@ export default function App() {
     { id: 'quant-research-suite', label: 'Quant Research Suite', group: 'Project', icon: Layers, keywords: 'quant risk fx currencies exchange rates ECB CFTC VaR expected shortfall forecast backtesting Python Dash Plotly', run: () => window.location.assign('/quant-research-suite/') },
     { id: 'quantfin-360', label: 'QUANTFIN 360 (Case Study)', group: 'Case Study', icon: Layers, keywords: 'quantfin 360 power bi dax duckdb sql portfolio optimization risk backtesting ewma var business intelligence dashboard', run: openQuantfinCaseStudy },
     { id: 'potato-import-policy', label: 'Potato Import Policy in Sri Lanka (Case Study)', group: 'Case Study', icon: Layers, keywords: 'potato import levy quota tariff sri lanka operations research forecasting econometrics goal programming sarima agriculture policy', run: openPotatoPolicyCaseStudy },
-    { id: 'projects', label: 'Projects', group: 'Page', icon: FolderGit2, keywords: 'quantfin power bi dax garch churn shap simplex models work financial analytics', run: () => handleTabChange('projects') },
+    { id: 'projects', label: 'Projects', group: 'Page', icon: FolderGit2, keywords: 'quantfin power bi dax quant risk potato policy forecasting work financial analytics', run: () => handleTabChange('projects') },
     {
       id: 'quant-lab',
       label: 'Quant Lab',
@@ -251,7 +245,6 @@ export default function App() {
             )}
             {activeTab === 'projects' && !activeSlug && (
               <ProjectsView
-                onOpenProject={setActiveProject}
                 onOpenQuantfin={openQuantfinCaseStudy}
                 onOpenPotatoPolicy={openPotatoPolicyCaseStudy}
               />
@@ -263,7 +256,6 @@ export default function App() {
         </motion.div>
       </main>
 
-      <ProjectMethodologyModal project={activeProject} onClose={closeProject} />
       <ResumeModal open={isResumeOpen} onClose={closeResume} {...copyProps} />
       <CommandPalette open={isPaletteOpen} onClose={closePalette} commands={commands} />
       <Toast toast={toast} />
