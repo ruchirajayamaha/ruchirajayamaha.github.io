@@ -54,7 +54,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
               <h2 className="text-sm sm:text-base font-bold flex items-center gap-2 font-mono uppercase tracking-wider text-indigo-400">
                 <Send className="w-4 h-4 text-indigo-400" /> Direct Inquiry Form
               </h2>
-              <span className="text-[11px] font-mono text-slate-400 bg-slate-950 px-2.5 py-0.5 rounded border border-slate-800">
+              <span className="text-[0.6875rem] font-mono text-slate-400 bg-slate-950 px-2.5 py-0.5 rounded border border-slate-800">
                 Powered by Web3Forms
               </span>
             </div>
@@ -243,7 +243,7 @@ export default function ContactView({ contact, onCopyEmail, copiedEmail }) {
                   {copiedEmail ? (
                     <Check className="w-4 h-4 text-emerald-400" />
                   ) : (
-                    <span className="text-[11px] text-slate-400 font-mono">Clipboard</span>
+                    <span className="text-[0.6875rem] text-slate-400 font-mono">Clipboard</span>
                   )}
                 </button>
 

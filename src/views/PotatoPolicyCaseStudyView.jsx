@@ -22,7 +22,7 @@ const panel = 'rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6';
 function SectionHeading({ eyebrow, title, description }) {
   return (
     <div className="space-y-1.5">
-      <span className="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-semibold block">{eyebrow}</span>
+      <span className="text-[0.6875rem] font-mono uppercase tracking-widest text-amber-300 font-semibold block">{eyebrow}</span>
       <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">{title}</h2>
       {description && <p className="text-sm text-slate-400 max-w-3xl leading-relaxed">{description}</p>}
     </div>
@@ -117,7 +117,7 @@ function LevyChart() {
           {LEVY_AXIS.ticks.map((tick) => (
             <span
               key={tick}
-              className="absolute top-1.5 -translate-x-1/2 text-[11px] font-mono text-slate-400"
+              className="absolute top-1.5 -translate-x-1/2 text-[0.6875rem] font-mono text-slate-400"
               style={{ left: `${levyPosition(tick)}%` }}
             >
               {tick}
@@ -145,13 +145,13 @@ export default function PotatoPolicyCaseStudyView({ onBack }) {
           >
             <ArrowLeft className="w-4 h-4" /> Back to Projects
           </button>
-          <span className="text-[11px] font-mono text-slate-400 break-all">Case Study · ruchirajayamaha.me/#projects/{potatoPolicy.slug}</span>
+          <span className="text-[0.6875rem] font-mono text-slate-400 break-all">Case Study · ruchirajayamaha.me/#projects/{potatoPolicy.slug}</span>
         </div>
 
         <div className="rounded-2xl border border-amber-500/25 bg-slate-900/70 overflow-hidden">
           <div aria-hidden="true" className="h-[2px] w-full bg-gradient-to-r from-amber-400/90 via-orange-400/60 to-emerald-500/40" />
           <div className="p-6 sm:p-8 lg:p-10 space-y-6">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-widest">
+            <div className="flex flex-wrap items-center gap-2 text-[0.6875rem] font-mono uppercase tracking-widest">
               <span className="inline-flex items-center gap-1.5 text-amber-300 font-semibold">
                 <Layers className="w-3.5 h-3.5" /> Case Study
               </span>
@@ -198,7 +198,7 @@ export default function PotatoPolicyCaseStudyView({ onBack }) {
                   key={link.id}
                   type="button"
                   onClick={() => jumpTo(link.id)}
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300 hover:text-amber-200 bg-slate-950/70 hover:bg-slate-800/80 border border-slate-800 transition"
+                  className="px-2.5 py-1 rounded-lg text-[0.6875rem] font-mono text-slate-300 hover:text-amber-200 bg-slate-950/70 hover:bg-slate-800/80 border border-slate-800 transition"
                 >
                   {link.label}
                 </button>
@@ -217,7 +217,7 @@ export default function PotatoPolicyCaseStudyView({ onBack }) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {potatoPolicy.goals.map((item) => (
             <div key={item.who} className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-2">
-              <h3 className="text-[11px] font-mono uppercase tracking-wider text-amber-300 font-semibold">{item.who}</h3>
+              <h3 className="text-[0.6875rem] font-mono uppercase tracking-wider text-amber-300 font-semibold">{item.who}</h3>
               <p className="text-sm font-semibold text-slate-100 leading-snug">{item.goal}</p>
               <p className="text-xs text-slate-400 leading-relaxed">{item.target}</p>
             </div>
@@ -315,7 +315,7 @@ export default function PotatoPolicyCaseStudyView({ onBack }) {
           </div>
         </div>
         <div className="rounded-2xl border border-slate-800 bg-slate-900/60 overflow-x-auto" tabIndex={0} role="region" aria-label="Decision rules and simulated levies">
-          <table className="w-full min-w-[560px] text-left text-sm">
+          <table className="w-full min-w-[35rem] text-left text-sm">
             <caption className="sr-only">Decision rules and simulated levies in real LKR per kg</caption>
             <thead>
               <tr className="border-b border-slate-800 text-xs font-mono text-slate-400">
@@ -389,7 +389,7 @@ export default function PotatoPolicyCaseStudyView({ onBack }) {
                 <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-amber-300 shrink-0" />
               </span>
               <span className="text-xs text-slate-400 leading-relaxed flex-1">{res.description}</span>
-              <span className="text-[11px] font-mono text-amber-300 inline-flex items-center gap-1 pt-1">
+              <span className="text-[0.6875rem] font-mono text-amber-300 inline-flex items-center gap-1 pt-1">
                 {res.label} <ArrowRight className="w-3 h-3" />
               </span>
             </a>

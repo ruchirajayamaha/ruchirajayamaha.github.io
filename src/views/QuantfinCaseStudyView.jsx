@@ -27,7 +27,7 @@ const sectionJumpLinks = [
 function SectionHeading({ eyebrow, title, description }) {
   return (
     <div className="space-y-1.5">
-      <span className="text-[11px] font-mono uppercase tracking-widest text-cyan-400 font-semibold block">
+      <span className="text-[0.6875rem] font-mono uppercase tracking-widest text-cyan-400 font-semibold block">
         {eyebrow}
       </span>
       <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">{title}</h2>
@@ -58,7 +58,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
             <ArrowLeft className="w-4 h-4" /> Back to Projects
           </button>
 
-          <span className="text-[11px] font-mono text-slate-400">
+          <span className="text-[0.6875rem] font-mono text-slate-400">
             Case Study · ruchirajayamaha.me/#projects/quantfin-360
           </span>
         </div>
@@ -69,7 +69,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
             className="h-[2px] w-full bg-gradient-to-r from-cyan-400/90 via-teal-400/70 to-indigo-500/40"
           />
           <div className="p-6 sm:p-8 lg:p-10 space-y-6">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-widest">
+            <div className="flex flex-wrap items-center gap-2 text-[0.6875rem] font-mono uppercase tracking-widest">
               <span className="inline-flex items-center gap-1.5 text-cyan-300 font-semibold">
                 <Layers className="w-3.5 h-3.5" /> Case Study
               </span>
@@ -115,7 +115,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
                   key={link.id}
                   type="button"
                   onClick={() => jumpTo(link.id)}
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-mono text-slate-300 hover:text-cyan-200 bg-slate-950/70 hover:bg-slate-800/80 border border-slate-800 transition"
+                  className="px-2.5 py-1 rounded-lg text-[0.6875rem] font-mono text-slate-300 hover:text-cyan-200 bg-slate-950/70 hover:bg-slate-800/80 border border-slate-800 transition"
                 >
                   {link.label}
                 </button>
@@ -139,7 +139,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
               key={stat.label}
               className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-1"
             >
-              <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">{stat.label}</p>
+              <p className="text-[0.6875rem] font-mono uppercase tracking-wider text-slate-400">{stat.label}</p>
               <p className="text-xl font-bold font-mono text-cyan-300">{stat.value}</p>
               <p className="text-xs text-slate-400 leading-snug">{stat.detail}</p>
             </div>
@@ -230,7 +230,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
               key={finding.headline}
               className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 flex flex-col gap-3"
             >
-              <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-400 font-semibold">
+              <span className="text-[0.6875rem] font-mono uppercase tracking-wider text-cyan-400 font-semibold">
                 {finding.tag}
               </span>
               <div className="flex items-baseline gap-2.5 flex-wrap">
@@ -264,7 +264,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
               key={step.label}
               className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-1"
             >
-              <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider font-semibold">
+              <span className="text-[0.625rem] font-mono text-cyan-400 uppercase tracking-wider font-semibold">
                 Stage 0{i + 1}
               </span>
               <p className="text-sm font-bold text-slate-100">{step.label}</p>
@@ -303,7 +303,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
                 <button
                   type="button"
                   onClick={() => setDiagramLightbox(idx)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-medium text-slate-200 hover:text-cyan-200 transition shrink-0"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[0.6875rem] font-medium text-slate-200 hover:text-cyan-200 transition shrink-0"
                   aria-label={`Enlarge ${diag.title} fullscreen`}
                 >
                   <Maximize2 className="w-3 h-3" /> Enlarge
@@ -388,7 +388,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
                   </span>
                 </button>
                 <figcaption className="p-4 space-y-1.5 flex-1">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 block">
+                  <span className="text-[0.625rem] font-mono uppercase tracking-wider text-cyan-400 block">
                     {shot.label}
                   </span>
                   <h3 className="text-sm font-bold text-slate-100 leading-snug">{shot.title}</h3>
@@ -478,7 +478,7 @@ export default function QuantfinCaseStudyView({ onBack }) {
                 <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-cyan-300 shrink-0" />
               </div>
               <p className="text-xs text-slate-400 leading-relaxed flex-1">{res.description}</p>
-              <span className="text-[11px] font-mono text-cyan-400 inline-flex items-center gap-1 pt-1">
+              <span className="text-[0.6875rem] font-mono text-cyan-400 inline-flex items-center gap-1 pt-1">
                 {res.label} <ArrowRight className="w-3 h-3" />
               </span>
             </a>

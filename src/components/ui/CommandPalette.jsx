@@ -65,7 +65,7 @@ function PaletteSearch({ onClose, commands }) {
           onKeyDown={handleKeyDown}
           className="flex-1 min-w-0 py-3.5 bg-transparent text-sm text-slate-100 placeholder:text-slate-400 focus:outline-none"
         />
-        <kbd className="hidden sm:inline font-mono text-[10px] text-slate-400 border border-slate-800 rounded px-1.5 py-0.5">Esc</kbd>
+        <kbd className="hidden sm:inline font-mono text-[0.625rem] text-slate-400 border border-slate-800 rounded px-1.5 py-0.5">Esc</kbd>
       </div>
 
       <ul ref={listRef} id="command-palette-results" role="listbox" aria-label="Results" className="max-h-80 overflow-y-auto p-2">
@@ -85,7 +85,7 @@ function PaletteSearch({ onClose, commands }) {
             >
               <command.icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-indigo-300' : 'text-slate-500'}`} />
               <span className="flex-1 min-w-0 truncate">{command.label}</span>
-              <span className="font-mono text-[10px] text-slate-400">{command.group}</span>
+              <span className="font-mono text-[0.625rem] text-slate-400">{command.group}</span>
               {isActive && <CornerDownLeft className="hidden sm:block w-3.5 h-3.5 text-slate-500" />}
             </li>
           );

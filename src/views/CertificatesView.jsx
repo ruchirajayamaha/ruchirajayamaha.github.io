@@ -86,11 +86,11 @@ function CertificationCard({ cert, variants, accent = 'amber', onPreview }) {
             </div>
             <div className="flex-1 space-y-1.5 min-w-0">
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-md max-w-full leading-tight">
+                <span className="inline-flex items-center gap-1 text-[0.6875rem] font-mono font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-md max-w-full leading-tight">
                   <CheckCircle2 className="w-3 h-3 shrink-0" /> <span>{cert.status}</span>
                 </span>
                 {cert.platform === 'Coursera' && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-sky-300 bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 rounded-md whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 text-[0.6875rem] font-mono font-semibold text-sky-300 bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 rounded-md whitespace-nowrap">
                     Coursera
                   </span>
                 )}
@@ -134,7 +134,7 @@ function CertificationCard({ cert, variants, accent = 'amber', onPreview }) {
                 {cert.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-950/90 text-slate-300 border border-slate-800/80"
+                    className="text-[0.6875rem] font-mono px-2.5 py-1 rounded-lg bg-slate-950/90 text-slate-300 border border-slate-800/80"
                   >
                     {skill}
                   </span>
@@ -173,7 +173,7 @@ function CertificationCard({ cert, variants, accent = 'amber', onPreview }) {
             type="button"
             onClick={() => onPreview(cert)}
             aria-label={`Click to enlarge ${cert.title} certificate`}
-            className={`group/thumb w-[262px] max-w-full shrink-0 rounded-xl bg-slate-950 p-1.5 border border-slate-700/90 ${thumbHoverBorder} shadow-lg transition-colors duration-200 text-left self-center md:self-start`}
+            className={`group/thumb w-[16.375rem] max-w-full shrink-0 rounded-xl bg-slate-950 p-1.5 border border-slate-700/90 ${thumbHoverBorder} shadow-lg transition-colors duration-200 text-left self-center md:self-start`}
           >
             <div className="w-full rounded-lg overflow-hidden bg-white">
               <img
@@ -188,7 +188,7 @@ function CertificationCard({ cert, variants, accent = 'amber', onPreview }) {
                 className="w-full h-auto block"
               />
             </div>
-            <div className="flex items-center justify-center gap-1.5 pt-1.5 pb-0.5 text-[11px] font-mono font-semibold text-slate-300 group-hover/thumb:text-indigo-300 transition-colors">
+            <div className="flex items-center justify-center gap-1.5 pt-1.5 pb-0.5 text-[0.6875rem] font-mono font-semibold text-slate-300 group-hover/thumb:text-indigo-300 transition-colors">
               <ZoomIn className="w-3.5 h-3.5 text-indigo-400" />
               <span>Click to enlarge</span>
             </div>
@@ -233,7 +233,7 @@ function CertificationCard({ cert, variants, accent = 'amber', onPreview }) {
                       <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 shrink-0">
                         <Check className="w-3 h-3" />
                       </span>
-                      <span className="text-slate-400 font-mono text-[11px] shrink-0">
+                      <span className="text-slate-400 font-mono text-[0.6875rem] shrink-0">
                         0{index + 1}
                       </span>
                       <span className="text-slate-300 leading-snug">
@@ -334,7 +334,7 @@ export default function CertificatesView() {
           <>
             <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-3">
               <div className="min-w-0">
-                <span className="text-[11px] font-mono uppercase tracking-widest text-indigo-400 block">
+                <span className="text-[0.6875rem] font-mono uppercase tracking-widest text-indigo-400 block">
                   Official Credential Preview
                 </span>
                 <h3 id="certificate-preview-title" className="text-base sm:text-lg font-bold text-white leading-snug mt-0.5">

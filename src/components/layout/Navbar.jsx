@@ -17,7 +17,7 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-950/90 border-b border-slate-800/90">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-2 xl:gap-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[4.5rem] flex items-center justify-between gap-2 xl:gap-3">
         {/* Brand / Logo */}
         <button
           onClick={() => handleNavigate('home')}
@@ -26,7 +26,7 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
           <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 border border-indigo-400/50 flex items-center justify-center font-mono text-xs font-extrabold text-white shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
             RJ
           </span>
-          <span className="text-base sm:text-[17px] font-extrabold tracking-tight text-white group-hover:text-indigo-300 transition-colors">
+          <span className="text-base sm:text-[1.0625rem] font-extrabold tracking-tight text-white group-hover:text-indigo-300 transition-colors">
             Ruchira Jayamaha
           </span>
         </button>
@@ -40,7 +40,7 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
                 key={item.id}
                 onClick={() => handleNavigate(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`px-2 xl:px-3.5 py-2 rounded-xl text-[13px] xl:text-[15px] transition-colors duration-150 relative whitespace-nowrap ${
+                className={`px-2 xl:px-3.5 py-2 rounded-xl text-[0.8125rem] xl:text-[0.9375rem] transition-colors duration-150 relative whitespace-nowrap ${
                   isActive
                     ? 'text-white font-extrabold'
                     : 'text-slate-100 font-bold hover:text-white hover:bg-slate-800/80'
@@ -72,7 +72,7 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
           >
             <Search className="w-4 h-4 text-slate-300" />
             <span className="hidden sm:inline lg:hidden 2xl:inline">Search</span>
-            <kbd className="hidden sm:inline lg:hidden xl:inline font-mono text-[11px] text-slate-300 bg-slate-950/90 px-1.5 py-0.5 rounded border border-slate-700/80">{SHORTCUT}</kbd>
+            <kbd className="hidden sm:inline lg:hidden min-[1360px]:inline font-mono text-[0.6875rem] text-slate-300 bg-slate-950/90 px-1.5 py-0.5 rounded border border-slate-700/80">{SHORTCUT}</kbd>
           </button>
 
           <button

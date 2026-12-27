@@ -114,7 +114,7 @@ export default function HomeView({ onNavigate, onCopyEmail, copiedEmail, scrollT
 
         {/* Right Column: Sleek Portrait Card */}
         <div className="lg:col-span-5 flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-[320px] sm:max-w-[340px] group">
+          <div className="relative w-full max-w-[20rem] sm:max-w-[21.25rem] group">
             {/* Subtle ambient violet/indigo glow fitting dark theme */}
             <div className="absolute -inset-1.5 bg-gradient-to-tr from-violet-600/20 via-indigo-500/15 to-purple-600/10 rounded-2xl blur-xl opacity-70 group-hover:opacity-100 transition duration-700 pointer-events-none" />
 

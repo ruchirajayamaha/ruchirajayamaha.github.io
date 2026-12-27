@@ -19,7 +19,7 @@ export default function AboutSection({ onNavigate }) {
           </h2>
         </div>
         {aboutContent.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="text-slate-300 text-[15px] sm:text-base leading-relaxed">
+          <p key={paragraph} className="text-slate-300 text-[0.9375rem] sm:text-base leading-relaxed">
             {paragraph}
           </p>
         ))}
@@ -43,7 +43,7 @@ export default function AboutSection({ onNavigate }) {
                   <Icon className="w-5 h-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-semibold text-slate-100 text-[15px]">{principle.title}</p>
+                  <p className="font-semibold text-slate-100 text-[0.9375rem]">{principle.title}</p>
                   <p className="text-sm text-slate-400 leading-relaxed mt-1">{principle.detail}</p>
                 </div>
               </li>

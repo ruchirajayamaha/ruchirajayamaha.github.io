@@ -63,27 +63,27 @@ export default function ProjectCard({ project, onPrimaryAction, onEnlargeImage }
         {/* LEFT SIDE: Uniform Project Details */}
         <div className="lg:col-span-6 space-y-4 min-w-0 flex flex-col">
           <div className="space-y-1.5">
-            <p className={`text-[11px] font-mono uppercase tracking-widest font-semibold ${styles.category}`}>
+            <p className={`text-[0.6875rem] font-mono uppercase tracking-widest font-semibold ${styles.category}`}>
               {project.category}
             </p>
-            <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold tracking-tight text-white leading-snug">
+            <h2 className="text-xl sm:text-2xl lg:text-[1.625rem] font-bold tracking-tight text-white leading-snug">
               {project.title}
             </h2>
           </div>
 
-          <p className="text-sm sm:text-[15px] text-slate-300/95 leading-relaxed">
+          <p className="text-sm sm:text-[0.9375rem] text-slate-300/95 leading-relaxed">
             {project.description}
           </p>
 
           {/* Key Analytical Findings / Measurable Results */}
           <div className="rounded-xl bg-slate-950/80 border border-slate-800/90 p-3.5 space-y-1.5">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold block">
+            <span className="text-[0.625rem] font-mono uppercase tracking-wider text-slate-400 font-semibold block">
               Key Results & Findings
             </span>
-            <ul className="space-y-1 text-xs sm:text-[13px] leading-relaxed">
+            <ul className="space-y-1 text-xs sm:text-[0.8125rem] leading-relaxed">
               {project.findings.map((finding) => (
                 <li key={finding} className="flex items-start gap-2 text-slate-200">
-                  <span className={`mt-[7px] h-1.5 w-1.5 rounded-full shrink-0 ${styles.metricText} bg-current`} aria-hidden="true" />
+                  <span className={`mt-[0.4375rem] h-1.5 w-1.5 rounded-full shrink-0 ${styles.metricText} bg-current`} aria-hidden="true" />
                   <span>{finding}</span>
                 </li>
               ))}
@@ -95,7 +95,7 @@ export default function ProjectCard({ project, onPrimaryAction, onEnlargeImage }
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-800/75 text-slate-200 border border-slate-700/60"
+                className="text-[0.6875rem] font-mono px-2.5 py-1 rounded-md bg-slate-800/75 text-slate-200 border border-slate-700/60"
               >
                 {tech}
               </span>
@@ -174,13 +174,13 @@ export default function ProjectCard({ project, onPrimaryAction, onEnlargeImage }
           </button>
 
           <div className="mt-2.5 flex items-center justify-between gap-3">
-            <p className="text-[11px] font-mono text-slate-400 truncate">
+            <p className="text-[0.6875rem] font-mono text-slate-400 truncate">
               {project.image.caption}
             </p>
             <button
               type="button"
               onClick={onEnlargeImage}
-              className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-300 hover:text-white shrink-0 transition"
+              className="inline-flex items-center gap-1 text-[0.6875rem] font-mono text-slate-300 hover:text-white shrink-0 transition"
               aria-label={`Enlarge preview of ${project.title}`}
             >
               <Maximize2 className="w-3 h-3" /> Enlarge

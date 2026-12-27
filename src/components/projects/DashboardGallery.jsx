@@ -43,7 +43,7 @@ export function ImageLightbox({ items, activeIndex, onChangeIndex, onClose }) {
         <>
           <div className="flex items-start justify-between gap-4 pr-1">
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-[11px] font-mono text-cyan-300 uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-[0.6875rem] font-mono text-cyan-300 uppercase tracking-wider">
                 {item.index && <span>Page {item.index}</span>}
                 {item.label && <span>{item.label}</span>}
                 {total > 1 && (
@@ -150,13 +150,13 @@ export default function DashboardGallery({ dashboards }) {
               aria-controls={`panel-${dash.id}`}
               onClick={() => setSelectedIndex(idx)}
               onKeyDown={(e) => handleTabKeyDown(e, idx)}
-              className={`px-3 py-2 rounded-xl text-xs sm:text-[13px] font-medium border transition-colors whitespace-nowrap ${
+              className={`px-3 py-2 rounded-xl text-xs sm:text-[0.8125rem] font-medium border transition-colors whitespace-nowrap ${
                 isSelected
                   ? 'bg-cyan-500/15 border-cyan-400/60 text-cyan-200'
                   : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white'
               }`}
             >
-              <span className="font-mono text-[11px] opacity-75 mr-1.5">{dash.index}</span>
+              <span className="font-mono text-[0.6875rem] opacity-75 mr-1.5">{dash.index}</span>
               {dash.title}
             </button>
           );
@@ -196,7 +196,7 @@ export default function DashboardGallery({ dashboards }) {
         <div className="p-5 sm:p-6 space-y-4">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="space-y-1.5 max-w-3xl">
-              <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-wider">
+              <div className="flex flex-wrap items-center gap-2 text-[0.6875rem] font-mono uppercase tracking-wider">
                 <span className="text-cyan-300 font-semibold">Page {active.index} of 0{total}</span>
                 <span className="text-slate-600" aria-hidden="true">·</span>
                 <span className="text-slate-400">Dashboard preview (static capture)</span>
@@ -239,7 +239,7 @@ export default function DashboardGallery({ dashboards }) {
             {active.metrics.map((m) => (
               <span
                 key={m}
-                className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 text-slate-300"
+                className="text-[0.6875rem] font-mono px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 text-slate-300"
               >
                 {m}
               </span>
@@ -275,7 +275,7 @@ export default function DashboardGallery({ dashboards }) {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="px-2 py-1.5 truncate text-[10px] sm:text-[11px] font-medium text-slate-200">
+              <div className="px-2 py-1.5 truncate text-[0.625rem] sm:text-[0.6875rem] font-medium text-slate-200">
                 <span className="font-mono text-cyan-300 mr-1">{dash.index}</span>
                 {dash.title}
               </div>
@@ -284,7 +284,7 @@ export default function DashboardGallery({ dashboards }) {
         })}
       </div>
 
-      <p className="text-[11px] font-mono text-slate-400">
+      <p className="text-[0.6875rem] font-mono text-slate-400">
         These are static high-resolution captures from the final Power BI report — not a live Power BI embed. Click any preview or press Fullscreen to inspect details; use arrow keys and Escape to navigate.
       </p>
 

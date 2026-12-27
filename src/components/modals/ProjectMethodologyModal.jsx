@@ -9,7 +9,7 @@ const headingClass = 'font-semibold font-mono text-xs uppercase tracking-wider t
 function EvidenceTag({ label, value }) {
   return (
     <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 min-w-0">
-      <span className="text-[10px] font-mono text-indigo-400 uppercase tracking-wider block">{label}</span>
+      <span className="text-[0.625rem] font-mono text-indigo-400 uppercase tracking-wider block">{label}</span>
       <span className="text-xs font-medium text-slate-200 block mt-1 leading-snug">{value}</span>
     </div>
   );
@@ -21,9 +21,9 @@ function PipelineFlow({ steps }) {
       {steps.map((step, index) => (
         <Fragment key={step.title}>
           <li className="flex-1 min-w-0 p-3 rounded-xl bg-slate-950 border border-slate-800">
-            <span className="text-[10px] font-mono text-indigo-400 font-semibold">Step {index + 1}</span>
+            <span className="text-[0.625rem] font-mono text-indigo-400 font-semibold">Step {index + 1}</span>
             <p className="text-xs font-semibold text-slate-100 mt-0.5 leading-snug">{step.title}</p>
-            <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">{step.detail}</p>
+            <p className="text-[0.6875rem] text-slate-400 mt-1 leading-relaxed">{step.detail}</p>
           </li>
           {index < steps.length - 1 && (
             <li aria-hidden="true" className="flex items-center justify-center text-slate-600 shrink-0">
@@ -48,7 +48,7 @@ function MethodologyPanel({ project }) {
 
       {/* LaTeX Equation Container in Modal */}
       <div className="p-3.5 rounded-xl bg-slate-950 border border-indigo-500/30 max-w-full overflow-hidden">
-        <span className="text-[10px] font-mono text-indigo-400 uppercase tracking-wider block mb-1">
+        <span className="text-[0.625rem] font-mono text-indigo-400 uppercase tracking-wider block mb-1">
           Analytical Framework Equation
         </span>
         <div className="overflow-x-auto no-scrollbar max-w-full py-1">
@@ -90,13 +90,13 @@ function CodePanel({ snippet }) {
   return (
     <div className="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden">
       <div className="flex items-center justify-between gap-3 px-3.5 py-2 border-b border-slate-800">
-        <span className="text-[11px] font-mono text-slate-300 truncate">{snippet.filename}</span>
-        <span className="text-[10px] font-mono text-slate-400 shrink-0">Illustrative preview</span>
+        <span className="text-[0.6875rem] font-mono text-slate-300 truncate">{snippet.filename}</span>
+        <span className="text-[0.625rem] font-mono text-slate-400 shrink-0">Illustrative preview</span>
       </div>
-      <pre className="p-3.5 overflow-x-auto text-[11px] sm:text-xs leading-relaxed text-slate-300 max-h-[46vh]">
+      <pre className="p-3.5 overflow-x-auto text-[0.6875rem] sm:text-xs leading-relaxed text-slate-300 max-h-[46vh]">
         <code>{snippet.code}</code>
       </pre>
-      <p className="px-3.5 py-2 border-t border-slate-800 text-[11px] text-slate-400">
+      <p className="px-3.5 py-2 border-t border-slate-800 text-[0.6875rem] text-slate-400">
         Illustrative sketch of the technique, written for this portfolio page — not the project's original source code.
       </p>
     </div>

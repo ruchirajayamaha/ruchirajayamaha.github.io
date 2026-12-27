@@ -39,7 +39,7 @@ export default function EducationView({ onNavigate }) {
             variants={cardItemVariants}
             className="relative group"
           >
-            <div className="absolute -left-[39px] top-4 w-3.5 h-3.5 rounded-full bg-indigo-500 border-4 border-slate-950 group-hover:scale-125 transition" />
+            <div className="absolute -left-[2.4375rem] top-4 w-3.5 h-3.5 rounded-full bg-indigo-500 border-4 border-slate-950 group-hover:scale-125 transition" />
 
             <div className="bg-slate-900/50 border border-slate-800/90 rounded-2xl p-5 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-300 space-y-3 shadow-sm">
               <div className="flex items-start gap-4">

@@ -17,13 +17,13 @@ export default function FeaturedProject({ project, onViewAll }) {
             <h2 id="featured-project-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
               {project.title}
             </h2>
-            <p className="text-sm sm:text-[15px] text-slate-300 mt-2 leading-relaxed">{project.description}</p>
+            <p className="text-sm sm:text-[0.9375rem] text-slate-300 mt-2 leading-relaxed">{project.description}</p>
           </div>
 
           <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             {project.stats.map((stat) => (
               <div key={stat.label} className="flex flex-col-reverse justify-end p-3 rounded-xl bg-slate-950/80 border border-slate-800/90">
-                <dt className="text-[11px] text-slate-400 leading-snug mt-0.5">{stat.label}</dt>
+                <dt className="text-[0.6875rem] text-slate-400 leading-snug mt-0.5">{stat.label}</dt>
                 <dd className="text-xl font-bold font-mono text-emerald-300">{stat.value}</dd>
               </div>
             ))}

@@ -9,6 +9,13 @@
     scrollbar-gutter: stable;
   }
 
+  /* Laptops and desktops: every rem-based size is 12.5% larger, so the site reads well at 100% browser zoom */
+  @media (min-width: 1280px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
