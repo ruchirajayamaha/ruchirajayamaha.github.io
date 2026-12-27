@@ -16,30 +16,6 @@ export default function ProjectsView({ onOpenQuantfin, onOpenPotatoPolicy, onOpe
     return [
       quantResearchSuite,
       {
-        id: potatoPolicy.slug,
-        accent: 'amber',
-        eager: false,
-        category: potatoPolicy.category,
-        title: potatoPolicy.title,
-        description: potatoPolicy.summary,
-        findings: potatoPolicy.cardFindings,
-        techStack: potatoPolicy.techStack,
-        primaryActionLabel: 'View Case Study',
-        repoUrl: potatoPolicy.repoUrl,
-        onPrimaryAction: onOpenPotatoPolicy,
-        image: {
-          preview: potatoPolicy.previewImage,
-          full: potatoPolicy.previewImage,
-          width: 1440,
-          height: 807,
-          alt: 'Diagram linking a supply forecast study and a price study to a policy study. Same-month mean error is about 3,058 MT against 3,728 MT. Simulated levies are 27.5 to 30, 32.5 and 35 real LKR per kg.',
-          caption: 'How the three studies connect',
-          title: potatoPolicy.title,
-          summary:
-            'Forecast errors and price estimates feed a policy simulation. The levies depend on the model, targets and scenario, and are not a recommended rate.',
-        },
-      },
-      {
         id: 'quantfin-360',
         accent: 'cyan',
         eager: false,
@@ -67,6 +43,30 @@ export default function ProjectsView({ onOpenQuantfin, onOpenPotatoPolicy, onOpe
           title: 'QUANTFIN 360 — Market Intelligence (Power BI Dashboard)',
           summary:
             'Static capture from the completed six-page Power BI report (2015-01-02 to 2026-11-30). Open View Case Study to explore all six dashboard pages and technical implementation.',
+        },
+      },
+      {
+        id: potatoPolicy.slug,
+        accent: 'amber',
+        eager: false,
+        category: potatoPolicy.category,
+        title: potatoPolicy.title,
+        description: potatoPolicy.summary,
+        findings: potatoPolicy.cardFindings,
+        techStack: potatoPolicy.techStack,
+        primaryActionLabel: 'View Case Study',
+        repoUrl: potatoPolicy.repoUrl,
+        onPrimaryAction: onOpenPotatoPolicy,
+        image: {
+          preview: potatoPolicy.previewImage,
+          full: potatoPolicy.previewImage,
+          width: 1440,
+          height: 807,
+          alt: 'Diagram linking a supply forecast study and a price study to a policy study. Same-month mean error is about 3,058 MT against 3,728 MT. Simulated levies are 27.5 to 30, 32.5 and 35 real LKR per kg.',
+          caption: 'How the three studies connect',
+          title: potatoPolicy.title,
+          summary:
+            'Forecast errors and price estimates feed a policy simulation. The levies depend on the model, targets and scenario, and are not a recommended rate.',
         },
       },
       {
