@@ -17,22 +17,22 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-950/90 border-b border-slate-800/90">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[4.5rem] flex items-center justify-between gap-2 xl:gap-3">
+      <div className="max-w-7xl 2xl:max-w-[84rem] mx-auto px-4 sm:px-6 h-[4.5rem] lg:h-20 flex items-center justify-between gap-2 xl:gap-3">
         {/* Brand / Logo */}
         <button
           onClick={() => handleNavigate('home')}
           className="flex items-center gap-2.5 group shrink-0 text-left"
         >
-          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 border border-indigo-400/50 flex items-center justify-center font-mono text-xs font-extrabold text-white shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+          <span className="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 border border-indigo-400/50 flex items-center justify-center font-mono text-xs lg:text-sm font-extrabold text-white shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
             RJ
           </span>
-          <span className="text-base sm:text-[1.0625rem] font-extrabold tracking-tight text-white group-hover:text-indigo-300 transition-colors">
+          <span className="text-base sm:text-[1.0625rem] 2xl:text-[1.1875rem] font-extrabold tracking-tight text-white group-hover:text-indigo-300 transition-colors">
             Ruchira Jayamaha
           </span>
         </button>
 
         {/* Desktop Tab Switcher */}
-        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-slate-900/95 p-1.5 rounded-2xl border border-slate-700/90 shadow-lg shadow-black/40">
+        <nav className="hidden lg:flex items-center gap-0.5 min-[1152px]:gap-1 bg-slate-900/95 p-1.5 rounded-2xl border border-slate-700/90 shadow-lg shadow-black/40">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -40,10 +40,10 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
                 key={item.id}
                 onClick={() => handleNavigate(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`px-2 xl:px-3.5 py-2 rounded-xl text-[0.8125rem] xl:text-[0.9375rem] transition-colors duration-150 relative whitespace-nowrap ${
+                className={`px-2.5 min-[1152px]:px-3 xl:px-3.5 2xl:px-4 py-2 rounded-xl text-[0.9375rem] min-[1152px]:text-[1.0625rem] xl:text-base 2xl:text-[1.0625rem] font-bold transition-colors duration-150 relative whitespace-nowrap ${
                   isActive
-                    ? 'text-white font-extrabold'
-                    : 'text-slate-100 font-bold hover:text-white hover:bg-slate-800/80'
+                    ? 'text-white'
+                    : 'text-slate-200 hover:text-white hover:bg-slate-800/80'
                 }`}
               >
                 {isActive && (
@@ -77,7 +77,7 @@ export default function Navbar({ activeTab, onNavigate, onOpenResume, onOpenPale
 
           <button
             onClick={onOpenResume}
-            className="inline-flex items-center gap-1.5 xl:gap-2 p-2 sm:px-3 xl:px-4 sm:py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-xs xl:text-sm font-bold text-emerald-300 hover:bg-emerald-500/25 hover:text-emerald-200 transition shadow-sm whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 xl:gap-2 p-2 sm:px-3 xl:px-4 sm:py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-xs min-[1152px]:text-sm font-bold text-emerald-300 hover:bg-emerald-500/25 hover:text-emerald-200 transition shadow-sm whitespace-nowrap"
             aria-label="Request CV"
           >
             <FileText className="w-4 h-4 shrink-0" />
